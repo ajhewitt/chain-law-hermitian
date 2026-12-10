@@ -29,7 +29,7 @@ Each script ends by reporting whether its checks passed, and the `*_run.txt` fil
 
 ## Versions
 
-This is version 2. [`CHANGES.md`](CHANGES.md) lists what changed from version 1.
+This branch, `next`, holds the work toward version 2.1. It may change before the release and is not archived; the released version 2 is on `main` and on Zenodo. [`CHANGES.md`](CHANGES.md) lists what has changed since version 2, and what changed from version 1 to version 2.
 
 ## Licence
 

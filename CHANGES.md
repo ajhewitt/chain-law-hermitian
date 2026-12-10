@@ -1,5 +1,9 @@
 # Changes
 
+## Version 2.1 (in preparation)
+
+Every theorem, lemma, proposition, example, remark, appendix and equation that version 2 numbered keeps its number.
+
 ## Version 2 (December 2026)
 
 Every theorem, lemma, proposition, example, remark, appendix and equation that version 1 numbered keeps its number.
