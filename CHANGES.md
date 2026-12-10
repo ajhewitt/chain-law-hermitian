@@ -6,6 +6,7 @@ Every theorem, lemma, proposition, example, remark, appendix and equation that v
 
 - In the paragraph after Proposition 4.10: Proposition 4.10(b) is detailed balance with the weights g², its cycle condition is that of Kolmogorov's criterion for Markov chains, and −ln Π satisfies Joshi's reversibility in order of magnitude; the maximum allows asymmetry between two lines but no direction around a cycle. Bibliography: Joshi (2011), Kelly (1979), Kolmogoroff (1936).
 - Section 4, at its end: a new Proposition 4.11. A transition possibility is symmetric exactly when it is c₀(q(v)⁻¹q(v_P)) for a non-archimedean absolute value c₀, possibly trivial, and it is always so when the value group of its scale is dense. The paragraph after it: over ℚ(t), for a diagonal form whose coefficients have positive lowest terms, the t-adic transition possibility is the limit of p_s^{σ/ln(1/s)}, where p_s is the transition probability of the embedding t ↦ s; this is the passage that Litvinov calls the Maslov dequantization. Over ℚ there is no such family. Appendix C: the proof of Proposition 4.11. One sentence each in the abstract, the introduction and the conclusions. Appendix E and `anc/`: the script `chain_law_orders.py` and its recorded run. Bibliography: Litvinov (2007).
+- In the paragraph after Proposition 4.11: on the space of Example 4.4 the product formula ties Π_{N_1} to the Born weight, p(x,y) Π_{N_1}(x,y) ∏_{ℓ≠3} |r|_ℓ = 1 with r = p(x,y), and Π_{N_1} is the only transition possibility on that space with this property.
 
 ## Version 2 (December 2026)
 
