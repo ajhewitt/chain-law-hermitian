@@ -24,14 +24,18 @@ Appendix E of the paper says what each script checks. Each script's docstring gi
                                   identity Pi(x,y) g(x)^2 = Pi(y,x) g(y)^2, equal products forward and
                                   backward along cycles of lines, the reversal by t -> 1/t, lines of different
                                   types that are not orthogonal, and the symmetry of the Born weight.
-  ball_model_check.py             Example 5.3: the algebra of parts (a)-(c) for X = l^4 in R^3, the
+  chain_law_orders.py             Proposition 4.11 and the discussion after it: over Q(t), the t-adic size of
+                                  q(v)^{-1} q(v_P) as a transition possibility, the gauges with a twist by
+                                  type, and the limit of the transition probabilities of the
+                                  specializations t -> s; with controls where the hypotheses fail.
+  ball_model_check.py            Example 5.3: the algebra of parts (a)-(c) for X = l^4 in R^3, the
                                   asymmetry of the transition probability for l^4, and, exactly, what
                                   fails for the balls of l^1 and l^infinity in R^3.
   *_run.txt                       the recorded output of each script.
 
 All scripts but ball_model_check.py use exact arithmetic. chain_law_examples.py and
 chain_law_additions_check.py need Python 3 and the library SymPy, ball_model_check.py needs Python 3
-with NumPy and SymPy, and the other five need only Python 3. Run them from this folder:
+with NumPy and SymPy, and the other six need only Python 3. Run them from this folder:
 
   python3 -I -B chain_law_examples.py
   python3 -I -B chain_law_additions_check.py
@@ -40,10 +44,11 @@ with NumPy and SymPy, and the other five need only Python 3. Run them from this 
   python3 -I -B chain_law_gauges.py
   python3 -I -B chain_law_weights.py
   python3 -I -B chain_law_symmetry.py
+  python3 -I -B chain_law_orders.py
   python3 -I -B ball_model_check.py
 
 chain_law_examples_extra.py, chain_law_maximum.py, chain_law_gauges.py, chain_law_weights.py,
-chain_law_symmetry.py and ball_model_check.py also take the option --mutate, which alters the claims
-they check; they must then report failures.
+chain_law_symmetry.py, chain_law_orders.py and ball_model_check.py also take the option --mutate,
+which alters the claims they check; they must then report failures.
 
 The scripts check identities on examples. They do not test the proofs.
