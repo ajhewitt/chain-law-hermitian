@@ -1,0 +1,1023 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Oc}{\mathbb{O}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\lin}[1]{[#1]}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\om}{\omega}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Herm}{Herm}
+\hyphenation{an-iso-trop-ic}
+
+\title[Transition probabilities and the scalars]{Transition probabilities with the chain law\\ fix the scalars of a Hermitian space}
+\author{Alastair Hewitt}
+\address{ant\'E -- Institute for Research in Anticipatory Systems}
+\email{hewitt@ante.institute}
+\thanks{ORCID: \href{https://orcid.org/0009-0005-0373-993X}{0009-0005-0373-993X}}
+\date{9 December 2026}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+Let $V$ be an anisotropic Hermitian space of finite dimension $n\ge3$ over a division ring $D$ with involution. Call a map $p$ from lines and subspaces of $V$ to $[0,1]$ a transition probability if $p(x,P)$ is $1$ exactly when $x\le P$ and $0$ exactly when $x\perp P$, if $p(x,P)+p(x,P^\perp)=1$, and if it obeys the chain law $p(x,Q)=p(x,P)\,p(x_P,Q)$ for $Q\le P$ and $x\not\perp P$, where $x_P$ is the orthogonal projection of $x$ on $P$; in a Hilbert space the chain law characterizes the Lüders rule for a pure state. We show that $V$ carries a transition probability if and only if some ring homomorphism $\varphi$ from $D$ to $\R$, $\C$ or $\HH$ sends every quotient $q(w)^{-1}q(v)$ of values of the form to a positive real number, and that every transition probability is then the Born weight of such a $\varphi$. So $D$ embeds densely in $\R$, $\C$ or $\HH$: the chain law selects the classical scalars up to completion, without Gleason's theorem or Sol\`er's. Under the second set of axioms of Cassinelli and Lahti, with propositions $L(V)$ and a state space of finite dimension, the projection postulate implies the chain law, and the model is real, complex or quaternionic quantum mechanics. With the maximum in place of the sum, and the value $1$ no longer reserved for $x\le P$, $p$ is a ratio $N(v_P)/N(v)$ of a norm $N$ that scales by a non-archimedean absolute value on $D$. Unlike a transition probability, such a ratio need not be symmetric in two lines, but its asymmetry is a factor $g(y)/g(x)$ that cancels along every cycle. A companion paper treats projective planes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In the lattice-theoretic approach to quantum mechanics, which goes back to Birkhoff and von Neumann \cite{BvN}, the propositions about a physical system form an orthocomplemented lattice. Under hypotheses with a physical motivation (the lattice is irreducible, every element is a join of atoms, the covering property holds, and the height $h$ is finite and at least $4$), such a lattice is the lattice of subspaces of an anisotropic Hermitian space of dimension $h$ over a division ring with involution \cite[Theorem~5]{CL}, \cite[\S3]{H95}. The lattice axioms do not single out the scalars: every division ring with an involution and an anisotropic Hermitian form of dimension $h$ gives a lattice that satisfies them. In infinite dimension Keller's orthomodular spaces show that orthomodularity does not force a classical Hilbert space \cite{Ke}, and Sol\`er's theorem recovers $\R$, $\C$ or $\HH$ from orthomodularity and an infinite orthonormal sequence \cite{So}, \cite{H95}. In finite dimension every anisotropic Hermitian space is orthomodular, so orthomodularity says nothing about the scalars, while the scalars of quantum mechanics, and of its real and quaternionic variants, are $\R$, $\C$ and $\HH$. So one may ask which further principle singles them out.
+
+A quantum system is described not only by its propositions but also by the probabilities of their outcomes and by the change of state in a measurement. Over $\R$, $\C$ or $\HH$ the transition probability from a pure state $\lin v$ to a subspace $P$ is the Born weight $\|v_P\|^2/\|v\|^2$, and a test of $P$ followed by a test of a smaller subspace $Q$ obeys the chain law
+\[p(\lin v,Q)=p(\lin v,P)\,p(\lin{v_P},Q),\]
+which characterizes the Lüders rule \cite{Lu} for a pure state and is called coherence in \cite{FW1}. Subspaces, orthogonal complements and orthogonal projections make sense in a finite-dimensional Hermitian space over any division ring with involution, provided the form is anisotropic. This paper asks which such spaces carry a transition probability that obeys the chain law, and what it can be.
+
+The answer (Theorems~\ref{thm:main} and~\ref{thm:converse}) is that the chain law, with two normalizations, embeds the scalars densely in $\R$, $\C$ or $\HH$ and makes the transition probability the Born weight there; this is the relation between the transition probabilities of atoms and the form that Cassinelli and Lahti ask about \cite[\S5.2]{CL}. The scalars need not be complete: $\Q^n$ with its standard form carries the Born weight, and $\Q(\sqrt2)^3$ carries two different ones (Example~\ref{ex:several}). A positive definite form over an ordered field that does not embed in $\R$, such as $\R(t)$, carries none (Example~\ref{ex:none}). In dimension $2$ the conditions say little (Example~\ref{ex:dim2}). In infinite dimension an orthomodular space that carries a transition probability is complete, and so are its scalars: with a theorem of Gross and Keller \cite{GKe}, it is a real, complex or quaternionic Hilbert space (Remark~\ref{rem:infinite}). One normalization asks that the probabilities of a subspace and of its orthogonal complement add up to $1$. Section~\ref{sec:max} puts the maximum in place of the sum: the chain law then gives a non-archimedean absolute value on the scalars instead, and the maps that obey it are ratios $N(v_P)/N(v)$ of norms with the Pythagorean property of the definite spaces of Gross and Künzi \cite{GK}. These maps need not be symmetric in two lines, as transition probabilities are, but they fail it only by a factor $g(y)/g(x)$ that cancels along every cycle (Proposition~\ref{prop:symmetry}). Such a norm is a function of the form up to one factor on each of their types (Proposition~\ref{prop:types}). Without either law, the chain law already makes every map that obeys it and vanishes exactly when $x\perp P$ a ratio $N(v_P)/N(v)$ of a weight $N$ on the vectors (Theorem~\ref{thm:weights}). By a lemma of Bohnenblust \cite{Bo}, the sum and the maximum are, up to a power, the only homogeneous, monotone and associative laws for the probability of an orthogonal sum, so Theorem~\ref{thm:main} also holds with any such law in place of the sum, for a power of the transition probability. The monotonicity cannot be dropped (Example~\ref{ex:law}). Where states and measurements are given, the chain law need not be assumed: under the second set of axioms of Cassinelli and Lahti \cite{CL}, which contains the projection postulate, it holds when the propositions form an atomistic orthomodular lattice, as they assert, and the state space has finite dimension or, in infinite dimension, meets a density and compactness condition (Theorem~\ref{thm:postulate}). With propositions $L(V)$ and a state space of finite dimension the scalars are then $\R$, $\C$ or $\HH$ and the model is the standard one (Corollary~\ref{cor:finite}); in infinite dimension an orthomodular space that arises in this way is a real, complex or quaternionic Hilbert space (Corollary~\ref{cor:infinitedim}).
+
+Over $\R$, $\C$ and $\HH$ in dimension at least $3$, Gleason's theorem \cite{Gl} gives the Born weight from additivity, and the chain law then follows. Over a general division ring no theorem of that kind is available; for orthomodular spaces other than the classical Hilbert spaces little is known about probability measures on the lattice of closed subspaces \cite[\S5.3]{CL}. The proof below does not pass through Gleason's theorem, nor through the characterizations of the scalars by the lattice or the space, such as a topology on the pure states \cite{CC,CCN}, observables with real values \cite{GP,Ma} or symmetry \cite[\S5]{H95}, \cite[\S6]{CL}. The chain law yields directly a multiplicative function $c$ on $D$ that obeys the parallelogram law, so that $c^{1/2}$ is an archimedean absolute value; Ostrowski's theorem and Frobenius's theorem identify the completion, and the transition probability is then read off from $c$. This arithmetic step, that an archimedean structure places the scalars in $\R$, $\C$ or $\HH$, is classical (Section~\ref{sec:prior}).
+
+Lattices of height $3$, the projective planes, need not come from Hermitian spaces: a projective plane need not be Desarguesian, and the lattice of idempotents of the exceptional Jordan algebra $H_3(\Oc)$ is a plane that is not Desarguesian and carries a transition probability (Remark~\ref{rem:lattices}). The companion paper \cite{He} shows that the chain law nevertheless leaves only the planes that are isomorphic to subplanes of $\R P^2$, $\C P^2$, $\HH P^2$ or $\Oc P^2$ closed under the lattice operations and the orthocomplement, and that the axioms of Cassinelli and Lahti with a state space of finite dimension leave only these four planes themselves. With the maximum in place of the sum, planes that are not Moufang occur \cite[Corollary~8]{He}.
+
+Section~\ref{sec:setting} states the results and outlines their proofs, Section~\ref{sec:examples} gives examples and remarks, Section~\ref{sec:max} replaces the sum in one of the conditions by the maximum, Section~\ref{sec:postulate} derives the chain law from the projection postulate, Section~\ref{sec:prior} relates the results to earlier work, and Section~\ref{sec:conclusions} draws conclusions. Appendix~\ref{sec:proof} proves Theorem~\ref{thm:main}, Appendix~\ref{sec:converse} proves Theorem~\ref{thm:converse} and Corollary~\ref{cor:born}, Appendix~\ref{sec:maxproofs} proves the results of Section~\ref{sec:max}, Appendix~\ref{sec:postproofs} those of Section~\ref{sec:postulate}, and Appendix~\ref{sec:checks} describes the computer checks that accompany the paper.
+
+\section{Setting and results}\label{sec:setting}
+
+Throughout, $D$ is a division ring with an involution $\lambda\mapsto\lambda^*$, that is, an additive bijection with $(\lambda\mu)^*=\mu^*\lambda^*$ and $\lambda^{**}=\lambda$; if $D$ is commutative the identity is allowed. $V$ is a right vector space over $D$ of finite dimension $n$, with a Hermitian form: a biadditive map $\ip{\cdot}{\cdot}\colon V\times V\to D$ with
+\[\ip{u\alpha}{w\beta}=\alpha^*\ip{u}{w}\beta,\qquad \ip{w}{u}=\ip{u}{w}^*,\]
+which is anisotropic: $q(v):=\ip{v}{v}\ne0$ for $v\ne0$. Then $q(v)^*=q(v)$ and $q(v\lambda)=\lambda^*q(v)\lambda$. Write $u\perp w$ for $\ip{u}{w}=0$, a symmetric relation; if $u\perp w$ then $q(u+w)=q(u)+q(w)$.
+
+$L(V)$ is the lattice of all subspaces, with $P^\perp=\{w\in V:\ip{u}{w}=0\text{ for all }u\in P\}$. The form is anisotropic, hence nondegenerate, on every subspace, and $V$ has finite dimension, so $V=P\oplus P^\perp$ and $P^{\perp\perp}=P$ for every $P\in L(V)$; we write $v=v_P+v_{P^\perp}$ accordingly. In infinite dimension the orthoclosed subspaces, those with $P^{\perp\perp}=P$, take the place of $L(V)$ (Remark~\ref{rem:infinite}). For $v\ne0$ let $\lin v=vD$ be its line. For a line $x=\lin v$ and $P\in L(V)$: $x\le P$ iff $v\in P$; $x\perp P$ iff $v\in P^\perp$ iff $v_P=0$; and if $x\not\perp P$ we put $x_P:=\lin{v_P}$, which does not depend on the choice of $v$ since $(v\lambda)_P=v_P\lambda$. In lattice terms $x_P=(x\vee P^\perp)\wedge P$, the Sasaki projection of $x$ on $P$.
+
+\begin{definition}
+A \emph{transition probability} on $V$ is a map $p$ from pairs $(x,P)$, with $x$ a line and $P\in L(V)$, to $[0,1]$, such that for all lines $x$ and all $P,Q\in L(V)$:
+\begin{itemize}
+\item[(T1)] $p(x,P)=1$ if and only if $x\le P$, and $p(x,P)=0$ if and only if $x\perp P$;
+\item[(T2)] $p(x,P)+p(x,P^\perp)=1$;
+\item[(T3)] $p(x,Q)=p(x,P)\,p(x_P,Q)$ whenever $Q\le P$ and $x\not\perp P$.
+\end{itemize}
+\end{definition}
+
+Condition (T3) is the chain law. With $Q=x_P$ it gives $p(x,x_P)=p(x,P)$, which implies the minimal disturbance condition of \cite{CL} (see \S\ref{sec:postulate}).
+
+On $K\in\{\R,\C,\HH\}$ we write $z\mapsto\conj z$ for the standard conjugation, $|z|=(z\conj z)^{1/2}$ and $\Rea z=\frac12(z+\conj z)$. Real numbers are central in $K$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge3$ and let $p$ be a transition probability on $V$. Then $D$ has characteristic $0$, and there are $K\in\{\R,\C,\HH\}$ and an injective ring homomorphism $\varphi\colon D\to K$ with dense image such that, for all nonzero $v,w\in V$, all $\lambda\in D$ and all $P\in L(V)$:
+\begin{itemize}
+\item[(i)] $\varphi(q(w)^{-1}q(v))$ is a positive real number;
+\item[(ii)] $\varphi(q(v)^{-1}\lambda^*q(v))=\conj{\varphi(\lambda)}$;
+\item[(iii)] $p(\lin v,P)=\varphi(q(v)^{-1}q(v_P))$.
+\end{itemize}
+The absolute value $\lambda\mapsto|\varphi(\lambda)|$ on $D$ is determined by $p$, and $K$ is, up to isomorphism, the completion of $D$ for it.
+\end{theorem}
+
+\begin{theorem}\label{thm:converse}
+Let $n\ge3$, $K\in\{\R,\C,\HH\}$, and let $\varphi\colon D\to K$ be a ring homomorphism with $\varphi(1)=1$ such that $\varphi(q(w)^{-1}q(v))$ is a positive real number for all nonzero $v,w\in V$. Then:
+\begin{itemize}
+\item[(a)] $p_\varphi(\lin v,P):=\varphi(q(v)^{-1}q(v_P))$ is well defined and is a transition probability on $V$;
+\item[(b)] $\varphi$ satisfies (ii) of Theorem~\ref{thm:main};
+\item[(c)] if $\psi\colon D\to K'$ is another such homomorphism, then $p_\varphi=p_\psi$ if and only if $|\varphi(\lambda)|=|\psi(\lambda)|$ for all $\lambda\in D$.
+\end{itemize}
+\end{theorem}
+
+So the transition probabilities on $V$ are exactly the maps $p_\varphi$, and $p_\varphi\mapsto|\varphi|$ is a bijection onto the absolute values on $D$ of the form $|\varphi|$, with $\varphi$ as in Theorem~\ref{thm:converse}. When the values of $q$ are central in $D$, as they are whenever $D$ is commutative, (ii) reads $\varphi(\lambda^*)=\conj{\varphi(\lambda)}$.
+
+\begin{corollary}\label{cor:born}
+In the situation of Theorem~\ref{thm:main}, fix a nonzero $e\in V$ and an orthogonal basis $e_1,\dots,e_n$ of $V$, put $d_i=\varphi(q(e)^{-1}q(e_i))$, a positive real number, and define $\Phi\colon V\to K^n$ by $\Phi(\sum_ie_i\lambda_i)=(\sqrt{d_i}\,\varphi(\lambda_i))_i$. Then $\Phi$ is injective and additive, $\Phi(v\lambda)=\Phi(v)\varphi(\lambda)$, and
+\[\textstyle\sum_i\conj{\Phi(u)_i}\,\Phi(w)_i=\varphi\bigl(q(e)^{-1}\ip{u}{w}\bigr)\qquad(u,w\in V).\]
+For every $P\in L(V)$, $\Phi(v_P)$ is the orthogonal projection of $\Phi(v)$ on the $K$-span of $\Phi(P)$, and
+\[p(\lin v,P)=\frac{\|\Phi(v_P)\|^2}{\|\Phi(v)\|^2}.\]
+So $p$ is the Born weight of $K^n$, read through $\Phi$. If $\varphi$ is onto, for instance if $D$ is complete for $|\varphi(\cdot)|$, then $\Phi$ is a bijection and carries $L(V)$ onto the lattice of subspaces of $K^n$.
+\end{corollary}
+
+In particular $p(x,y)=p(y,x)$ for all lines $x$ and $y$. Rovelli takes this symmetry as an assumption for a system of $N$ bits \cite[\S III.C]{Ro}; where (T1)--(T3) hold and $N\ge2$, so that the dimension $2^N$ is at least $4$, it follows from Corollary~\ref{cor:born}. In dimension $2$ it can fail (Example~\ref{ex:dim2}).
+
+\emph{Outline of the proofs.} Appendix~\ref{sec:proof} proves Theorem~\ref{thm:main}. Conditions (T1)--(T3) give additivity over orthogonal subspaces (Lemma~\ref{lem:add}). For nonzero orthogonal vectors $a$ and $b$, the odds $\om(a,b)$, the ratio of the probabilities of $\lin a$ and $\lin b$ from $\lin{a+b}$ (Definition~\ref{def:odds}), are also the ratio of their probabilities from every line $\lin v$ with $v-a-b$ orthogonal to $a$ and $b$ (Lemma~\ref{lem:anyroot}), and they obey a multiplicative and an additive law (Lemma~\ref{lem:laws}). Scaling a vector by $\lambda$ multiplies the odds by a factor $c(\lambda)$, and $c$ is multiplicative on $D$ (Lemma~\ref{lem:size}). The defect $E(y)=c(1+y)-1-c(y)$ changes in a fixed way when $y$ is multiplied by a quotient of values of the form (Lemma~\ref{lem:defect}); this yields the parallelogram law for $c$ (Lemma~\ref{lem:parallelogram}), so that $c^{1/2}$ is an archimedean absolute value on $D$ (Lemma~\ref{lem:absval}). A form of Frobenius's theorem and Ostrowski's theorem identify the completion of $D$ with $\R$, $\C$ or $\HH$ (Lemmas~\ref{lem:frobenius} and~\ref{lem:completion}), and the transition probability is then read off from the odds. Appendix~\ref{sec:converse} proves Theorem~\ref{thm:converse} and Corollary~\ref{cor:born}.
+
+\section{Examples and remarks}\label{sec:examples}
+
+\begin{example}[dimension two]\label{ex:dim2}
+If $n=2$, every map that satisfies (T1) satisfies (T3): if $Q\le P$ and $x\not\perp P$, then either $P=V$, where $x_P=x$, or $P$ is a line and $Q\in\{0,P\}$, where both sides of (T3) agree by (T1). So the map with $p(x,P)=\frac12$ whenever $x\not\le P$ and $x\not\perp P$, and with the values that (T1) prescribes otherwise, is a transition probability on every anisotropic plane; for instance on $\F_3^2$ with $\ip{u}{w}=u_1w_1+u_2w_2$, which is anisotropic because $-1$ is not a square modulo $3$. Theorem~\ref{thm:main} fails for $n=2$, even in its claim on the characteristic. Nor need a transition probability on a plane be symmetric: in the map above, change the values at $(x,y)$ and $(x,y^\perp)$, for one line $x$ and one orthogonal pair $y,y^\perp$ other than $x,x^\perp$, to $\frac13$ and $\frac23$; the result is again a transition probability, with $p(x,y)=\frac13$ and $p(y,x)=\frac12$.
+\end{example}
+
+\begin{example}[(T2) and (T3) are independent]\label{ex:indep}
+On $\Q^3$ with the standard form take $x=\lin{(1,1,1)}$, $P=\lin{e_1}\oplus\lin{e_2}$ and $Q=\lin{e_1}$. For the Born weight, $p(x,P)=\frac23$, $p(x_P,Q)=\frac12$ and $p(x,Q)=\frac13$.
+\begin{itemize}
+\item[(a)] Put $p(x,P)=1$ if $x\le P$, $0$ if $x\perp P$, and $\frac12$ otherwise. This satisfies (T1) and (T2), and violates (T3) at the triple above: $\frac12\ne\frac12\cdot\frac12$.
+\item[(b)] Compose the Born weight with $f(t)=t^2/(t^2+(1-t)^2)$. Since $f(0)=0$, $f(1)=1$, $0<f(t)<1$ on $(0,1)$ and $f(t)+f(1-t)=1$, (T1) and (T2) hold; but $f(\frac13)=\frac15$ while $f(\frac23)f(\frac12)=\frac25$.
+\item[(c)] The square of the Born weight satisfies (T1) and (T3), and violates (T2): $(\frac23)^2+(\frac13)^2=\frac59$.
+\end{itemize}
+\end{example}
+
+\begin{example}[scalars that carry none]\label{ex:none}
+\begin{itemize}
+\item[(a)] On $\Q^3$ take the form with $q(v)=v_1^2+v_2^2-3v_3^2$. It is anisotropic: if $x^2+y^2=3z^2$ with coprime integers, then $3\mid x^2+y^2$ forces $3\mid x$ and $3\mid y$, as $-1$ is not a square modulo $3$, so $9\mid 3z^2$ and $3\mid z$. The only ring homomorphism from $\Q$ to $\R$, $\C$ or $\HH$ is the inclusion, and it sends $q(e_1)^{-1}q(e_3)=-3$ to a negative number. By Theorem~\ref{thm:main}(i) this space carries no transition probability.
+\item[(b)] Let $D$ be a field with the identity involution in which $-1$ is a sum of squares. By (ii), $\varphi(D)\subseteq\R$, which is impossible, as $\varphi(-1)=-1$ would be a sum of squares in $\R$. So no anisotropic space of dimension at least $3$ over $D$ carries a transition probability. This applies to the $\ell$-adic fields $\Q_\ell$. For odd $\ell$ the congruence $s^2+t^2\equiv-1$ has a solution (the values of $s^2$ and of $-1-t^2$ modulo $\ell$ form two sets of $\frac{\ell+1}2$ elements); in it $s$ or $t$ is prime to $\ell$, so it lifts by Hensel's lemma. In $\Q_2$, $-7$ is a square and $-1=-7+2^2+1^2+1^2$.
+\item[(c)] On $\R(t)^3$ take the form with $q(v)=v_1^2+v_2^2+v_3^2$, which is anisotropic since $\R(t)$ is formally real. By (ii), $\varphi(\R(t))\subseteq\R$. The restriction of $\varphi$ to $\R$ is a ring endomorphism of $\R$, hence the identity, and then $\varphi(t-\varphi(t))=0$ contradicts injectivity. So a form can be positive definite for every ordering of $D$ and still carry no transition probability; by (i) the ordering must come from an embedding of $D$ in $\R$.
+\end{itemize}
+\end{example}
+
+\begin{example}[scalars that carry several]\label{ex:several}
+On $\Q(\sqrt2)^3$ with the standard form, the two embeddings $\sigma_\pm$ of $\Q(\sqrt2)$ in $\R$ both satisfy the hypothesis of Theorem~\ref{thm:converse}, since the values of $q$ are sums of squares. They are the only ring homomorphisms of $\Q(\sqrt2)$ into $\R$, $\C$ or $\HH$, and $|\sigma_+|\ne|\sigma_-|$ (at $1+\sqrt2$), so by Theorem~\ref{thm:converse}(c) there are exactly two transition probabilities. Conjugating every coordinate, $\sqrt2\mapsto-\sqrt2$, is an automorphism of $L(V)$ that commutes with $\perp$, since the form has rational coefficients, and it exchanges the two; so they are two maps on one lattice, and isomorphic as structures. For $v=(1,1+\sqrt2,0)$ and $P=\lin{e_1}$, $q(v)=4+2\sqrt2$, and $p(\lin v,P)$ is $1/(4+2\sqrt2)$ for one and $1/(4-2\sqrt2)$ for the other. For the form with $q(v)=v_1^2+\sqrt2\,v_2^2+v_3^2$, $\sigma_-$ sends $q(e_1)^{-1}q(e_2)=\sqrt2$ to $-\sqrt2$, and there is exactly one.
+
+On $\R^n$, $\C^n$ and $\HH^n$ with the standard forms ($n\ge3$), condition (i) forces $\varphi$ to send positive reals to positive reals, hence to fix $\R$; so $\varphi$ is $\R$-linear and $|\varphi|$ is the standard absolute value, and the Born weight is the only transition probability. There Gleason's theorem \cite{Gl} gives the same conclusion from (T1) and Lemma~\ref{lem:add}.
+\end{example}
+
+\begin{remark}[lattices]\label{rem:lattices}
+Let $L$ be an irreducible orthocomplemented lattice of finite height $h\ge4$ in which every element is a join of atoms and the covering property holds. Then $L$ is isomorphic to $L(V)$ for an anisotropic Hermitian space $V$ of dimension $h$ over a division ring with involution \cite[Theorem~5]{CL}, \cite[\S3]{H95}. In $L$, $x\perp P$ means $x\le P^\perp$ and $x_P=(x\vee P^\perp)\wedge P$, so (T1)--(T3) are conditions on $L$ alone, and Theorems~\ref{thm:main} and~\ref{thm:converse} apply. In particular an automorphism of $L$ that commutes with $\perp$ carries a transition probability to a transition probability, and where there is only one, it keeps it. In height $3$ the coordinatization can fail. The projection lattice of the exceptional Jordan algebra $H_3(\Oc)$ is a projective plane that is not Desarguesian, so it is not $L(V)$ for any $V$; Niestegge shows that its conditional probabilities exist, are unique, and are given by the Jordan triple product \cite[Proposition~3.1]{Ni}. The map $p(x,P)=\tr(x\circ P)$ satisfies (T1)--(T3) on this plane, with $x_P$ as above \cite[Proposition~3.1]{He}; in Niestegge's terms, the conditional probability of the pure state $x$ given $P$ is the pure state $x_P$. So a version of Theorem~\ref{thm:main} for abstract lattices of height $3$ has to admit the octonions, and octonions over subfields of $\R$ as well \cite[Remark~3.2]{He}. The companion paper shows that nothing else has to be admitted \cite[Theorem~1]{He}: an orthocomplemented projective plane carries a transition probability if and only if it is isomorphic to a subplane of $\R P^2$, $\C P^2$, $\HH P^2$ or $\Oc P^2$ closed under $\vee$, $\wedge$ and $\perp$.
+
+Niestegge (private communication) states the hypothesis for an abstract lattice in this form: for each atom $x$ there is a state $\mu_x$ with $\mu_x(x)=1$, a condition weaker than a unital state space, and $\mu_{x_P}(Q)=\mu_x(Q)/\mu_x(P)$ whenever $Q\le P$. With $\mu_x=p(x,\cdot)$ the second condition is (T3). A state is additive, whereas (T2) asks additivity only for $P$ and $P^\perp$, and on $L(V)$ Lemma~\ref{lem:add} derives the rest; (T1) asks that $\mu_x(P)\ne0$ unless $x\perp P$, which the quotient requires; and uniqueness is not assumed (Example~\ref{ex:several}).
+\end{remark}
+
+\begin{remark}[infinite dimension]\label{rem:infinite}
+The proof of Theorem~\ref{thm:main} uses (T1)--(T3) only for subspaces that are finite-dimensional or orthogonal complements of finite-dimensional ones, and, in (iii), the decomposition $v=v_P+v_{P^\perp}$. So let $V$ be an orthomodular space of any dimension $n\ge3$, that is, a Hermitian space in which $V=P\oplus P^\perp$ for every orthoclosed subspace $P$, one with $P=P^{\perp\perp}$, and let $p$ be defined on the lines and the orthoclosed subspaces and satisfy (T1)--(T3). Then $D$ has characteristic $0$ and there is a $\varphi$ with (i)--(iii). After the rescaling of Corollary~\ref{cor:born}, $D$ becomes a subring of $K$ closed under conjugation, on which the form is positive definite. If $V$ has infinite dimension, it is then a real, complex or quaternionic Hilbert space. For $K=\R$ this is a theorem of Gross and Keller: an orthomodular space of infinite dimension over a subfield of $\R$, with a positive definite symmetric form, is a real Hilbert space \cite[Theorem~9]{GKe}. They note that their results have analogues for Hermitian forms \cite[\S0]{GKe}, and the proof of their Theorem~9 applies to $V$ as it stands, with $D\cap\R$ in place of the field: it shows that the values $q(v)$ fill an interval of $\R$, so $D\cap\R=\R$, and $D$, which lies between $\R$ and $K$, is $\R$, $\C$ or $\HH$. By the theorem of Piron, Amemiya and Araki \cite{AA}, \cite[\S1]{H95}, $V$ is then complete. So in infinite dimension a transition probability that obeys the chain law takes the place of the orthonormal sequence in Sol\`er's theorem \cite{So}. Corollary~\ref{cor:infinitedim} obtains (T1)--(T3), and so this conclusion, from the axioms of Cassinelli and Lahti when the pure states span a dense subspace and the faces of the $2$-dimensional subspaces in the state space are weakly compact.
+\end{remark}
+
+\begin{example}[an average of two transition probabilities]\label{ex:average}
+On $V=\Q(\sqrt2)^3$ with the standard form, let $p_\pm$ be the two transition probabilities of Example~\ref{ex:several}, and put $p=\frac12(p_++p_-)$. For $x=\lin v$ write $q(v)^{-1}q(v_P)=a+b\sqrt2$ with $a,b\in\Q$; then $p(x,P)=a$. Like $p_\pm$, $p$ satisfies (T1) and (T2), is additive on orthogonal subspaces and is symmetric on atoms. It violates (T3): if $Q\le P$ and $q(v_P)^{-1}q(v_Q)=a'+b'\sqrt2$, then $p(x,Q)-p(x,P)\,p(x_P,Q)=2bb'$. For $v=(1,1+\sqrt2,1)$, $P=\lin{e_1}\oplus\lin{e_2}$ and $Q=\lin{e_1}$, one finds $p(x,Q)=5/17$ and $p(x,P)\,p(x_P,Q)=6/17$.
+
+Let $S$ be the set of $\sigma$-convex combinations of the states $p(x,\cdot)$, as functions on $L(V)$. By (T1), a combination $\sum_i\lambda_i\,p(x_i,\cdot)$ with all $\lambda_i>0$ equals $1$ at $P$ exactly when every $x_i\le P$. So every state in $S$ has a support, the join of the $x_i$; $p(x,\cdot)$ is the only state in $S$ that equals $1$ at the atom $x$; the pure states, the extreme points of $S$, are exactly the states $p(x,\cdot)$, and they correspond to the atoms; and $S$ determines the order of $L(V)$. Minimal disturbance holds with the atom $x_P$: if $x\not\perp P$, then $P=(P\wedge x^\perp)\oplus x_P$ and $p(x,P\wedge x^\perp)=0$, so $p(x,x_P)=p(x,P)$; this uses only (T1) and additivity. Thus $S$ has a sufficient set of pure states, the Jauch--Piron property, the identification of pure states and minimal disturbance, as Axiom~6 of \cite[\S3.2]{CL} requires, while $p$ violates (T3).
+
+The example is not a model of the second set of axioms of \cite{CL}, Axioms~2, 4 and~7, with propositions $L(V)$ and a state space of finite dimension, or any state space that meets condition (H) of Section~\ref{sec:postulate}, since those axioms then imply (T3) (Theorem~\ref{thm:postulate}). Nor does $(S,L(V))$ admit filters as in Axiom~7 with $L(V)$ in place of the extreme effects. Let $a\in L(V)$, and let $\theta$ be a filter with $\theta(\alpha)(V)=\alpha(a)$ for all pure states $\alpha$. For $\alpha=p(x,\cdot)$ with $p(x,a)\ne0$, purity and repeatability \cite[\S4.1]{CL} give $\theta(\alpha)=p(x,a)\,\beta$ with $\beta$ pure and $\beta(a)=1$, and ideality, with \cite[\S4.2, Lemma~3]{CL}, gives $p(x,s(\beta))=p(x,a)$. Since $p(x,a)=p(x,y)+p(x,a\wedge y^\perp)$ for an atom $y\le a$, and $p(x,a\wedge y^\perp)=0$ only for $y=x_a$, it follows that $\theta(p(x,\cdot))=p(x,a)\,p(x_a,\cdot)$. Filters are operations and so are linear \cite[Remark~5]{CL}, but this map has no linear extension. If $e_1,e_2$ and $f_1,f_2$ are orthogonal bases of one plane, then $p(\lin{e_1},\cdot)+p(\lin{e_2},\cdot)=p(\lin{f_1},\cdot)+p(\lin{f_2},\cdot)$, because the same holds for $p_+$ and for $p_-$. But for $f_1=(1,1,0)$, $f_2=(1,-1,0)$, $a=\lin{(1,\sqrt2,1)}^\perp$ and $b=\lin{e_1}$, the images of the two sums take the values $11/16$ and $155/272$ at $b$. So $(S,L(V))$ has the structure of \cite[Corollary~1]{CL} and satisfies their Axiom~6, but it is not a model of their second set of axioms. Cassinelli and Lahti remark at the end of \cite[\S4]{CL} that pairs with the structure of Corollary~1 might be models of their weaker set of axioms (1, 3, 5 and~6) and not of their stronger one (2, 4 and~7).
+\end{example}
+
+\section{A maximum in place of the sum}\label{sec:max}
+
+Condition (T2) asks that the probabilities of $P$ and of $P^\perp$ add up to $1$. With (T1) and the chain law, this sum makes the absolute value of Theorem~\ref{thm:main} archimedean. This section replaces the sum by the maximum and finds non-archimedean absolute values instead. By a lemma of Bohnenblust, the sum and the maximum are, up to a power, the only laws of their kind for the probability of an orthogonal sum.
+
+\begin{lemma}[Bohnenblust]\label{lem:bohnenblust}
+Let $F\colon[0,\infty)^2\to[0,\infty)$ satisfy, for all $a,b,c,r\ge0$,
+\[F(ra,rb)=r\,F(a,b),\qquad F(a,b)=F(b,a),\qquad F(0,1)=1,\qquad F\bigl(a,F(b,c)\bigr)=F\bigl(F(a,b),c\bigr),\]
+and let $F(a,b)\le F(a',b')$ whenever $a\le a'$ and $b\le b'$. Then either $F(a,b)=(a^s+b^s)^{1/s}$ for some $0<s<\infty$, or $F(a,b)=\max(a,b)$.
+\end{lemma}
+
+This is Bohnenblust's lemma \cite{Bo}, in the form stated in \cite[Theorem~1]{Cu}; no continuity is assumed. Bohnenblust used it to characterize the spaces $L_p$, where the triangle inequality of the norm restricts the exponent to $s\ge1$ \cite[proof of Theorem~3]{Cu}. Nothing here does.
+
+Let $n\ge3$, and let $p'$ map pairs $(x,P)$, with $x$ a line and $P\in L(V)$, to $[0,1]$, so that $p'(x,P)=0$ if and only if $x\perp P$, $p'(x,V)=1$, (T3) holds, and the probability of an orthogonal sum is a function of the probabilities of its parts:
+\[p'(x,P\oplus Q)=F\bigl(p'(x,P),p'(x,Q)\bigr)\qquad\text{whenever }P\perp Q,\]
+for a map $F$ as in Lemma~\ref{lem:bohnenblust}. Since $F(a,0)=a$, $p'(x,P)=p'(x,V)=1$ for $x\le P$, and $F\bigl(p'(x,P),p'(x,P^\perp)\bigr)=1$ for all $x$ and $P$. If $F(a,b)=(a^s+b^s)^{1/s}$, then $(p')^s$ satisfies (T2), and also (T1), since $p'(x,P)=1$ forces $p'(x,P^\perp)=0$, that is $x\le P$; powers keep (T3), so $(p')^s$ is a transition probability, and Theorems~\ref{thm:main} and~\ref{thm:converse} describe $p'$. The square of the Born weight in Example~\ref{ex:indep}(c) is the case $s=\frac12$, and as $s\to\infty$ the power sums tend to the maximum. If $F$ is the maximum, $p'$ is a transition possibility in the sense of Definition~\ref{def:possibility} below, and (T1) fails: if a line $x$ lies neither in $P$ nor in $P^\perp$, one of $p'(x,P)$ and $p'(x,P^\perp)$ is $1$. So under (T1) and (T3) every law of the whole as in Lemma~\ref{lem:bohnenblust} is a power of the sum, and the conclusions of Theorems~\ref{thm:main} and~\ref{thm:converse} hold with (T2) replaced by any such law, for a power of the transition probability.
+
+The chain law already gives part of the hypotheses of Lemma~\ref{lem:bohnenblust}. If $P_1\perp P_2$ lie in $P$, $x\not\perp P$ and $y=x_P$, then (T3) gives $F(\lambda a,\lambda b)=\lambda F(a,b)$ for $\lambda=p'(x,P)$, $a=p'(y,P_1)$ and $b=p'(y,P_2)$, and it gives $p'(x,P)\le p'(x,R)$ for $P\le R$, so that $F(a,b)\ge\max(a,b)$; the lattice gives the symmetry, the associativity and $F(a,0)=a$. The lemma asks for more: homogeneity on all of $[0,\infty)^2$, which the chain law does not give where the values of $p'$ do not fill $[0,1]$, as over $\Q$, or form a discrete set, as for the gauges of Example~\ref{ex:types} below; and monotonicity in each argument, which it does not give at all. Without that monotonicity the conclusion of the lemma fails, even for a law of the whole that is homogeneous on all pairs of nonnegative rational numbers (Example~\ref{ex:law}).
+
+\begin{definition}\label{def:possibility}
+A \emph{transition possibility} on $V$ is a map $\Pi$ from pairs $(x,P)$, with $x$ a line and $P\in L(V)$, to $[0,1]$, such that for all lines $x$ and all $P,Q\in L(V)$:
+\begin{itemize}
+\item[(T1$'$)] $\Pi(x,P)=0$ if and only if $x\perp P$;
+\item[(T2$'$)] $\max\bigl(\Pi(x,P),\Pi(x,P^\perp)\bigr)=1$;
+\item[(T3)] $\Pi(x,Q)=\Pi(x,P)\,\Pi(x_P,Q)$ whenever $Q\le P$ and $x\not\perp P$.
+\end{itemize}
+A \emph{gauge} on $V$ is a map $N\colon V\to[0,\infty)$ such that
+\begin{itemize}
+\item[(N1)] $N(v)=0$ if and only if $v=0$;
+\item[(N2)] $N(u+w)=\max\bigl(N(u),N(w)\bigr)$ whenever $u\perp w$;
+\item[(N3)] there is a map $c\colon D\to[0,\infty)$ with $N(v\lambda)=N(v)\,c(\lambda)$ for all $v\in V$ and $\lambda\in D$.
+\end{itemize}
+We call $c$ the \emph{scale} of $N$.
+\end{definition}
+
+By (T1$'$) and (T2$'$), $\Pi(x,P)=1$ whenever $x\le P$. The \emph{support}, which is $0$ at $(x,P)$ if $x\perp P$ and $1$ otherwise, is a transition possibility on every anisotropic space; in the notation of the next theorem it is $\Pi_N$ for a gauge $N$ that is constant on $V\setminus\{0\}$.
+
+\begin{theorem}\label{thm:max}
+Let $n\ge3$.
+\begin{itemize}
+\item[(a)] If $N$ is a gauge on $V$, then $\Pi_N(\lin v,P)=N(v_P)/N(v)$ is a transition possibility.
+\item[(b)] Every transition possibility is $\Pi_N$ for a gauge $N$, which it determines up to a positive factor.
+\item[(c)] The scale $c$ of a gauge $N$ is a non-archimedean absolute value on $D$, possibly trivial: $c(\lambda)=0$ only for $\lambda=0$, $c(\lambda\mu)=c(\lambda)\,c(\mu)$ and $c(\lambda+\mu)\le\max\bigl(c(\lambda),c(\mu)\bigr)$. Moreover $c(\lambda^*)=c(\lambda)$, $c(\ip uw)^2\le c(q(u))\,c(q(w))$ and $N(u+w)\le\max\bigl(N(u),N(w)\bigr)$ for all $\lambda,\mu\in D$ and $u,w\in V$.
+\item[(d)] If $c$ is trivial, then $N$ is constant on $V\setminus\{0\}$, and $\Pi_N$ is the support.
+\end{itemize}
+\end{theorem}
+
+So a transition possibility other than the support needs a nontrivial non-archimedean absolute value on $D$ that the involution preserves. On $\Q(i)^n$ with complex conjugation, for instance, the scale cannot be the $\gamma$-adic absolute value for a prime factor $\gamma$ in $\mathbb{Z}[i]$ of a prime $\ell\equiv1\pmod4$: conjugation exchanges $\gamma$ and $\bar\gamma$, and $|\gamma|_\gamma<1=|\bar\gamma|_\gamma$. If $N=c_0\circ q$ for an absolute value $c_0$ on $D$, then $\Pi_N(\lin v,P)=c_0\bigl(q(v)^{-1}q(v_P)\bigr)$: the absolute value takes the place of the homomorphism $\varphi$ of Theorem~\ref{thm:main}(iii).
+
+Appendix~\ref{sec:maxproofs} proves Theorem~\ref{thm:max}. Part (b) follows from Theorem~\ref{thm:weights} below, whose proof follows Appendix~\ref{sec:proof} as far as Lemma~\ref{lem:size} using (T1$'$) and (T3) alone; the scale of the gauge is the map $c$ of that lemma. (T2) makes $c$ the square of an archimedean absolute value (Lemma~\ref{lem:absval}), and (T2$'$) makes it a non-archimedean one.
+
+Over the rational numbers, with the identity involution, the gauges are as follows. We write $|\cdot|_\ell$ for the $\ell$-adic absolute value and $\Q_\ell$ for the field of $\ell$-adic numbers, and extend the form to $\Q_\ell^n$.
+
+\begin{proposition}\label{prop:Qmax}
+Let $D=\Q$, with the identity involution, and $n\ge3$.
+\begin{itemize}
+\item[(i)] If the scale of a gauge is not trivial, it is $|\cdot|_\ell^\sigma$ for a prime $\ell$ and some $\sigma>0$.
+\item[(ii)] The form then has no nonzero zero in $\Q_\ell^n$.
+\item[(iii)] The prime $\ell$ is odd.
+\item[(iv)] Conversely, if $\ell$ is odd and the form has no nonzero zero in $\Q_\ell^n$, then $|q|_\ell^\tau$ is a gauge for every $\tau>0$, with scale $|\cdot|_\ell^{2\tau}$.
+\end{itemize}
+\end{proposition}
+
+So the transition possibilities on $\Q^n$ other than the support belong to the odd primes at which the form has no zero. Their gauges need not be powers of $|q|_\ell$ (Example~\ref{ex:types}); Proposition~\ref{prop:Qtypes} below determines them.
+
+\begin{example}[types]\label{ex:types}
+On $\Q^3$ let $q(v)=v_1^2+v_2^2+3v_3^2$. The argument of Example~\ref{ex:none}(a), with $3$-adic integers in place of integers, shows that the form has no nonzero zero in $\Q_3^3$, so $|q|_3$ is a gauge. Call a nonzero vector $v$ even or odd as the $3$-adic valuation $\nu(v)$ of $q(v)$ is even or odd; this is its type in the sense of \cite[Definition~21]{GK}. For $t>0$ let $N_t(v)=|q(v)|_3$ for even $v$, $N_t(v)=t\,|q(v)|_3$ for odd $v$, and $N_t(0)=0$. Then $N_t$ is a gauge if and only if $\frac13\le t\le3$. Indeed, (N1) is clear, and (N3) holds with scale $|\cdot|_3^2$, since $q(v\lambda)=\lambda^2q(v)$ changes $\nu$ by an even number. For orthogonal $u,w\ne0$, $\nu(u+w)=\min\bigl(\nu(u),\nu(w)\bigr)$, because $|q|_3$ is a gauge, and if $\nu(u)=\nu(w)$, then $u$, $w$ and $u+w$ have the same type. So $N_t$ satisfies (N2) exactly when $N_t(u)\ge N_t(w)$ for all orthogonal $u,w$ with $\nu(u)<\nu(w)$. If $u$ and $w$ have the same type, this holds. If $u$ is even and $w$ odd, it says $3^{\nu(w)-\nu(u)}\ge t$, and if $u$ is odd and $w$ even, it says $t\,3^{\nu(w)-\nu(u)}\ge1$. As $\nu(w)-\nu(u)\ge1$, and the orthogonal pairs $(e_1,e_3)$ and $(e_3,3e_1)$ attain $\nu(w)-\nu(u)=1$ in the two cases, (N2) holds exactly when $\frac13\le t\le3$.
+
+The gauges $N_t$ have the same scale, and $N_t/N_{t'}$ is not constant for $t\ne t'$. So the transition possibilities $\Pi_{N_t}$, $\frac13\le t\le3$, are all different, by Theorem~\ref{thm:max}(b); for instance $\Pi_{N_t}(\lin{(1,0,1)},\lin{e_3})=t/3$. Unlike a transition probability (Theorem~\ref{thm:converse}(c)), a transition possibility is not determined by the absolute value that it induces on $D$. By Proposition~\ref{prop:Qtypes} below, the maps $N_t$ are, up to positive factors, all the gauges with scale $|\cdot|_3^2$ on this space.
+\end{example}
+
+\begin{example}[three rational forms]\label{ex:rational}
+Let $n=3$. If $\ell$ is an odd prime and $d$ an integer prime to $\ell$, the form $v_1^2+v_2^2+dv_3^2$ has a nonzero zero $(a,b,1)$ in $\Q_\ell^3$: as in Example~\ref{ex:none}(b), the congruence $a^2+b^2\equiv-d\pmod\ell$ has a solution, in which $a$ or $b$ is prime to $\ell$, and it lifts by Hensel's lemma.
+\begin{itemize}
+\item[(a)] $q(v)=v_1^2+v_2^2+v_3^2$. The form has a zero in $\Q_\ell^3$ at every odd prime $\ell$, so by Proposition~\ref{prop:Qmax} every gauge has trivial scale, and by Theorem~\ref{thm:max}(d) the support is the only transition possibility. The Born weight is the only transition probability, by Theorem~\ref{thm:converse}(c), as the inclusion is the only homomorphism of $\Q$ into $\R$, $\C$ or $\HH$.
+\item[(b)] $q(v)=v_1^2+v_2^2+3v_3^2$. The Born weight is the only transition probability. The form has a zero in $\Q_\ell^3$ for every prime $\ell\ge5$, so the transition possibilities other than the support belong to the prime $3$; they include the maps $\Pi_{N_t}$ of Example~\ref{ex:types}.
+\item[(c)] $q(v)=v_1^2+v_2^2-3v_3^2$. There is no transition probability (Example~\ref{ex:none}(a)). The argument given there shows that the form has no nonzero zero in $\Q_3^3$, so $|q|_3$ is a gauge, and $\Pi_{|q|_3}$ is a transition possibility other than the support. At the primes $\ell\ge5$ the form has a zero in $\Q_\ell^3$.
+\end{itemize}
+\end{example}
+
+\emph{Gauges with a given scale.} Let $N$ be a gauge on $V$ with scale $c$. By Theorem~\ref{thm:max}(c), $c$ is a non-archimedean absolute value on $D$ with $c(\lambda^*)=c(\lambda)$, and if $c$ is trivial, $N$ is constant on $V\setminus\{0\}$ by Theorem~\ref{thm:max}(d). So let $c$ be nontrivial. Its values $\Gamma=c(D^\times)$ form a subgroup of the multiplicative group $(0,\infty)$ other than $\{1\}$, and such a subgroup is either dense in $(0,\infty)$ or equal to $\{\gamma^k:k\in\mathbb{Z}\}$ for a single $\gamma>1$. Put
+\[N_c(v)=c\bigl(q(v)\bigr)^{1/2}\qquad(v\in V).\]
+For $v\ne0$ we call the class of $c(q(v))$ in $\Gamma/\Gamma^2$, where $\Gamma^2=\{g^2:g\in\Gamma\}$, the \emph{type} of $v$. Since $q(v\lambda)=\lambda^*q(v)\lambda$ and $c(\lambda^*)=c(\lambda)$, we have $c(q(v\lambda))=c(\lambda)^2c(q(v))$, so $v\lambda$ has the type of $v$. These are the types of Gross and Künzi \cite[Definition~21]{GK}, written multiplicatively. When $\Gamma$ is discrete there are at most two, and we call $v$ \emph{even} if $c(q(v))\in\Gamma^2$ and \emph{odd} otherwise; for the scale $|\cdot|_3^2$ of Example~\ref{ex:types} these are the even and odd vectors there.
+
+\begin{proposition}\label{prop:types}
+Let $N$ be a gauge on $V$ with nontrivial scale $c$, and let $\Gamma$ and $N_c$ be as above.
+\begin{itemize}
+\item[(a)] $N_c$ is a gauge with scale $c$.
+\item[(b)] If $\Gamma$ is dense in $(0,\infty)$, then $N=a\,N_c$ for some $a>0$.
+\item[(c)] Let $\Gamma=\{\gamma^k:k\in\mathbb{Z}\}$ with $\gamma>1$. Then there are $a>0$ and $t$ with $\gamma^{-1/2}\le t\le\gamma^{1/2}$ such that $N(v)=a\,N_c(v)$ for every even $v$ and $N(v)=a\,t\,N_c(v)$ for every odd $v$. Conversely, for each such $t$ these formulas, with $a=1$, define a gauge $N_{c,t}$ with scale $c$.
+\item[(d)] If, in (c), $V$ has both even and odd vectors, the transition possibilities $\Pi_{N_{c,t}}$, $\gamma^{-1/2}\le t\le\gamma^{1/2}$, are all different. Otherwise every gauge with scale $c$ is a positive multiple of $N_c$.
+\end{itemize}
+\end{proposition}
+
+So a gauge carries at most one parameter besides its scale, and it carries one only when the value group is discrete and both types occur. In every other case the transition possibility with scale $c$ is $\Pi_{N_c}(\lin v,P)=c\bigl(q(v)^{-1}q(v_P)\bigr)^{1/2}$, the form $c_0\circ q$ of the remark after Theorem~\ref{thm:max}, with $c_0=c^{1/2}$.
+
+\begin{proposition}\label{prop:Qtypes}
+Let $D=\Q$, with the identity involution.
+\begin{itemize}
+\item[(i)] If $n\ge5$, the support is the only transition possibility on $V$.
+\item[(ii)] Let $n$ be $3$ or $4$, and let $\ell$ be an odd prime at which the form has no nonzero zero in $\Q_\ell^n$. Then $V$ has vectors $v$ for which the $\ell$-adic valuation $\nu(v)$ of $q(v)$ is even and vectors for which it is odd, and for every $\sigma>0$ the gauges with scale $|\cdot|_\ell^\sigma$ are the positive multiples of the maps $N_t$, $\ell^{-\sigma/2}\le t\le\ell^{\sigma/2}$, with $N_t(v)=|q(v)|_\ell^{\sigma/2}$ if $\nu(v)$ is even and $N_t(v)=t\,|q(v)|_\ell^{\sigma/2}$ if $\nu(v)$ is odd.
+\end{itemize}
+\end{proposition}
+
+In particular the maps $N_t$, $\frac13\le t\le3$, of Example~\ref{ex:types} are, up to positive factors, all the gauges with scale $|\cdot|_3^2$ on that space; there $\gamma=9$. Since $N^\beta$ is a gauge with scale $c^\beta$ whenever $N$ is a gauge with scale $c$, the transition possibilities on that space are the support and the maps $\Pi_{N_t}^\beta$ with $\frac13\le t\le3$ and $\beta>0$. Appendix~\ref{sec:maxproofs} proves Propositions~\ref{prop:types} and~\ref{prop:Qtypes}.
+
+\emph{Weights.} Without (T2) or (T2$'$) the chain law still determines the form of the map. We consider maps $p'$ from pairs $(x,P)$, with $x$ a line and $P\in L(V)$, to $[0,\infty)$ that satisfy (T1$'$), $p'(x,P)=0$ exactly when $x\perp P$, and (T3). For a map $N\colon V\to[0,\infty)$ with (N1) and (N3) put
+\[p_N(\lin v,P)=\frac{N(v_P)}{N(v)}\qquad(v\ne0);\]
+for a gauge $N$ this is $\Pi_N$.
+
+\begin{theorem}\label{thm:weights}
+Let $n\ge3$.
+\begin{itemize}
+\item[(a)] If $N$ satisfies (N1) and (N3), then $p_N$ is well defined and satisfies (T1$'$) and (T3).
+\item[(b)] Every map $p'$ from pairs $(x,P)$ to $[0,\infty)$ that satisfies (T1$'$) and (T3) equals $p_N$ for such an $N$, and $p'$ determines $N$ up to a positive factor.
+\item[(c)] $p_N$ takes values in $[0,1]$ if and only if $N(u)\le N(u+w)$ for all orthogonal $u,w\in V$. In that case, for orthogonal $u,w$ with $u\ne0$,
+\[N(u+w)\,c\bigl(q(u+w)^{-1}q(u)\bigr)\le N(u)\qquad\text{and}\qquad c\bigl(q(u)\bigr)\le c\bigl(q(u+w)\bigr),\]
+where $c$ is the scale of $N$.
+\end{itemize}
+\end{theorem}
+
+We call $N$ a \emph{weight} of $p'$, and its scale, which $p'$ determines, the \emph{scale} of $p'$; it is the map that Lemma~\ref{lem:size} attaches to $p'$ (Lemma~\ref{lem:wsize}). So (T1$'$) and the chain law alone make $p'$ a ratio of weights, and the remaining conditions are laws for $N$ on orthogonal sums. Condition (T2) says that $N(u+w)=N(u)+N(w)$ for orthogonal $u,w$; then $p_N$ is a transition probability, (T1) holding because $N(v_{P^\perp})=0$ only for $v\in P$. Condition (T2$'$) says that $N(u+w)=\max\bigl(N(u),N(w)\bigr)$, that is, that $N$ is a gauge. A law of the whole $F$ says that $N(u+w)/N(v)=F\bigl(N(u)/N(v),N(w)/N(v)\bigr)$ whenever $u\perp w$ and $v-u-w$ is orthogonal to $u$ and to $w$. Products and positive powers of such maps are again such maps: $p_Np_{N'}=p_{NN'}$ and $p_N^\beta=p_{N^\beta}$.
+
+\begin{proposition}\label{prop:nonarch}
+Let $p'$ take values in $[0,1]$ and satisfy (T1$'$) and (T3). If its scale $c$ is non-archimedean, that is, $c(\lambda+\mu)\le\max\bigl(c(\lambda),c(\mu)\bigr)$ for all $\lambda,\mu\in D$, then every weight of $p'$ is a gauge, and $p'$ is a transition possibility. If $c$ is trivial, $p'$ is the support.
+\end{proposition}
+
+With Theorem~\ref{thm:max}(c), Proposition~\ref{prop:nonarch} says that the transition possibilities are exactly the maps with (T1$'$), (T3) and values in $[0,1]$ whose scale is non-archimedean; no law for the probability of an orthogonal sum is needed. The scale of a transition probability is the square of an archimedean absolute value (Lemmas~\ref{lem:size} and~\ref{lem:absval}). Appendix~\ref{sec:maxproofs} proves Theorem~\ref{thm:weights} and Proposition~\ref{prop:nonarch}. The next example has a scale of neither kind.
+
+\begin{example}[a law of the whole other than the sum and the maximum]\label{ex:law}
+On the space $\Q^3$ of Example~\ref{ex:types}, with $q(v)=v_1^2+v_2^2+3v_3^2$, let $p$ be the Born weight, $p(\lin v,P)=q(v_P)/q(v)$. Let $h$ be the map of the nonnegative rational numbers to themselves with $h(0)=0$ and $h(3^km)=3^{-k}m$ for $k\in\mathbb{Z}$ and $m$ a positive rational number whose numerator and denominator are prime to~$3$; equivalently $h(r)=r\,|r|_3^2$. It is multiplicative, and $h(h(r))=r$. Put $p'=h\circ p$.
+\begin{itemize}
+\item[(i)] Since $|q|_3$ is a gauge, $|q(v_P)|_3\le|q(v)|_3$, that is, $|p(x,P)|_3\le1$. Hence $p'\le p$, and $p'$ takes values in $[0,1]$. It satisfies (T1), since $p'(x,P)=1$ forces $p(x,P)=1$, and (T3), since $h$ is multiplicative.
+\item[(ii)] By Lemma~\ref{lem:add}, $p'(x,P\oplus Q)=h\bigl(p(x,P)+p(x,Q)\bigr)$ for $P\perp Q$, so $p'$ has the law of the whole
+\[F(a,b)=h\bigl(h(a)+h(b)\bigr).\]
+On all pairs of nonnegative rational numbers $F$ is symmetric and associative, $F(a,0)=a$, and $F(ra,rb)=r\,F(a,b)$ for rational $r\ge0$, since $h$ is multiplicative and $h\circ h$ is the identity.
+\item[(iii)] For $x=\lin{(1,1,1)}$, $q(1,1,1)=5$, and $p$ takes the values $\frac15$, $\frac15$ and $\frac35$ at the three coordinate lines. So $p'$ takes the values $\frac15$, $\frac15$ and $\frac1{15}$ there, $\frac25$ at $\lin{e_1}\oplus\lin{e_2}$ and $\frac45$ at $\lin{e_1}\oplus\lin{e_3}$. Thus $F(\frac15,\frac15)=\frac25$ and $F(\frac15,\frac1{15})=\frac45$: on the pairs that occur, $F$ is not monotone in its second argument. A power sum $(a^s+b^s)^{1/s}$ equals $\frac25$ at $(\frac15,\frac15)$ only for $s=1$, and then takes the value $\frac4{15}$ at $(\frac15,\frac1{15})$, while the maximum takes the value $\frac15$ at $(\frac15,\frac15)$; so on the values that occur, $F$ is neither.
+\item[(iv)] No power of $p'$ is a transition probability, and $p'$ is not a transition possibility. For $x=\lin{(1,1,0)}$ and $P=\lin{e_1}$, $p'(x,P)=p'(x,P^\perp)=\frac12$, so (T2) for $(p')^s$ forces $s=1$; for $x=\lin{(1,1,1)}$ and $P=\lin{e_3}$, $p'(x,P)+p'(x,P^\perp)=\frac1{15}+\frac25<1$, and the larger of the two values is less than~$1$.
+\item[(v)] As $p'(\lin v,P)=q(v_P)|q(v_P)|_3^2/\bigl(q(v)|q(v)|_3^2\bigr)$, a weight of $p'$ is $N(v)=q(v)\,|q(v)|_3^2$, and $p'=p\,\Pi^2$ with $\Pi=\Pi_{|q|_3}$, the transition possibility of Example~\ref{ex:types} with $t=1$. The scale of $p'$ is $c(\lambda)=\lambda^2|\lambda|_3^4$, a product of powers of the usual and the $3$-adic absolute value.
+\end{itemize}
+\end{example}
+
+So the parts of the hypotheses of Lemma~\ref{lem:bohnenblust} that the chain law and the lattice give on the values that occur, the homogeneity, the symmetry, the associativity and $F(a,b)\ge\max(a,b)$, do not force the sum or the maximum. The law of Example~\ref{ex:law} is the sum read through the automorphism $h$ of the multiplicative group of positive rational numbers, and $h$ does not preserve the order; this is why the lemma needs monotonicity in each argument.
+
+\emph{Symmetry.} By Corollary~\ref{cor:born} a transition probability is symmetric, $p(x,y)=p(y,x)$ for all lines $x$ and $y$, and so is every map $p'$ at the beginning of this section whose law of the whole is a power sum, since $(p')^s$ is then a transition probability; at height $3$ the companion paper derives the symmetry without coordinates \cite[Theorem~5]{He}. The support is symmetric too. Other transition possibilities need not be: in Example~\ref{ex:types}, $\Pi_{N_t}(\lin{(1,0,1)},\lin{e_3})=t/3$, while $\Pi_{N_t}(\lin{e_3},\lin{(1,0,1)})=1/(3t)$ \cite[Remark~5.3(b)]{He}. The next proposition shows that the asymmetry is always of one kind.
+
+\begin{proposition}\label{prop:symmetry}
+Let $n\ge3$, let $N$ be a gauge on $V$ with nontrivial scale $c$, let $N_c$, the types and the gauges $N_{c,t}$ be as in Proposition~\ref{prop:types}, and put $g(\lin v)=N(v)/N_c(v)$ for $v\ne0$.
+\begin{itemize}
+\item[(a)] $g$ is well defined on lines, and for lines $x=\lin v$ and $y=\lin w$ that are not orthogonal
+\[\Pi_N(x,y)=\Pi_{N_c}(x,y)\,\frac{g(y)}{g(x)},\qquad\Pi_{N_c}(x,y)=\frac{c(\ip vw)}{\bigl(c(q(v))\,c(q(w))\bigr)^{1/2}}=\Pi_{N_c}(y,x).\]
+\item[(b)] Hence $\Pi_N(x,y)\,g(x)^2=\Pi_N(y,x)\,g(y)^2$, and for every cycle of lines $x_0,x_1,\dots,x_k=x_0$ in which consecutive lines are not orthogonal,
+\[\prod_{i=1}^k\Pi_N(x_{i-1},x_i)=\prod_{i=1}^k\Pi_N(x_i,x_{i-1}).\]
+\item[(c)] If $N$ is a positive multiple of $N_c$, then $\Pi_N=\Pi_{N_c}$ is symmetric. Otherwise the value group is discrete, both types occur, and $N$ is a positive multiple of $N_{c,t}$ for some $t\ne1$. Then, with $\varepsilon(x)=1$ for odd lines $x$ and $\varepsilon(x)=0$ for even ones,
+\[\Pi_N(x,y)=t^{2(\varepsilon(y)-\varepsilon(x))}\,\Pi_N(y,x)\qquad\text{and}\qquad\Pi_{N_{c,1/t}}(x,y)=\Pi_{N_{c,t}}(y,x),\]
+and $\Pi_N$ is not symmetric.
+\end{itemize}
+\end{proposition}
+
+So the two laws for the probability of an orthogonal sum differ on symmetry. The sum forces it. The maximum allows its failure, but only by a factor $g(y)/g(x)$ that cancels along every cycle. Where the value group is discrete and both types occur, the transition possibilities with scale $c$ are those of the gauges $N_{c,t}$, $\gamma^{-1/2}\le t\le\gamma^{1/2}$ (Proposition~\ref{prop:types}); the map $t\mapsto1/t$ preserves this interval and reverses each of them, and $t=1$ gives the only symmetric one. In Example~\ref{ex:types}, $g$ is $1$ on even and $t$ on odd lines. The companion paper reads $t\mapsto1/t$ as the polarity of $q$ on an edge of the building of $\mathrm{PGL}_3(\Q_3)$, and $\Pi_{N_t}$ as a weighted geometric mean of the transition possibilities read from the two ends of that edge; a segment of this kind arises at every edge of a triangle building that a polarity reverses without fixing a chamber, also on planes that are not Moufang \cite[Remark~5.3(b) and Propositions~5.5 and~5.6]{He}. Appendix~\ref{sec:maxproofs} proves Proposition~\ref{prop:symmetry}.
+
+\section{The projection postulate}\label{sec:postulate}
+
+Cassinelli and Lahti give two sets of axioms on the states and effects of a system \cite{CL}. For the orthomodular spaces given by the coordinatization theorem, with pure states in bijection with atoms and minimal disturbance (if $p(x,P)\ne0$, there is an atom $y\le P$ with $p(x,y)=p(x,P)$), they note that ``it is not known if'' the probabilities between atoms are related to the form \cite[\S5.2]{CL}, and of the hope that such conditions force a classical Hilbert space they write that ``it remains a conjecture for now'' \cite[\S5.4]{CL}. Condition (T3) implies minimal disturbance (take $Q=x_P$), and in finite dimension $n\ge3$ Theorem~\ref{thm:main} gives the relation they ask about, $p(\lin v,P)=\varphi(q(v)^{-1}q(v_P))$; the scalars then embed in $\R$, $\C$ or $\HH$ but need not contain $\R$, as their example $\Q^n$ \cite[\S5.4]{CL} shows. Minimal disturbance and the other conditions of \cite[\S3.2]{CL} do not imply (T3) (Example~\ref{ex:average}). This section shows that their second set of axioms, Axioms~2, 4 and~7, does, and that in finite dimension it then fixes the scalars and the states.
+
+\emph{The setting.} The states form the base $S=\{\alpha\in W^+:e(\alpha)=1\}$ of a closed generating cone $W^+$ in a real Banach space $W$ with the base norm, where $e$ is the intensity (Axiom~2), and the pure states are the extreme points of $S$. By Axiom~4 the effects are all the elements of $E=\{f\in W^*:0\le f\le e\text{ on }W^+\}$. The propositions are $0$ and the extreme points $a$ of $E$ with $a(\alpha)=1$ for some pure state $\alpha$ \cite[\S4.2]{CL}; they form a set $L$, ordered as effects, with $a^\perp=e-a$. For $a\in L$ let $a^1$ be the set of pure states $\alpha$ with $a(\alpha)=1$. Operations are positive linear maps of $W$ that do not increase the intensity, and a filter is an operation that is pure (P1), satisfies (F1) and (F2), and is ideal (I1) \cite[\S4.1]{CL}. Axiom~7, the projection postulate, asks that the pure states be strongly ordering on $L$ (if $a^1\ne\emptyset$ and $a^1\subseteq b^1$, then $a\le b$), that the filters be sufficiently rich, (S1) and (S2), and that there be a bijection $\Phi$ from $L$ onto the filters with $a(\alpha)=e(\Phi(a)\alpha)$ for all $a\in L$ and all pure states $\alpha$. Taken literally, (S1) is also met by the zero operation, which is a filter, so that uniqueness would leave only $\varphi_\alpha=0$, which (S2) then excludes; we read (S1) as \cite{CL} use it, with $\varphi_\alpha$ the filter of the support of $\alpha$. By \cite[Lemma~3]{CL} each pure state is $\alpha_x$ for a unique atom $x$ of $L$, its support, and $x^1=\{\alpha_x\}$.
+
+We assume that $L$ is an atomistic orthomodular lattice. Cassinelli and Lahti derive this under a separability assumption \cite[Theorem~4]{CL}; the orthomodularity rests on their Lemma~2, that $a+b\in L$ for orthogonal $a,b\in L$, whose proof applies strong ordering to effects that are not known to be propositions. Given the lattice, Lemma~\ref{lem:Padd} below proves $a\vee b=a+b$ from Axiom~4. For an atom $x$ and $a\in L$ put $p(x,a)=a(\alpha_x)$, and $x_a=(x\vee a^\perp)\wedge a$ if $x\not\le a^\perp$. An element of $L$ of height $2$ is a \emph{plane}, and for a plane $T$ the set $S_T=\{\alpha\in S:T(\alpha)=1\}$ is a face of $S$. We assume:
+\begin{itemize}
+\item[(H)] the pure states span a dense subspace of $W$, and $S_T$ is weakly compact for every plane $T$.
+\end{itemize}
+Both hold if $W$ has finite dimension.
+
+\begin{theorem}\label{thm:postulate}
+Assume Axioms~2, 4 and~7 of \cite{CL}, with (S1) read as above, that $L$ is an atomistic orthomodular lattice, and (H).
+\begin{itemize}
+\item[(a)] Every state is additive on orthogonal elements of $L$; $p(x,a)=1$ exactly when $x\le a$, and $p(x,a)=0$ exactly when $x\le a^\perp$.
+\item[(b)] For $a\in L$ and an atom $x\not\le a^\perp$, $x_a$ is an atom, $p(x,x_a)=p(x,a)$ and $\Phi(a)\alpha_x=p(x,a)\,\alpha_{x_a}$; for $x\le a^\perp$, $\Phi(a)\alpha_x=0$. The lattice $L$ has the covering property.
+\item[(c)] For $b\le a$ in $L$, the chain law $p(x,b)=p(x,a)\,p(x_a,b)$ holds for all atoms $x\not\le a^\perp$ if and only if $b\circ\Phi(a)=b$, and if and only if $\Phi(b)\Phi(a)$ is a filter; then $\Phi(b)\Phi(a)=\Phi(b)$.
+\item[(d)] For every plane $T$ and atom $w\le T$, every continuous linear functional on the closed span of $S_T$ that is nonnegative on $S_T$ and vanishes at $\alpha_w$ is a multiple of the restriction of $T\wedge w^\perp$.
+\item[(e)] The chain law holds for $b\le a$ in $L$ whenever $b$ or $b^\perp$ is a join of finitely many atoms, and so for all $b\le a$ if $L$ has finite height.
+\end{itemize}
+\end{theorem}
+
+So the projection postulate implies the chain law. Part~(c) says that the chain law is the statement that filters compose, and part~(d) that the faces $S_T$ are smooth at their pure states: a corner would produce an extreme effect that is certain in some pure state, hence, by Axiom~4 and the definition of $L$, a proposition, and the restrictions of the propositions to $S_T$ leave no room for it (Appendix~\ref{sec:postproofs}). Over $\R$, $\C$ and $\HH$, with the density matrices as states, $S_T$ is a ball, and (T3) also follows from Gleason's theorem, without filters.
+
+\begin{corollary}\label{cor:finite}
+In the setting of Theorem~\ref{thm:postulate}, let $W$ have finite dimension and $L\cong L(V)$ for an anisotropic Hermitian space $V$ of dimension $n\ge3$ over $D$; by the coordinatization theorem \cite[Theorem~5]{CL}, \cite[\S3]{H95}, this is so if $L$ is irreducible of height $n\ge4$. Then $p$ is a transition probability on $V$, and $D$ is isomorphic to some $K\in\{\R,\C,\HH\}$. The model is the standard one: $L\cong L(K^n)$, and a linear isomorphism of $W$ onto the space of Hermitian $n\times n$ matrices over $K$ carries $S$ onto the density matrices, each $P\in L$ to the effect $\rho\mapsto\Rea\tr(\rho\hat P)$ and each filter $\Phi(P)$ to the Lüders map $\rho\mapsto\hat P\rho\hat P$, where $\hat P$ is the orthogonal projection onto the subspace of $K^n$ that corresponds to $P$. Conversely, these models satisfy the hypotheses.
+\end{corollary}
+
+So no model of these axioms with propositions $L(V)$, $n\ge3$, and a state space of finite dimension has scalars $\Q$, a number field, the rational quaternions or any other proper dense subring of $\R$, $\C$ or $\HH$, although the Born weight on $\Q^n$ with the standard form satisfies (T1)--(T3). At height $3$ the lattice need not be $L(V)$; the companion paper shows that the models in finite dimension are then the standard ones of $H_3(\R)$, $H_3(\C)$, $H_3(\HH)$ and $H_3(\Oc)$ \cite[Theorem~9]{He}. So in finite dimension the second set of axioms characterizes the simple Euclidean Jordan algebras of rank at least $3$, and it forces a Hilbert space only from height $4$ on \cite[Corollary~10]{He}; at rank~$2$ it has other models (Example~\ref{ex:ball}).
+
+\begin{corollary}\label{cor:infinitedim}
+In the setting of Theorem~\ref{thm:postulate}, let $L\cong L_f(V)$, the lattice of orthoclosed subspaces of an orthomodular space $V$ of infinite dimension (Remark~\ref{rem:infinite}). Then $V$ is a real, complex or quaternionic Hilbert space, and for every plane $T$ the face $S_T$ spans a subspace of dimension $3$, $4$ or $6$.
+\end{corollary}
+
+\begin{remark}[the hypothesis (H)]\label{rem:H}
+By James's theorem \cite{Ja}, a bounded weakly closed subset of a Banach space is weakly compact exactly when every continuous linear functional attains its supremum on it; so the compactness in (H) asks that every continuous linear functional on the span of a face $S_T$ attain its maximum on $S_T$. Faces of finite dimension are weakly compact, and when $L\cong L_f(V)$, Corollary~\ref{cor:infinitedim} shows that under (H) they have dimension $3$, $4$ or $6$. In infinite dimension (H) takes the place of the orthonormal sequence of Sol\`er's theorem, which \cite[\S6]{CL} obtain from symmetry and one further assumption, for which they find no operational justification. Axioms~2, 4 and~7 alone do not imply (H): in Example~\ref{ex:ball} the lattice has height~$2$, the axioms hold and (H) fails, while (T3) holds by Example~\ref{ex:dim2}. Whether they imply (H), or (T3), when $L$ is irreducible of height at least~$3$ is open. Without (H) they give the following (Appendix~\ref{sec:postproofs}).
+\begin{itemize}
+\item[(i)] An effect that equals $1$ on $a^1$ and $0$ on $(a^\perp)^1$, for some $a\in L$, is $a$. So no nonzero effect vanishes at all pure states, and the state space has no direct summand without pure states.
+\item[(ii)] If the pure states span a dense subspace, a continuous linear functional on the span of a face $S_T$ that attains its maximum on $S_T$ at two pure states is constant on $S_T$. This excludes, for instance, faces that are polytopes with at least three vertices, simplices of probability measures on sets of at least three points, or balls of $\ell^1$ of dimension at least $2$.
+\item[(iii)] If the pure states span a dense subspace, parts (d) and (e) of Theorem~\ref{thm:postulate}, and Corollary~\ref{cor:infinitedim} apart from the dimension of the faces, hold whenever each $S_T$ is the closed convex hull of its pure states and every $R\in L$ with $R\wedge T=0$ has $\sup_yp(y,R)<1$, the supremum being over the atoms $y\le T$.
+\end{itemize}
+So, with pure states that span a dense subspace, a model in which (T3) fails would need, for some plane $T$, a state of $S_T$ outside the closed convex hull of its pure states, or an $R\in L$ with $R\wedge T=0$ whose probability on the atoms of $T$ comes arbitrarily close to $1$. In a Hilbert space neither occurs.
+\end{remark}
+
+\begin{remark}[Axiom 4]\label{rem:axiom4}
+Axiom~4 enters the proof of Theorem~\ref{thm:postulate} at two places: $e-a-b$ is an effect for orthogonal $a,b\in L$ (Lemma~\ref{lem:Padd}), and $h\circ\Phi(T)$ is an effect for every plane $T$ and every continuous linear functional $h$ on the span of $S_T$ with values in $[0,1]$ on $S_T$ (Lemma~\ref{lem:Plift}). In words: not passing either of two orthogonal tests is a test, and filtering onto the face of a plane and then performing any test there is a test. These two conditions can replace Axiom~4 in Theorem~\ref{thm:postulate}, with $E$ any weak$^*$ compact convex set of effects that satisfies them and $L$ defined from its extreme points. Corollary~\ref{cor:finite} uses Axiom~4 once more, through Proposition~\ref{prop:standard}: every nonzero extreme effect is a proposition, and the effects span $W^*$. Without some such condition the argument does not apply: a face with a corner at a pure state cannot be detected by a set of effects that contains no affine function exposing the corner. We know of no model without Axiom~4 in which (T3) fails; for the average of two transition probabilities in Example~\ref{ex:average}, the maps that purity, repeatability and ideality force on the pure states have no linear extension, so there are no filters.
+\end{remark}
+
+\begin{example}[balls]\label{ex:ball}
+Let $X$ be a real Banach space of dimension at least $2$ whose norm is smooth, so that each unit vector $x$ has exactly one functional $f_x$ with $\|f_x\|=1=f_x(x)$, and strictly convex, so that the unit sphere contains no segment. Let $W=\R\oplus X$ with the norm $\max(|t|,\|y\|)$, the cone $W^+=\{(t,y):\|y\|\le t\}$ and the intensity $e(t,y)=t$, so that the states $S=\{(1,y):\|y\|\le1\}$ form a copy of the unit ball $B_X$. For a unit vector $x$ put
+\[a_x(t,y)=\tfrac12\bigl(t+f_x(y)\bigr),\qquad\varphi_x(w)=a_x(w)\,(1,x)\quad(w\in W).\]
+\begin{itemize}
+\item[(a)] Axioms~2 and~4 hold, the pure states are the points $(1,x)$ with $\|x\|=1$, and they span $W$.
+\item[(b)] $L=\{0,e\}\cup\{a_x:\|x\|=1\}$, with $a_x^\perp=a_{-x}$. It is an irreducible atomistic orthomodular lattice of height~$2$, and $e$ is its only plane.
+\item[(c)] The filters are $0$, the identity and the maps $\varphi_x$, and Axiom~7 holds with $\Phi(0)=0$, $\Phi(e)=\mathrm{id}$ and $\Phi(a_x)=\varphi_x$.
+\item[(d)] (T3) holds, by Example~\ref{ex:dim2}, and so do the conclusions of Theorem~\ref{thm:postulate}.
+\item[(e)] The face $S_e=S$ is weakly compact exactly when $B_X$ is.
+\end{itemize}
+Appendix~\ref{sec:postproofs} proves (a)--(e). On $c_0$ there is an equivalent norm that is smooth and strictly convex and whose unit ball is not weakly compact (Lemma~\ref{lem:renorm}). With it as $X$, the pure states span $W$ and (H) fails; so Axioms~2, 4 and~7 do not imply (H). In finite dimension (H) holds, and with $X=\ell^p_d$, $1<p<\infty$, $p\ne2$, $d\ge2$, the probability $\frac12\bigl(1+f_y(x)\bigr)$ of $a_y$ in the pure state $(1,x)$ is not symmetric in $x$ and $y$: for $x=e_1$ and $y=2^{-1/p}(e_1+e_2)$, $f_y(x)=2^{-(p-1)/p}$ and $f_x(y)=2^{-1/p}$. In finite dimension these are Niestegge's generalized qubit models, whose transition probability is symmetric exactly when the state space is the ball of a Hilbert space; he computes it for $\ell^p$ \cite[Theorems~9.1 and~9.2, \S10]{Ni23}. In the model of a Euclidean Jordan algebra the transition probability $\tr(x\circ y)$ is symmetric. So at rank~$2$ the axioms have models that are not Euclidean Jordan algebras, and the bound on the rank in the characterization of the simple Euclidean Jordan algebras (after Corollary~\ref{cor:finite}, and \cite[Corollary~10]{He}) cannot be lowered; in dimension $2$, likewise, transition probabilities need not be symmetric (Example~\ref{ex:dim2}).
+\end{example}
+
+\section{Relation to earlier work}\label{sec:prior}
+
+\emph{The chain law.} Fiorentino and Weigert, who call it coherence, trace it to Bell and Nauenberg \cite{FW1}; Kleinmann finds that in quantum theory the effects with a coherent update are the projections, with the Lüders rule as their update \cite{Kl}; and Pool includes it among the axioms of an event-state-operation structure, whose states are given as $\sigma$-additive probability measures \cite[Axiom~II.6]{Po}. In these works the scalars or the states are given. Theorem~\ref{thm:main} takes the space with its update $x\mapsto x_P$ and finds what the chain law allows of the weights and of the scalars.
+
+\emph{Characterizations of the scalars.} The classical results identify the scalars through the lattice or the space: by orthomodularity and an infinite orthonormal sequence \cite{So}, conditions on the elements fixed by the involution \cite{Wi}, a topology on the pure states \cite{CC,CCN}, observables with real values, which give $\R\subseteq D$ \cite{GP,Ma}, uncertainty relations \cite{LM}, or symmetry \cite[\S5]{H95}, \cite[\S6]{CL}. Holland's survey \cite{H95} describes them, with Keller's non-classical orthomodular spaces \cite{Ke} and the theorem of Piron, Amemiya and Araki that an orthomodular inner product space over $\R$, $\C$ or $\HH$ is complete \cite{Pi,AA}. The arithmetic at the end of our proof is classical, with Holland's theory of orderings and valuations of $*$-fields \cite{H80}: by his account, the extensions of that theorem to $*$-closed subfields of $\HH$ essentially settled the case of an archimedean Baer ordering \cite[\S1]{H95}, and Morash \cite{Mo} and Gross and Keller \cite[Theorem~9]{GKe} proved completeness theorems of this kind, the latter used in Remark~\ref{rem:infinite}. What Theorem~\ref{thm:main} adds is a probabilistic condition that produces the archimedean absolute value with no completeness and no automorphisms.
+
+\emph{Transition probability spaces.} Von Neumann's axioms for an orthocomplemented lattice with a transition probability $P(a,b)$, in a manuscript of 1937 that Halperin edited and completed for publication in 1981 \cite{vN}, require completeness and the invariance of $P$ under automorphisms, of which there must be enough to carry $a$ to $b$ whenever $P(1,a)=P(1,b)$ \cite[\S I.1]{vN}. Leaving out dimensions $1$, $2$ and $3$, he obtains the projection lattice of a factor with a trace formula for $P$, and in finite dimension the scalars $\R$, $\C$ or $\HH$, the rational numbers coming from the automorphisms and the real numbers from completeness \cite[\S\S I.2, II.2, Theorems~XXIII and~XXVII, Appendix to Chapter~VIII]{vN}. Theorem~\ref{thm:main} assumes neither, includes $n=3$ and scalars that are not complete, and derives additivity from (T1)--(T3); his axioms do not contain the chain law, and his invariance axiom excludes the automorphism of Example~\ref{ex:several}, which exchanges two transition probabilities. Mielnik's transition probabilities between pure states \cite{Mi} began a line of reconstructions \cite{Za,Gu,Pu}, in which the symmetry of the transition probability has served as an axiom \cite{Mi}, \cite{Bu}; under the chain law it follows (Corollary~\ref{cor:born}). Pulmannová represents a transition probability space with a superposition principle and minimal superposition by an orthomodular space over a division ring \cite{Pu}; where the chain law holds, Theorem~\ref{thm:main} places that division ring in $\R$, $\C$ or $\HH$. Guz derived the covering law and the Sasaki form of the conditioned pure state from axioms on filters and a projection postulate for pure states \cite{GuF,GuP}, as Theorem~\ref{thm:postulate}(b) does under the axioms of \cite{CL}. In an axiomatics based on conditional probability, with Pool's rule for conditioning, he left open whether the coordinatizing division ring is $\R$, $\C$ or $\HH$, and his representation needs dimension at least $4$ \cite{GuC}; where the chain law holds, Theorem~\ref{thm:main} answers this in every finite dimension at least $3$, up to completion.
+
+\emph{Conditional probabilities and Jordan algebras.} Niestegge \cite{Ni} derives the finite-dimensional formally real Jordan algebras without spin factors from postulates on an orthomodular partially ordered set and its states that include unique conditional probabilities, symmetric transition probabilities between atoms and no third-order interference. Theorem~\ref{thm:main} assumes a coordinatization by a Hermitian space, which excludes the octonionic plane, and no state space, no symmetry and nothing on interference. With states, effects and filters as in \cite{CL}, Corollary~\ref{cor:finite} and \cite[Corollary~10]{He} derive the simple Euclidean Jordan algebras of rank at least $3$ in finite dimension with no postulate on symmetry or interference.
+
+\emph{Non-archimedean spaces.} Gross and Künzi \cite{GK} study Hermitian spaces over a division ring whose involution preserves a valuation $\theta$, written additively, with $\theta(2)=0$ \cite[\S\S IV.1, IV.2]{GK}. For the norm $\theta(q(v))$ they show, crediting Künzi's thesis, that the triangle inequality, the rule $\theta(q(u+w))=\min\bigl(\theta(q(u)),\theta(q(w))\bigr)$ for $u\perp w$, which they call Pythagoras, and the Cauchy--Schwarz inequality are equivalent, and call such spaces definite \cite[Lemma~14, Definition~15]{GK}. When $\theta$ has real values, the Pythagorean rule says that $e^{-\theta}\circ q$ is a gauge, and the inequalities of Theorem~\ref{thm:max}(c) for it are theirs; our proof of the Cauchy--Schwarz inequality follows theirs. Theorem~\ref{thm:max} obtains the gauge and the valuation from (T1$'$), (T2$'$) and (T3), and a gauge is a function of the form up to a factor on each of their types (Proposition~\ref{prop:types}). Keller determined the measures on $L(V)$ for $V=K^n$, $n\ge3$, over $K=\R((t))$ with a diagonal form whose entries are $1$ and $t$: each is a sum of two measures lifted from residual spaces, one for each type \cite[Theorem~1]{Ke2}. So a measure that equals $1$ at a line vanishes at every line of the other type, and $p(x,\cdot\,)$, a measure by Lemma~\ref{lem:add}, cannot satisfy (T1) there; Theorem~\ref{thm:main} excludes these spaces as in Example~\ref{ex:none}(c). Gross and Künzi point out that the archimedean scales of measuring instruments concern the range of the probability distributions on the lattice and not the division ring \cite[\S0.4]{GK}. With the chain law the range does constrain the division ring: real transition probabilities place it in $\R$, $\C$ or $\HH$ (Theorem~\ref{thm:main}).
+
+\section{Conclusions}\label{sec:conclusions}
+
+On an anisotropic Hermitian space of finite dimension at least $3$ over a division ring with involution, Theorems~\ref{thm:main} and~\ref{thm:converse} say exactly when a transition probability exists and what it can be: the Born weight read through a dense embedding of the scalars in $\R$, $\C$ or $\HH$, determined by the absolute value that this embedding induces (Corollary~\ref{cor:born}). The chain law thus selects the classical scalars, without Gleason's theorem or Sol\`er's, but not completeness: $\Q^n$ carries the Born weight. In infinite dimension orthomodularity supplies completeness (Remark~\ref{rem:infinite}).
+
+The chain law alone makes $p$ a ratio of weights, and the remaining conditions are laws for the weight on orthogonal sums (Theorem~\ref{thm:weights}): the sum gives an archimedean absolute value, the maximum a non-archimedean one and the transition possibilities (Theorem~\ref{thm:max}), which, unlike transition probabilities, are not determined by the absolute value (Example~\ref{ex:types}). Nor need they be symmetric, as transition probabilities are; their asymmetry is a factor $g(y)/g(x)$ that cancels along every cycle (Proposition~\ref{prop:symmetry}). By Bohnenblust's lemma the homogeneous, monotone and associative laws for the probability of an orthogonal sum are powers of the sum and the maximum, and the monotonicity is needed (Example~\ref{ex:law}).
+
+Where states and measurements are given, the chain law need not be assumed: under the second set of axioms of Cassinelli and Lahti, with propositions that form an atomistic orthomodular lattice and a state space that meets (H), the projection postulate implies it and makes it the statement that filters compose (Theorem~\ref{thm:postulate}). In finite dimension the model is then real, complex or quaternionic quantum mechanics (Corollary~\ref{cor:finite}), with the octonionic plane at height $3$ \cite{He}, and in infinite dimension the space is a real, complex or quaternionic Hilbert space (Corollary~\ref{cor:infinitedim}). Two questions remain open: whether the axioms imply (H) when the lattice is irreducible of height at least $3$ (Remark~\ref{rem:H}), and whether the scalars must be classical without Axiom~4 (Remark~\ref{rem:axiom4}). The companion paper \cite{He} treats lattices of height $3$, where the sum forces the Moufang property and the maximum does not, and test spaces with finite tests, where neither the lattice nor the update is given and the chain law leads to the same lattices, up to products and factors of height at most $2$ \cite[Theorem~11]{He}.
+
+\appendix
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+In this appendix $n\ge3$ and $p$ is a transition probability on $V$. The dimension enters only in this form: any two vectors are orthogonal to a common nonzero vector, and the orthogonal complement of a nonzero vector contains two nonzero orthogonal vectors.
+
+\begin{lemma}[additivity]\label{lem:add}
+If $Q\le P^\perp$, then $p(x,P\oplus Q)=p(x,P)+p(x,Q)$ for every line $x$.
+\end{lemma}
+
+\begin{proof}
+Put $R=P\oplus Q$. If $x\perp R$, the three values are $0$ by (T1). Otherwise (T3), applied to $P\le R$ and to $Q\le R$, gives $p(x,P)+p(x,Q)=p(x,R)\,\bigl(p(y,P)+p(y,Q)\bigr)$ with $y=x_R$, so it suffices to show $p(y,P)+p(y,Q)=1$ for every line $y=\lin w$ with $w\in R$. Write $w=w_P+w'$ with $w'\in Q$; since $Q\le P^\perp$, $w'=w_{P^\perp}$. If $w'=0$, then $y\le P$ and $y\perp Q$, and the sum is $1+0$ by (T1). If $w'\ne0$, then $y\not\perp P^\perp$ and $y_{P^\perp}=\lin{w'}\le Q$, so (T3) applied to $Q\le P^\perp$, together with (T1), gives $p(y,Q)=p(y,P^\perp)\,p(\lin{w'},Q)=p(y,P^\perp)$, and the sum is $1$ by (T2).
+\end{proof}
+
+\begin{definition}[odds]\label{def:odds}
+For nonzero $a\perp b$ put
+\[\om(a,b)=\frac{p(\lin{a+b},\lin a)}{p(\lin{a+b},\lin b)}.\]
+Since $\ip{a}{a+b}=q(a)\ne0$ and $a+b\notin aD$, the line $\lin{a+b}$ is neither contained in nor orthogonal to $\lin a$, and likewise for $\lin b$. So both values lie in $(0,1)$ by (T1), and $\om(a,b)$ is a positive real number. Clearly $\om(b,a)=\om(a,b)^{-1}$, and $\om(a\lambda,b\lambda)=\om(a,b)$ for $\lambda\ne0$, since the three lines involved are unchanged.
+\end{definition}
+
+\begin{lemma}\label{lem:anyroot}
+Let $a\perp b$ be nonzero, and let $v\in V$ satisfy $v-a-b\perp a$ and $v-a-b\perp b$. Then $p(\lin v,\lin a)=\om(a,b)\,p(\lin v,\lin b)$, and both values are nonzero.
+\end{lemma}
+
+\begin{proof}
+Let $S=\lin a\oplus\lin b$. Then $v_S=a+b$, so $\lin v\not\perp S$ and $\lin v_S=\lin{a+b}$. By (T3) applied to $\lin a\le S$ and to $\lin b\le S$, $p(\lin v,\lin a)=p(\lin v,S)\,p(\lin{a+b},\lin a)$ and $p(\lin v,\lin b)=p(\lin v,S)\,p(\lin{a+b},\lin b)$, and $p(\lin v,S)>0$ by (T1).
+\end{proof}
+
+\begin{lemma}\label{lem:laws}
+Let $a,b,e$ be nonzero and mutually orthogonal. Then
+\begin{itemize}
+\item[(a)] $\om(a,b)\,\om(b,e)=\om(a,e)$;
+\item[(b)] $\om(b+e,a)=\om(b,a)+\om(e,a)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $v=a+b+e$ and $\pi(u)=p(\lin v,\lin u)$. Lemma~\ref{lem:anyroot} applies to each two of $a,b,e$ and gives $\pi(a)=\om(a,b)\pi(b)$, $\pi(b)=\om(b,e)\pi(e)$ and $\pi(a)=\om(a,e)\pi(e)$, with $\pi(e)\ne0$; this is (a). For (b), $b+e\perp a$ and $v-a-(b+e)=0$, so Lemma~\ref{lem:anyroot} gives $\pi(b+e)=\om(b+e,a)\pi(a)$. Let $S=\lin b\oplus\lin e$. Then $v_S=b+e$, and (T3) applied to $\lin{b+e}\le S$, (T1) and Lemma~\ref{lem:add} give $\pi(b+e)=p(\lin v,S)=\pi(b)+\pi(e)=\bigl(\om(b,a)+\om(e,a)\bigr)\pi(a)$.
+\end{proof}
+
+\begin{lemma}[sizes]\label{lem:size}
+There is a map $c\colon D\to[0,\infty)$, with $c(\lambda)=0$ only for $\lambda=0$ and $c(\lambda\mu)=c(\lambda)c(\mu)$, such that $\om(b\lambda,a)=c(\lambda)\,\om(b,a)$ for all nonzero $a\perp b$ and all $\lambda\ne0$. In particular $c(1)=c(-1)=1$ and $\om(a,b\lambda)=c(\lambda)^{-1}\om(a,b)$.
+\end{lemma}
+
+\begin{proof}
+Fix nonzero $b$ and $\lambda$, and for nonzero $a\in b^\perp$ put $s(a)=\om(b\lambda,a)/\om(b,a)$.
+
+(1) If $a,e\in b^\perp$ are nonzero and orthogonal, then $s(a)=s(e)$: by Lemma~\ref{lem:laws}(a), $\om(b\lambda,e)=\om(b\lambda,a)\,\om(a,e)$ and $\om(b,e)=\om(b,a)\,\om(a,e)$.
+
+(2) $s(a\mu)=s(a)$ for $\mu\ne0$: choose a nonzero $e\in b^\perp$ orthogonal to $a$, and apply (1) twice.
+
+(3) If $a,e\in b^\perp$ are nonzero and orthogonal, then $s(a+e)=s(a)$. Indeed Lemma~\ref{lem:laws}(b), with $x\in\{b,b\lambda\}$ in place of $a$, and the rule $\om(x,y)=\om(y,x)^{-1}$ give $\om(x,a+e)^{-1}=\om(x,a)^{-1}+\om(x,e)^{-1}$. With $x=b\lambda$, and $s(e)=s(a)$ by (1),
+\[\om(b\lambda,a+e)^{-1}=\frac1{s(a)}\Bigl(\om(b,a)^{-1}+\om(b,e)^{-1}\Bigr)=\frac1{s(a)}\,\om(b,a+e)^{-1}.\]
+
+(4) For any two nonzero $a,a'\in b^\perp$ write $a'=a\mu+e$ with $\mu=q(a)^{-1}\ip{a}{a'}$, so that $e\in b^\perp$ and $e\perp a$. If $e=0$, use (2); if $\mu=0$, use (1); otherwise $s(a')=s(a\mu)=s(a)$ by (3) and (2). So $s$ depends only on $b$ and $\lambda$; write $s_b(\lambda)$.
+
+(5) If $a\perp b$ are nonzero, then $s_a(\lambda)=s_b(\lambda)$. Choose a nonzero $e$ orthogonal to $a$ and $b$. By Lemma~\ref{lem:laws}(a) and the definition of $s$,
+\[\om(b\lambda,a\lambda)=\om(b\lambda,e)\,\om(e,a\lambda)=\frac{s_b(\lambda)\,\om(b,e)}{s_a(\lambda)\,\om(a,e)}=\frac{s_b(\lambda)}{s_a(\lambda)}\,\om(b,a),\]
+while $\om(b\lambda,a\lambda)=\om(b,a)$ by Definition~\ref{def:odds}.
+
+(6) For nonzero $b,b'$ choose a nonzero $e$ orthogonal to both; by (5), $s_b=s_e=s_{b'}$. Put $c(\lambda)=s_b(\lambda)$ for $\lambda\ne0$, and $c(0)=0$. Then $\om(b\lambda,a)=c(\lambda)\,\om(b,a)$, and
+\[c(\lambda\mu)=\frac{\om(b\lambda\mu,a)}{\om(b\lambda,a)}\cdot\frac{\om(b\lambda,a)}{\om(b,a)}=c(\mu)\,c(\lambda).\]
+Finally $c(1)=1$, and $c(-1)^2=c(1)$ with $c(-1)>0$.
+\end{proof}
+
+\begin{lemma}[the defect]\label{lem:defect}
+Put $E(y)=c(1+y)-1-c(y)$ for $y\in D$. Let $a\perp b$ be nonzero, $\kappa=q(b)^{-1}q(a)$ and $r=\om(a,b)$. Then $c(\kappa)=r^2$, and $E(-\kappa y)=-r\,E(y)$ for all $y\in D$.
+\end{lemma}
+
+\begin{proof}
+Put $u=a+b$ and $w=a-b\kappa$. Then $\ip{u}{w}=q(a)-q(b)\kappa=0$, and $u,w$ are linearly independent. Also $1+\kappa\ne0$, for otherwise $q(a+b)=q(a)+q(b)=0$. Choose a nonzero $e$ orthogonal to $a$ and $b$; it is orthogonal to $u$ and $w$ as well. For a nonzero vector $z=a\alpha+b\beta$, Lemmas~\ref{lem:laws}(b) and~\ref{lem:size} give
+\[\om(z,e)=c(\alpha)\,\om(a,e)+c(\beta)\,\om(b,e)\]
+(if $\alpha=0$ or $\beta=0$, this is Lemma~\ref{lem:size} alone). In the same way, if $z=u\gamma+w\delta$, then $\om(z,e)=c(\gamma)\,\om(u,e)+c(\delta)\,\om(w,e)$, where $\om(u,e)=\om(a,e)+\om(b,e)$ and $\om(w,e)=\om(a,e)+c(\kappa)\,\om(b,e)$. Divide by $\om(b,e)$ and use $\om(a,e)=r\,\om(b,e)$ (Lemma~\ref{lem:laws}(a)). Since $u\gamma+w\delta=a(\gamma+\delta)+b(\gamma-\kappa\delta)$, we get, for all $\gamma,\delta\in D$ not both $0$,
+\begin{equation}\label{eq:star}
+r\,c(\gamma+\delta)+c(\gamma-\kappa\delta)=(r+1)\,c(\gamma)+\bigl(r+c(\kappa)\bigr)\,c(\delta).
+\end{equation}
+With $\gamma=-\delta=(1+\kappa)^{-1}$, the left side is $r\,c(0)+c(1)$, and \eqref{eq:star} gives $c(1+\kappa)=2r+1+c(\kappa)$. With $\gamma=\kappa(1+\kappa)^{-1}$ and $\delta=(1+\kappa)^{-1}$, the left side is $r\,c(1)+c(0)$, and \eqref{eq:star} gives $r\,c(1+\kappa)=(r+2)\,c(\kappa)+r$. Together these give $c(\kappa)=r^2$. Now take $\gamma=1$ and $\delta=y$. Since $c(-\kappa y)=r^2c(y)$, \eqref{eq:star} becomes $r\,E(y)+E(-\kappa y)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:parallelogram}
+$E(-y)=-E(y)$ for all $y\in D$. Hence
+\[c(x+y)+c(x-y)=2c(x)+2c(y)\qquad(x,y\in D),\]
+$c(m\cdot1)=m^2$ for every integer $m\ge0$, and $D$ has characteristic $0$.
+\end{lemma}
+
+\begin{proof}
+Take nonzero, mutually orthogonal $a,b,e$, and apply Lemma~\ref{lem:defect} to the pairs $(a,b)$, $(e,a)$ and $(b,e)$, with $\kappa_1=q(b)^{-1}q(a)$, $\kappa_2=q(a)^{-1}q(e)$, $\kappa_3=q(e)^{-1}q(b)$ and $r_1=\om(a,b)$, $r_2=\om(e,a)$, $r_3=\om(b,e)$. Then $\kappa_1\kappa_2\kappa_3=1$, and $r_1r_2r_3=\om(e,a)\,\om(a,b)\,\om(b,e)=\om(e,b)\,\om(b,e)=1$ by Lemma~\ref{lem:laws}(a). Applying the three identities in turn,
+\[E(-y)=E\bigl(-\kappa_1(-\kappa_2(-\kappa_3y))\bigr)=-r_1r_2r_3\,E(y)=-E(y).\]
+So $c(1+y)+c(1-y)=2+2c(y)$, using $c(-y)=c(y)$. For $x\ne0$ replace $y$ by $x^{-1}y$ and multiply by $c(x)$; for $x=0$ the identity reads $c(y)+c(-y)=2c(y)$. With $x=m\cdot1$ and $y=1$ it gives $c((m+1)\cdot1)=2c(m\cdot1)+2-c((m-1)\cdot1)$, hence $c(m\cdot1)=m^2$ by induction from $c(0)=0$ and $c(1)=1$. If $\ell\cdot1=0$ for an integer $\ell\ge1$, then $\ell^2=c(\ell\cdot1)=c(0)=0$, which is absurd.
+\end{proof}
+
+\begin{lemma}\label{lem:absval}
+$|\lambda|:=c(\lambda)^{1/2}$ is an absolute value on $D$: it vanishes only at $0$, it is multiplicative, and $|\lambda+\mu|\le|\lambda|+|\mu|$. On the rational numbers in $D$ it is the usual absolute value; in particular it is archimedean.
+\end{lemma}
+
+\begin{proof}
+Only the triangle inequality needs proof. By Lemma~\ref{lem:parallelogram}, $D$ contains $\Q$ in its centre and is a vector space over $\Q$. Put $B(x,y)=\frac14\bigl(c(x+y)-c(x-y)\bigr)$. The parallelogram law gives $B(x+x',y)+B(x-x',y)=2B(x,y)$. With $x'=x$ this gives $B(2x,y)=2B(x,y)$, and then, with $\frac12(x+x')$ and $\frac12(x-x')$ in place of $x$ and $x'$, $B(x,y)+B(x',y)=B(x+x',y)$. So $B$ is additive in $x$, hence $\Q$-linear; it is symmetric because $c(-z)=c(z)$; and $B(x,x)=\frac14c(2x)=c(x)$. This is the argument of Jordan and von Neumann \cite{JvN}. For rational $t$, $0\le c(x+ty)=c(x)+2tB(x,y)+t^2c(y)$. A real quadratic polynomial that is nonnegative at all rational numbers is nonnegative on $\R$, so $B(x,y)^2\le c(x)c(y)$, and $c(x+y)=c(x)+2B(x,y)+c(y)\le(|x|+|y|)^2$. The claim on the rationals follows from $c(m\cdot1)=m^2$ and multiplicativity.
+\end{proof}
+
+\begin{lemma}\label{lem:frobenius}
+Let $A$ be a ring that contains $\R$ in its centre, in which every nonzero element is invertible and every element is a root of a nonzero real polynomial of degree at most $2$. Then $A$ is isomorphic, as an $\R$-algebra, to $\R$, $\C$ or $\HH$.
+\end{lemma}
+
+\begin{proof}
+This is Frobenius's theorem \cite{Fr}; we recall the classical argument (compare \cite{Pa}) because it uses nothing beyond the hypothesis. Let $U=\{u\in A:u^2\in\R,\ u^2\le0\}$; then $U\cap\R=0$, and $U$ is closed under real multiples. Every $x\in A$ is $s+u$ with $s\in\R$ and $u\in U$. Indeed, if $x\notin\R$, then $(x-s)^2=s^2-t$ for some real $s,t$; if $s^2-t$ were positive, then $(x-s-\rho)(x-s+\rho)=0$ with $\rho=(s^2-t)^{1/2}$ would put $x$ in $\R$. Let $u,v\in U$. If $1,u,v$ are linearly dependent over $\R$, then $u+v$ is a real multiple of $u$ or of $v$, since $U\cap\R=0$. Otherwise write $(u+v)^2=2s(u+v)-t$ and $(u-v)^2=2s'(u-v)-t'$ with $s,t,s',t'$ real; adding gives $2u^2+2v^2=2(s+s')u+2(s-s')v-(t+t')$, so $s=s'=0$ and $(u+v)^2\in\R$; and $(u+v)^2$ is not positive, by the argument just given. Hence $U$ is a real subspace, $uv+vu=(u+v)^2-u^2-v^2\in\R$ for $u,v\in U$, and $(u,v)\mapsto-\frac12(uv+vu)$ is a positive definite inner product on $U$. If $U\ne0$, take $i\in U$ with $i^2=-1$. If $U\ne\R i$, take $j\in U$ orthogonal to $i$ with $j^2=-1$; then $ij=-ji$, and $k=ij$ satisfies $k^2=-1$, lies in $U$, and is orthogonal to $i$ and $j$, so $\R+\R i+\R j+\R k\cong\HH$. A unit vector $l\in U$ orthogonal to $i$, $j$ and $k$ would anticommute with all three, whence $lk=l\,ij=ij\,l=kl$ and $lk=-kl$, so $lk=0$, which is impossible. So $A$ is $\R$, $\C$ or $\HH$.
+\end{proof}
+
+\begin{lemma}\label{lem:completion}
+Let $K$ be the completion of $D$ for $|\cdot|$. Then $K$ is a division ring, $|\cdot|$ extends to an absolute value on $K$, and there is a ring isomorphism of $K$ onto $\R$, $\C$ or $\HH$ that carries $|\cdot|$ to the standard absolute value.
+\end{lemma}
+
+\begin{proof}
+The completion of a division ring for an absolute value is a division ring with an absolute value extending the given one: if a Cauchy sequence $(x_m)$ does not tend to $0$, then $|x_m|$ is bounded below for large $m$, and $(x_m^{-1})$ is a Cauchy sequence, since $|x_m^{-1}-x_k^{-1}|=|x_m^{-1}(x_k-x_m)x_k^{-1}|$. By Lemma~\ref{lem:absval} the closure of $\Q$ in $K$ is a copy of $\R$ with its usual absolute value, and it is central in $K$, since $\Q$ is central in $D$. For $x\in K$, the closure $F_x$ in $K$ of the field $\R(x)$ of rational expressions in $x$ with real coefficients is a commutative field that contains $\R$ and is complete for the archimedean absolute value $|\cdot|$ (inverses of limits are limits of inverses). By Ostrowski's theorem \cite{Os} there are an isomorphism $\sigma$ of $F_x$ onto $\R$ or $\C$ and an $s\in(0,1]$ with $|y|=|\sigma(y)|^s$ for $y\in F_x$. Both absolute values are the usual one on $\Q$, so $s=1$; and $\sigma$ is the identity on $\R$, being isometric there and the identity on $\Q$. Hence $x$ is a root of a real polynomial of degree at most $2$, and Lemma~\ref{lem:frobenius} identifies $K$ with $\R$, $\C$ or $\HH$. On $\R$ and $\C$ the absolute value is the standard one, by what was just shown; in $\HH$ each $x$ lies in a copy $F_x$ of $\R$ or $\C$, on which $|\cdot|$ is the standard absolute value, so $|x|^2=x\conj x$.
+\end{proof}
+
+\subsection*{End of the proof of Theorem~\ref{thm:main}}
+Let $\varphi\colon D\to K$ be the inclusion of $D$ in its completion, followed by the isomorphism of Lemma~\ref{lem:completion}. It is an injective ring homomorphism with dense image, and $c(\lambda)=|\varphi(\lambda)|^2$ for all $\lambda\in D$. So for $y\in D$
+\[E(y)=|1+\varphi(y)|^2-1-|\varphi(y)|^2=2\Rea\varphi(y).\]
+
+\emph{The odds.} Let $a\perp b$ be nonzero, $\kappa=q(b)^{-1}q(a)$, $r=\om(a,b)$ and $k=\varphi(\kappa)$. Lemma~\ref{lem:defect} gives $|k|=r$ and $\Rea\bigl(k\,\varphi(y)\bigr)=r\Rea\varphi(y)$ for all $y\in D$. Both sides are continuous in $\varphi(y)$, and $\varphi(D)$ is dense in $K$, so $\Rea(kz)=r\Rea z$ for all $z\in K$. With $z=1$ this gives $\Rea k=r=|k|$, so $k$ is the positive real number $r$:
+\begin{equation}\label{eq:odds}
+\varphi\bigl(q(b)^{-1}q(a)\bigr)=\om(a,b)\qquad(a\perp b,\ a,b\ne0).
+\end{equation}
+
+\emph{(i).} For nonzero $v,w$ choose a nonzero $e$ orthogonal to both. By \eqref{eq:odds}, $\varphi(q(w)^{-1}q(v))=\varphi(q(w)^{-1}q(e))\,\varphi(q(e)^{-1}q(v))=\om(e,w)\,\om(v,e)>0$.
+
+\emph{(ii).} Let $v\ne0$ and $\lambda\ne0$, and choose a nonzero $b\perp v$. Then $b\lambda\perp v$, and by \eqref{eq:odds} and Lemma~\ref{lem:size}
+\[\varphi\bigl(q(v)^{-1}q(b\lambda)\bigr)=\om(b\lambda,v)=c(\lambda)\,\om(b,v)=|\varphi(\lambda)|^2\,t,\qquad t:=\varphi\bigl(q(v)^{-1}q(b)\bigr)>0.\]
+On the other hand $q(v)^{-1}q(b\lambda)=q(v)^{-1}\lambda^*q(b)\lambda=\bigl(q(v)^{-1}\lambda^*q(v)\bigr)\bigl(q(v)^{-1}q(b)\bigr)\lambda$, whose image is $\varphi(q(v)^{-1}\lambda^*q(v))\,t\,\varphi(\lambda)$. As $t$ is central, $\varphi(q(v)^{-1}\lambda^*q(v))=|\varphi(\lambda)|^2\varphi(\lambda)^{-1}=\conj{\varphi(\lambda)}$. For $\lambda=0$ there is nothing to prove.
+
+\emph{(iii).} Let $v\ne0$ and $P\in L(V)$. If $v_P=0$ or $v\in P$, (iii) holds by (T1). Otherwise $a=v_P$ and $b=v_{P^\perp}$ are nonzero and orthogonal, $v=a+b$, $\lin v_P=\lin a$ and $\lin v_{P^\perp}=\lin b$. By (T3) and (T1), $p(\lin v,\lin a)=p(\lin v,P)$ and $p(\lin v,\lin b)=p(\lin v,P^\perp)$, so by (T2) $p(\lin v,P)=\om(a,b)/(1+\om(a,b))$. With $\rho=q(b)^{-1}q(a)$, \eqref{eq:odds} gives $p(\lin v,P)=\varphi(\rho)\bigl(1+\varphi(\rho)\bigr)^{-1}=\varphi\bigl((1+\rho)^{-1}\rho\bigr)$, and $(1+\rho)^{-1}\rho=(q(b)+q(a))^{-1}q(a)=q(v)^{-1}q(v_P)$.
+
+\emph{Uniqueness.} By construction $|\varphi(\lambda)|^2=c(\lambda)$, and $c$ is defined from $p$ alone; $K$ is the completion of $D$ for $c^{1/2}$. \qed
+
+\section{Proofs of Theorem~\ref{thm:converse} and Corollary~\ref{cor:born}}\label{sec:converse}
+
+\begin{proof}[Proof of Theorem~\ref{thm:converse}]
+(a) Let $x=\lin v$ and $P\in L(V)$. If $v_P\ne0$, the hypothesis, applied to $v$ and $v_P$, shows that $\varphi(q(v)^{-1}q(v_P))=\varphi(q(v_P)^{-1}q(v))^{-1}$ is a positive real number. Replacing $v$ by $v\lambda$ replaces $q(v)^{-1}q(v_P)$ by $\lambda^{-1}q(v)^{-1}q(v_P)\lambda$, whose image is the same positive real number. So $p_\varphi$ is well defined, and its values are nonnegative. Since $q(v)=q(v_P)+q(v_{P^\perp})$, $p_\varphi(x,P)+p_\varphi(x,P^\perp)=1$; this is (T2), and it puts the values in $[0,1]$. Next, $p_\varphi(x,P)=0$ iff $q(v_P)=0$ iff $x\perp P$, and $p_\varphi(x,P)=1$ iff $p_\varphi(x,P^\perp)=0$ iff $x\perp P^\perp$ iff $x\le P$; this is (T1). If $Q\le P$ and $v_P\ne0$, then $(v_P)_Q=v_Q$, because $v-v_P\in P^\perp\subseteq Q^\perp$; hence
+\[p_\varphi(x,P)\,p_\varphi(x_P,Q)=\varphi\bigl(q(v)^{-1}q(v_P)\,q(v_P)^{-1}q(v_Q)\bigr)=p_\varphi(x,Q),\]
+which is (T3).
+
+(b) Fix $v\ne0$ and a nonzero $b\perp v$, put $\lambda^\#=q(v)^{-1}\lambda^*q(v)$, and let $\psi=\varphi\circ{}^\#$. Then $\psi$ is additive, $\psi(\lambda\mu)=\psi(\mu)\psi(\lambda)$ and $\psi(1)=1$. For $\lambda\ne0$, $q(v)^{-1}q(b\lambda)=\lambda^\#\,t_0\,\lambda$ with $t_0=q(v)^{-1}q(b)$; by hypothesis $\varphi(t_0)$ and the image of the left side are positive real numbers, so $\psi(\lambda)\varphi(\lambda)>0$, that is, $\psi(\lambda)=s(\lambda)\,\conj{\varphi(\lambda)}$ with $s(\lambda)>0$.
+
+Suppose $\varphi(D)\not\subseteq\R$. If $\varphi(\lambda)\notin\R$, additivity of $\psi$ at $\lambda$ and $1$ gives $\bigl(s(\lambda+1)-s(\lambda)\bigr)\conj{\varphi(\lambda)}=1-s(\lambda+1)$; since $1$ and $\conj{\varphi(\lambda)}$ are linearly independent over $\R$, $s(\lambda)=s(\lambda+1)=1$. If $\varphi(\lambda)\in\R$ and $\lambda\ne0$, choose $\mu$ with $\varphi(\mu)\notin\R$; then $\varphi(\lambda+\mu)\notin\R$, so $\psi(\lambda)=\psi(\lambda+\mu)-\psi(\mu)=\conj{\varphi(\lambda)}$.
+
+Suppose instead $\varphi(D)\subseteq\R$. Then $D$ is commutative, $\psi$ is a ring homomorphism $D\to\R$, and $\psi(\lambda)$ has the sign of $\varphi(\lambda)$ for every $\lambda$. So for $\lambda\in D$ and rational $t$: $\varphi(\lambda)>t$ iff $\varphi(\lambda-t)>0$ iff $\psi(\lambda-t)>0$ iff $\psi(\lambda)>t$. Hence $\psi=\varphi=\conj{\varphi}$.
+
+In both cases $\psi=\conj{\varphi}$, which is (ii).
+
+(c) If $|\varphi|=|\psi|$, then $p_\varphi=p_\psi$, since the values of both are nonnegative real numbers and have the same absolute value. Conversely let $p=p_\varphi$, and let $c$ be the size function of $p$ (Lemma~\ref{lem:size}). For nonzero $a\perp b$,
+\[\om(a,b)=\varphi\bigl(q(a+b)^{-1}q(b)\bigr)^{-1}\varphi\bigl(q(a+b)^{-1}q(a)\bigr)=\varphi\bigl(q(b)^{-1}q(a)\bigr),\]
+so for $\lambda\ne0$, by (b) and because positive real numbers are central,
+\[c(\lambda)=\frac{\om(b\lambda,a)}{\om(b,a)}=\frac{\varphi\bigl(q(a)^{-1}\lambda^*q(a)\bigr)\,\varphi\bigl(q(a)^{-1}q(b)\bigr)\,\varphi(\lambda)}{\varphi\bigl(q(a)^{-1}q(b)\bigr)}=|\varphi(\lambda)|^2.\]
+The same holds for $\psi$, so $|\varphi|=|\psi|$.
+\end{proof}
+
+Part (a) holds in every dimension, and (b) whenever $n\ge2$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:born}]
+Put $\ip{u}{w}'=q(e)^{-1}\ip{u}{w}$ and $\lambda^\#=q(e)^{-1}\lambda^*q(e)$. Then $\ip{u\alpha}{w\beta}'=\alpha^\#\ip{u}{w}'\beta$, and $\varphi(\alpha^\#)=\conj{\varphi(\alpha)}$ by (ii). Hence, for $u=\sum_ie_i\mu_i$ and $w=\sum_ie_i\lambda_i$,
+\[\varphi\bigl(\ip{u}{w}'\bigr)=\sum_i\conj{\varphi(\mu_i)}\,d_i\,\varphi(\lambda_i)=\sum_i\conj{\Phi(u)_i}\,\Phi(w)_i,\]
+since $d_i=\varphi(\ip{e_i}{e_i}')$ is a positive real number by (i). In particular $\|\Phi(v)\|^2=\varphi(q(e)^{-1}q(v))>0$ for $v\ne0$, so $\Phi$ is injective; additivity and $\Phi(v\lambda)=\Phi(v)\varphi(\lambda)$ are clear. For $u\in P$, $\Phi(u)$ is orthogonal to $\Phi(v_{P^\perp})$, so $\Phi(v_{P^\perp})$ is orthogonal to the $K$-span of $\Phi(P)$, which contains $\Phi(v_P)$; thus $\Phi(v_P)$ is the orthogonal projection of $\Phi(v)=\Phi(v_P)+\Phi(v_{P^\perp})$. By (iii) and (i), $p(\lin v,P)=\varphi(q(v)^{-1}q(e))\,\varphi(q(e)^{-1}q(v_P))=\|\Phi(v_P)\|^2/\|\Phi(v)\|^2$. If $\varphi$ is onto, $\Phi$ is a $\varphi$-semilinear bijection of $V$ onto $K^n$, and $P\mapsto\Phi(P)$ is a bijection of $L(V)$ onto the subspaces of $K^n$.
+\end{proof}
+
+\section{Proofs for Section~\ref{sec:max}}\label{sec:maxproofs}
+
+In this appendix $n\ge3$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}(a) and Theorem~\ref{thm:weights}(a)]
+By (N3) and $(v\lambda)_P=v_P\lambda$, $p_N(\lin v,P)$ does not depend on the choice of $v$, and (N1) gives (T1$'$). If $Q\le P$, then $v-v_P\in P^\perp\le Q^\perp$, so $(v_P)_Q=v_Q$, and for $v_P\ne0$, $p_N(\lin v,P)\,p_N(\lin{v_P},Q)=N(v_Q)/N(v)=p_N(\lin v,Q)$; this is (T3). If $N$ is a gauge, then, since $v=v_P+v_{P^\perp}$ with $v_P\perp v_{P^\perp}$, (N2) gives $N(v)=\max\bigl(N(v_P),N(v_{P^\perp})\bigr)$; so $\Pi_N$ takes values in $[0,1]$ and satisfies (T2$'$).
+\end{proof}
+
+From here to the end of the proof of Theorem~\ref{thm:weights}(b), $p'$ maps pairs $(x,P)$ to $[0,\infty)$ and satisfies (T1$'$) and (T3). For nonzero $a\perp b$ define the odds $\om(a,b)$ as in Definition~\ref{def:odds}, with $p'$ in place of $p$. Both values in it are positive by (T1$'$), so $\om(a,b)$ is a positive real number; as before, $\om(b,a)=\om(a,b)^{-1}$ and $\om(a\lambda,b\lambda)=\om(a,b)$ for $\lambda\ne0$.
+
+\begin{lemma}\label{lem:wbasic}
+\begin{itemize}
+\item[(a)] If $x\le P$, then $p'(x,P)=1$.
+\item[(b)] Lemmas~\ref{lem:anyroot} and~\ref{lem:laws}(a) hold with $p'$ in place of $p$.
+\item[(c)] If $a,b,e$ are nonzero and mutually orthogonal, then $\om(b+e,a)=\om(b,a)/p'(\lin{b+e},\lin b)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Condition (T3) with $Q=x$ gives $p'(x,x)=p'(x,P)\,p'(x,x)$, and $p'(x,x)>0$ by (T1$'$).
+
+(b) Their proofs use only (T3) and the positivity that (T1$'$) gives.
+
+(c) Let $v=a+b+e$, $\pi(u)=p'(\lin v,\lin u)$ and $S=\lin b\oplus\lin e$, so that $v_S=b+e$. By (T3), applied to $\lin b\le S$ and to $\lin{b+e}\le S$, and by (a), $\pi(b)=p'(\lin v,S)\,p'(\lin{b+e},\lin b)$ and $\pi(b+e)=p'(\lin v,S)$. By (b), Lemma~\ref{lem:anyroot} for the pairs $(b,a)$ and $(b+e,a)$ gives $\pi(b)=\om(b,a)\,\pi(a)$ and $\pi(b+e)=\om(b+e,a)\,\pi(a)$, with $\pi(a)>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:wsize}
+\begin{itemize}
+\item[(a)] Lemma~\ref{lem:size} holds with $p'$ in place of $p$: there is a map $c\colon D\to[0,\infty)$, with $c(\lambda)=0$ only for $\lambda=0$ and $c(\lambda\mu)=c(\lambda)\,c(\mu)$, such that $\om(b\lambda,a)=c(\lambda)\,\om(b,a)$ and $\om(a,b\lambda)=c(\lambda)^{-1}\om(a,b)$ for all nonzero $a\perp b$ and all $\lambda\ne0$.
+\item[(b)] Let $S$ be a plane, $y$ a nonzero vector orthogonal to $S$, and $f(u)=\om(u,y)$ for nonzero $u\in S$. Then $\om(u,u')=f(u)/f(u')$ for nonzero orthogonal $u,u'\in S$, $f(u\gamma)=c(\gamma)\,f(u)$ for $\gamma\ne0$, and
+\[p'(\lin v,\lin u)=\frac{f(v_{\lin u})}{f(v)}\]
+for nonzero $v,u\in S$ with $v\not\perp u$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The proof of Lemma~\ref{lem:size} uses Lemma~\ref{lem:laws}(b) only in its step~(3), to show that $s(a+e)=s(a)$ for nonzero orthogonal $a,e\in b^\perp$, where $s(a)=\om(b\lambda,a)/\om(b,a)$. By Lemma~\ref{lem:wbasic}(c), applied to the triples $(z,a,e)$ with $z\in\{b,b\lambda\}$, $\om(a+e,z)=\om(a,z)/p'(\lin{a+e},\lin a)$, and the factor $p'(\lin{a+e},\lin a)$ does not depend on $z$. Hence
+\[s(a+e)=\frac{\om(a+e,b)}{\om(a+e,b\lambda)}=\frac{\om(a,b)}{\om(a,b\lambda)}=s(a).\]
+The other steps use only Definition~\ref{def:odds} and Lemma~\ref{lem:laws}(a), which holds for $p'$ by Lemma~\ref{lem:wbasic}(b).
+
+(b) The two identities are Lemma~\ref{lem:laws}(a) and part (a). If $v\in uD$, both sides of the formula are $1$, by Lemma~\ref{lem:wbasic}(a). Otherwise $v_{\lin u}$ and $v-v_{\lin u}$ are nonzero, orthogonal and in $S$, and $\lin{v_{\lin u}}=\lin u$; Lemma~\ref{lem:wbasic}(c), applied to the triple $(y,v_{\lin u},v-v_{\lin u})$, gives $f(v)=f(v_{\lin u})/p'(\lin v,\lin u)$.
+\end{proof}
+
+\begin{lemma}\label{lem:weight}
+Fix a nonzero $e\in V$, and define $N\colon V\to[0,\infty)$ by $N(0)=0$, by $N(v)=\om(v,e)$ for nonzero $v\perp e$, and by $N(v)=c(\lambda_v)/p'(\lin v,\lin e)$ for $v\not\perp e$, where $v_{\lin e}=e\lambda_v$. Then $\om(v,z)=N(v)/N(z)$ for all nonzero $v\perp z$.
+\end{lemma}
+
+\begin{proof}
+We use Lemmas~\ref{lem:wbasic} and~\ref{lem:wsize} throughout. If $v,z\perp e$, then $\om(v,z)=\om(v,e)\,\om(e,z)=N(v)/N(z)$.
+
+Let $z\perp e$ and $v\not\perp e$, and write $\lambda=\lambda_v$. If $v=e\lambda$, then $p'(\lin v,\lin e)=1$, $N(v)=c(\lambda)$ and $\om(v,z)=c(\lambda)\,\om(e,z)=N(v)/N(z)$. Otherwise $a=v-e\lambda$ is nonzero and orthogonal to $e$, and to $z$ because $v\perp z$ and $e\perp z$. So $z$ is orthogonal to the plane spanned by $a$ and $e$, which contains $v$, and Lemma~\ref{lem:wsize}(b) in that plane, with $y=z$, gives $p'(\lin v,\lin e)=c(\lambda)\,\om(e,z)/\om(v,z)$, that is, $\om(v,z)=N(v)\,\om(e,z)=N(v)/N(z)$. Since $\om(v,z)=\om(z,v)^{-1}$, the claim also holds if $v\perp e$ and $z\not\perp e$.
+
+Let $v,z\not\perp e$, and write $v_{\lin e}=e\lambda$, $e_{\lin v}=v\alpha$, $z_{\lin e}=e\mu$ and $e_{\lin z}=z\beta$, with $\lambda,\alpha,\mu,\beta\ne0$. If $v\in eD$, then $p'(\lin v,\lin e)=p'(\lin e,\lin v)=1$ and $\alpha=\lambda^{-1}$. Otherwise Lemma~\ref{lem:wsize}(b) in the plane spanned by $v$ and $e$, with $f(u)=\om(u,y)$ for a nonzero $y$ orthogonal to that plane, gives $p'(\lin v,\lin e)=c(\lambda)f(e)/f(v)$ and $p'(\lin e,\lin v)=c(\alpha)f(v)/f(e)$. In both cases $p'(\lin v,\lin e)\,p'(\lin e,\lin v)=c(\lambda)\,c(\alpha)$, and likewise $p'(\lin z,\lin e)\,p'(\lin e,\lin z)=c(\mu)\,c(\beta)$. Finally, $e-v\alpha-z\beta$ is orthogonal to $v$ and to $z$, so Lemma~\ref{lem:anyroot} for $p'$, applied to the pair $v\alpha,z\beta$ and the line $\lin e$, gives
+\[\frac{p'(\lin e,\lin v)}{p'(\lin e,\lin z)}=\om(v\alpha,z\beta)=\frac{c(\alpha)}{c(\beta)}\,\om(v,z).\]
+Together these give $\om(v,z)=\dfrac{c(\lambda)/p'(\lin v,\lin e)}{c(\mu)/p'(\lin z,\lin e)}=\dfrac{N(v)}{N(z)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weights}(b) and~(c)]
+(b) Let $N$ be as in Lemma~\ref{lem:weight}. Since $\om$ and $c$ are positive, and $p'(\lin v,\lin e)>0$ for $v\not\perp e$ by (T1$'$), $N$ satisfies (N1). It satisfies (N3) with the map $c$ of Lemma~\ref{lem:wsize}(a): for $v\perp e$, $N(v\mu)=\om(v\mu,e)=c(\mu)N(v)$; for $v\not\perp e$, $(v\mu)_{\lin e}=e\lambda_v\mu$ and $\lin{v\mu}=\lin v$, so $N(v\mu)=c(\lambda_v)\,c(\mu)/p'(\lin v,\lin e)=c(\mu)N(v)$. Let $x=\lin v$ and $P\in L(V)$. If $x\perp P$ or $x\le P$, then $p'(x,P)=p_N(x,P)$ by (T1$'$) and Lemma~\ref{lem:wbasic}(a). Otherwise $u=v_P$ and $w=v-u$ are nonzero and orthogonal, and (T3) with $Q=x_P$, together with Lemma~\ref{lem:wbasic}(a), gives $p'(x,P)=p'(x,\lin u)$. Choose a nonzero $y$ orthogonal to $u$ and to $w$. Lemma~\ref{lem:wsize}(b) in the plane spanned by $u$ and $w$, and Lemma~\ref{lem:weight}, give
+\[p'(x,P)=\frac{\om(u,y)}{\om(v,y)}=\frac{N(u)/N(y)}{N(v)/N(y)}=\frac{N(v_P)}{N(v)}.\]
+If also $p'=p_{N'}$, then, as $(a+b)_{\lin a}=a$, $\om(a,b)=N'(a)/N'(b)=N(a)/N(b)$ for nonzero $a\perp b$, so $N'/N$ takes the same value at $a$ and at $b$. Any two nonzero vectors are orthogonal to a common nonzero vector, so $N'/N$ is constant on $V\setminus\{0\}$.
+
+(c) The values of $p_N$ lie in $[0,1]$ exactly when $N(v_P)\le N(v)$ for all $v$ and $P$. Since $v=v_P+v_{P^\perp}$ with $v_P\perp v_{P^\perp}$, and $u=(u+w)_{\lin u}$ for orthogonal $u,w$ with $u\ne0$, this is the condition $N(u)\le N(u+w)$. Apply it to $u$ and $\lin{u+w}$ in place of $v$ and $P$; here $u+w\ne0$, since $u\perp w$ and $u\ne0$ exclude $w=-u$. As $\ip{u+w}{u}=q(u)$, the projection of $u$ on $\lin{u+w}$ is $(u+w)\,q(u+w)^{-1}q(u)$, and (N3) gives $N(u+w)\,c\bigl(q(u+w)^{-1}q(u)\bigr)\le N(u)\le N(u+w)$. Hence $c\bigl(q(u+w)^{-1}q(u)\bigr)\le1$, and $c(q(u))\le c(q(u+w))$, as $c$ is multiplicative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}(b)]
+A transition possibility $\Pi$ satisfies (T1$'$) and (T3), so by Theorem~\ref{thm:weights}(b) $\Pi=p_N$ for a map $N$ with (N1) and (N3), which $\Pi$ determines up to a positive factor. Let $u,w$ be nonzero and orthogonal, $v=u+w$ and $P=\lin u$. Then $v_P=u$ and $v_{P^\perp}=w$, and (T2$'$) gives $\max\bigl(N(u),N(w)\bigr)=N(v)$. So $N$ satisfies (N2), and it is a gauge.
+\end{proof}
+
+\begin{lemma}\label{lem:maxpair}
+Let $N$ be a gauge with scale $c$, let $a\perp b$ be nonzero, and put $\kappa=q(b)^{-1}q(a)$ and $r=N(b)/N(a)$.
+\begin{itemize}
+\item[(a)] $c(1+\kappa)=\max\bigl(1,c(\kappa)\bigr)$, and $r$ lies between $1$ and $1/c(\kappa)$.
+\item[(b)] $c(2)\le\max\bigl(c(\kappa),1/c(\kappa)\bigr)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The vectors $u=a+b$ and $w=a-b\kappa$ are orthogonal, as $\ip uw=q(a)-q(b)\kappa=0$, and $a(1+\kappa)=u\kappa+w$. By (N2) and (N3), $N(u)=N(a)\max(1,r)$ and $N(w)=N(a)\max\bigl(1,r\,c(\kappa)\bigr)$, so
+\[c(1+\kappa)=\max\bigl(1,c(\kappa),r\,c(\kappa)\bigr).\]
+Exchanging $a$ and $b$ replaces $\kappa$ by $\kappa^{-1}$ and $r$ by $r^{-1}$; multiplying the result by $c(\kappa)$ gives $c(1+\kappa)=\max\bigl(1,c(\kappa),r^{-1}\bigr)$. Let $M=\max\bigl(1,c(\kappa)\bigr)$. If $r\,c(\kappa)>M$, the two expressions give $r\,c(\kappa)=r^{-1}>M\ge1$, so $r<1$ and $c(\kappa)=r^{-2}=M$, while $r\,c(\kappa)<c(\kappa)$, a contradiction. So $r\,c(\kappa)\le M$, and then $r^{-1}\le M$, since otherwise the two expressions would give $r\,c(\kappa)=r^{-1}>M$. Hence $c(1+\kappa)=M$, and $r$ lies between $1$ and $1/c(\kappa)$.
+
+(b) The vectors $a\cdot2$ and $b(1-\kappa)$ are orthogonal and add up to $u+w$, so (N2) and (N3) give
+\[N(a)\,c(2)\le N(u+w)=\max\bigl(N(u),N(w)\bigr)=N(a)\max\bigl(1,r,r\,c(\kappa)\bigr),\]
+and by (a), $\max\bigl(1,r,r\,c(\kappa)\bigr)\le\max\bigl(c(\kappa),1/c(\kappa)\bigr)$.
+\end{proof}
+
+\begin{lemma}\label{lem:maxscale}
+Let $N$ be a gauge with scale $c$.
+\begin{itemize}
+\item[(a)] For all $v\in V$ and all nonzero $w\in V$,
+\[N(w)\,c\bigl(q(w)^{-1}\ip wv\bigr)\le N(v).\]
+Hence $c(\ip wv)\,c(\ip vw)\le c(q(v))\,c(q(w))$ for all $v,w\in V$.
+\item[(b)] $c\bigl(q(u)+q(w)\bigr)=\max\bigl(c(q(u)),c(q(w))\bigr)$ for orthogonal $u,w\in V$.
+\item[(c)] $c(\lambda^*)=c(\lambda)$ for all $\lambda\in D$.
+\item[(d)] There is a $C\ge1$ with $c(\lambda+\mu)\le C\max\bigl(c(\lambda),c(\mu)\bigr)$ for all $\lambda,\mu\in D$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The projection of $v$ on $\lin w$ is $v_{\lin w}=w\,q(w)^{-1}\ip wv$, and $N(v)=\max\bigl(N(v_{\lin w}),N(v-v_{\lin w})\bigr)$ by (N2). For the second claim we may take $v,w\ne0$; apply the inequality both ways round and multiply.
+
+(b) For $u,w\ne0$, let $\kappa=q(w)^{-1}q(u)$; then $q(u)+q(w)=q(w)(1+\kappa)$, and Lemma~\ref{lem:maxpair}(a), for $a=u$ and $b=w$, gives the claim.
+
+(c) Let $\nu\in D$ with $c(\nu)\,c(\nu^*)=1$, and let $a\perp b$ be nonzero, with $\kappa$ and $r$ as in Lemma~\ref{lem:maxpair}. For an integer $k$, replacing $a$ by $a\nu^k$ leaves $c(\kappa)$ unchanged, since $q(a\nu^k)=(\nu^*)^kq(a)\nu^k$, and replaces $r$ by $r\,c(\nu)^{-k}$. By Lemma~\ref{lem:maxpair}(a) all these values lie between $1$ and $1/c(\kappa)$, so $c(\nu)=1$. For $\lambda\ne0$ apply this to $\nu=\lambda(\lambda^*)^{-1}$, for which $\nu^*=\lambda^{-1}\lambda^*$.
+
+(d) Choose nonzero orthogonal $e_1,e_2$, and put $q_i=q(e_i)$ and $n_i=N(e_i)$. For $\lambda,\mu\in D$, not both $0$, let $w=e_1q_1^{-1}\lambda^*+e_2q_2^{-1}\mu^*$ and $v=e_1+e_2$. Then $\ip wv=\lambda+\mu$, and by (a), $c(\lambda+\mu)\le N(v)\,c(q(w))/N(w)$. Here $N(v)=\max(n_1,n_2)$, and by (N2), (N3), (b) and (c), with $x=c(\lambda)/c(q_1)$ and $y=c(\mu)/c(q_2)$,
+\[c(q(w))=\max\bigl(c(q_1)x^2,c(q_2)y^2\bigr),\qquad N(w)=\max(n_1x,n_2y).\]
+So
+\[c(\lambda+\mu)\le\frac{\max(n_1,n_2)\max\bigl(c(q_1),c(q_2)\bigr)}{\min(n_1,n_2)}\,\max(x,y),\qquad \max(x,y)\le\frac{\max\bigl(c(\lambda),c(\mu)\bigr)}{\min\bigl(c(q_1),c(q_2)\bigr)}.\qedhere\]
+\end{proof}
+
+\begin{lemma}\label{lem:maxprime}
+Let $N$ be a gauge with scale $c$. Then $c(m\cdot1)\le1$ for every integer $m$.
+\end{lemma}
+
+\begin{proof}
+If $D$ has characteristic $\ell>0$, $c$ maps the finite group $\F_\ell^\times$ homomorphically into the positive real numbers, so it is $1$ there. Let $D$ have characteristic $0$, so that $\Q$ lies in the centre of $D$; we write $m$ for $m\cdot1$. Let $C$ be as in Lemma~\ref{lem:maxscale}(d). By induction on $k$, the value of $c$ at a sum of at most $2^k$ terms is at most $C^k$ times the largest value of $c$ at the terms. Let $m,g\ge2$ be integers, put $A=\max\{c(j):0\le j<g\}$, and for $k\ge1$ write $m^k=\sum_{i=0}^da_ig^i$ with digits $0\le a_i<g$, so that $d\le k\log m/\log g$. Then
+\[c(m)^k\le C^{\log_2(2d+2)}\,A\,\max\bigl(1,c(g)\bigr)^d,\]
+and taking $k$-th roots and letting $k\to\infty$ gives $c(m)\le\max\bigl(1,c(g)\bigr)^{\log m/\log g}$. If $c(g)\le1$ for some $g\ge2$, it follows that $c(m)\le1$ for all $m\ge2$, and the claim follows, since $c(0)=0$ and $c(\pm1)=1$. Otherwise $c(m)^{1/\log m}\le c(g)^{1/\log g}$ for all $m,g\ge2$, so equality holds, and there is a $\sigma>0$ with $c(m)=m^\sigma$ for $m\ge2$, hence $c(\lambda)=|\lambda|^\sigma$ for $\lambda\in\Q$. We show that this is impossible. Let $a\perp b$ be nonzero, with $\kappa$ as in Lemma~\ref{lem:maxpair}. The involution fixes the rational numbers, so $q(bt)=t^2q(b)$ for rational $t\ne0$, and Lemma~\ref{lem:maxpair}(b), applied to $a$ and $bt$, gives $c(2)\le\max\bigl(c(\kappa_t),1/c(\kappa_t)\bigr)$ with $c(\kappa_t)=|t|^{-2\sigma}c(\kappa)$. As $t$ runs through the nonzero rational numbers, $|t|^{2\sigma}$ runs through a dense subset of $(0,\infty)$; so $c(2)\le1$, which contradicts $c(2)=2^\sigma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}(c)]
+By (N1) and (N3), $c(\lambda)=0$ only for $\lambda=0$, and $c(\lambda\mu)=c(\lambda)\,c(\mu)$. Let $y\in D$ and $m\ge1$. The terms $\binom miy^i$ of $(1+y)^m$ satisfy $c\bigl(\binom miy^i\bigr)\le\max\bigl(1,c(y)\bigr)^m$, by Lemma~\ref{lem:maxprime}, so $c(1+y)^m\le C^{\log_2(2m+2)}\max\bigl(1,c(y)\bigr)^m$, with $C$ as in Lemma~\ref{lem:maxscale}(d); taking $m$-th roots and letting $m\to\infty$ gives $c(1+y)\le\max\bigl(1,c(y)\bigr)$. For $\lambda\ne0$ it follows that $c(\lambda+\mu)=c(\lambda)\,c(1+\lambda^{-1}\mu)\le\max\bigl(c(\lambda),c(\mu)\bigr)$. Lemma~\ref{lem:maxscale}(c) gives $c(\lambda^*)=c(\lambda)$, and with it Lemma~\ref{lem:maxscale}(a) gives $c(\ip uw)^2\le c(q(u))\,c(q(w))$. Finally, for $u,w\in V$ with $u\ne0$, write $w=u\alpha+w'$ with $w'\perp u$; then
+\[N(u+w)=\max\bigl(N(u)\,c(1+\alpha),N(w')\bigr)\le\max\bigl(N(u),N(u\alpha),N(w')\bigr)=\max\bigl(N(u),N(w)\bigr).\qedhere\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}(d)]
+Let $c$ be trivial, so that $N$ is constant on $uD\setminus\{0\}$ for every $u$. Let $a\perp b$ be nonzero and $S=aD+bD$. By (N2), $N(a\alpha+b\beta)=\max\bigl(N(a),N(b)\bigr)$ for $\alpha,\beta\ne0$. Suppose that $N(a)>N(b)$. The vectors $u=a+b$ and $w=a-b\kappa$ of the proof of Lemma~\ref{lem:maxpair} are orthogonal and lie in neither $aD$ nor $bD$, so $N(u)=N(w)=N(a)$; and $b$, which lies in neither $uD$ nor $wD$, is $u\gamma+w\delta$ with $\gamma,\delta\ne0$, so $N(b)=N(a)$, a contradiction. So $N$ is constant on $S\setminus\{0\}$. Any two nonzero vectors lie in such a plane, so $N$ is constant on $V\setminus\{0\}$, and $\Pi_N(x,P)=1$ unless $x\perp P$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:Qmax}]
+(i) By Theorem~\ref{thm:max}(c), $c$ is a non-archimedean absolute value on $\Q$, so $c(m)\le1$ for every integer $m$. The integers $m$ with $c(m)<1$ form an ideal of $\mathbb{Z}$, which is prime because $c$ is multiplicative, and not $0$ because $c$ is not trivial. So it is $\ell\mathbb{Z}$ for a prime $\ell$, and $c(m)=c(\ell)^k$ if $\ell^k$ is the exact power of $\ell$ that divides $m\ne0$. With $\sigma=-\log c(\ell)/\log\ell$, $c=|\cdot|_\ell^\sigma$. This is the argument of Ostrowski's theorem \cite{Os}.
+
+(ii) By Theorem~\ref{thm:max}(c), $|\ip uw|_\ell^2\le|q(u)|_\ell\,|q(w)|_\ell$ for $u,w\in\Q^n$, and by continuity for $u,w\in\Q_\ell^n$. If $q(u)=0$ for a nonzero $u\in\Q_\ell^n$, then $\ip u{e_i}\ne0$ for some $i$, as the Gram matrix of the form is invertible, and the inequality fails for $w=e_i$.
+
+(iii) Let $\ell=2$, and take nonzero mutually orthogonal $a,b,e$. Two of the $2$-adic valuations of $q(a)$, $q(b)$ and $q(e)$ have the same parity, say those of $q(a)$ and $q(b)$, and replacing $b$ by $b\,2^k$ for a suitable integer $k$ makes them equal. Then $\kappa=q(b)^{-1}q(a)$ is a quotient of odd integers, so $c(\kappa)=1$, while $1+\kappa$, which is not $0$ as $q(a)+q(b)=q(a+b)$, is a quotient of an even integer by an odd one, so that $c(1+\kappa)<1$. This contradicts Lemma~\ref{lem:maxpair}(a).
+
+(iv) For $N=|q|_\ell$, (N1) holds because the form is anisotropic, and (N3) holds with scale $|\cdot|_\ell^2$. Let $u\perp w$ be nonzero, so that $q(u+w)=q(u)+q(w)$. If (N2) failed for them, then $|q(u)|_\ell=|q(w)|_\ell>|q(u)+q(w)|_\ell$, so $\kappa=-q(w)/q(u)$ would be an $\ell$-adic unit with $|1-\kappa|_\ell<1$, hence the square of some $s\in\Q_\ell$ by Hensel's lemma, as $\ell$ is odd; and $us+w$ would be a nonzero zero of the form in $\Q_\ell^n$. So $|q|_\ell$ is a gauge, and so is every power of it.
+\end{proof}
+
+From here to the end of the proof of Proposition~\ref{prop:Qtypes}, $N$ is a gauge on $V$ with nontrivial scale $c$, and $\Gamma$ and $N_c$ are as in Section~\ref{sec:max}.
+
+\begin{lemma}\label{lem:formgauge}
+\begin{itemize}
+\item[(a)] $N_c$ is a gauge with scale $c$.
+\item[(b)] If $x_1,\dots,x_m$ are nonzero and mutually orthogonal and $x=x_1+\dots+x_m$, then $N_c(x)=\max_iN_c(x_i)$, and $x$ has the type of every $x_j$ with $N_c(x_j)=N_c(x)$.
+\item[(c)] If $u\perp w$ are nonzero, then $\dfrac{N(w)\,N_c(u)}{N(u)\,N_c(w)}$ lies between $s$ and $1/s$, where $s=N_c(w)/N_c(u)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Condition (N1) holds because the form is anisotropic and $c$ vanishes only at $0$, and (N3) holds because $c(q(v\lambda))=c(\lambda)^2c(q(v))$. If $u\perp w$, then $q(u+w)=q(u)+q(w)$, and Lemma~\ref{lem:maxscale}(b) gives $c\bigl(q(u+w)\bigr)=\max\bigl(c(q(u)),c(q(w))\bigr)$, which is (N2).
+
+(b) The equality follows from (a) by induction on $m$, since $x_m$ is orthogonal to $x_1+\dots+x_{m-1}$. If $N_c(x_j)=N_c(x)$, then $c(q(x_j))=c(q(x))$.
+
+(c) Apply Lemma~\ref{lem:maxpair}(a) with $a=u$ and $b=w$. Then $\kappa=q(w)^{-1}q(u)$ has $c(\kappa)=s^{-2}$, and $r=N(w)/N(u)$ lies between $1$ and $s^2$. Divide by $s$.
+\end{proof}
+
+\begin{lemma}\label{lem:basis}
+Let $e_1,\dots,e_n$ be an orthogonal basis of $V$, and put $h_i=N(e_i)/N_c(e_i)$.
+\begin{itemize}
+\item[(a)] $N\bigl(\sum_ie_i\lambda_i\bigr)=\max_iN(e_i)\,c(\lambda_i)$ for all $\lambda_1,\dots,\lambda_n\in D$.
+\item[(b)] If $e_i$ and $e_j$ have the same type, or if $\Gamma$ is dense, then $h_i=h_j$.
+\item[(c)] If $\Gamma=\{\gamma^k:k\in\mathbb{Z}\}$ with $\gamma>1$, and $e_i$ and $e_j$ have different types, then $\gamma^{-1/2}\le h_j/h_i\le\gamma^{1/2}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Each $e_i\lambda_i$ is orthogonal to the sum of the others, so (N2), applied $n-1$ times, and (N3) give the claim.
+
+(b), (c) Let $i\ne j$ and $\lambda\in D^\times$. By (N3) and Lemma~\ref{lem:formgauge}(a), $N(e_j\lambda)/N_c(e_j\lambda)=h_j$, so Lemma~\ref{lem:formgauge}(c), applied to $u=e_i$ and $w=e_j\lambda$, shows that $h_j/h_i$ lies between $s$ and $1/s$ for
+\[s=\frac{N_c(e_j\lambda)}{N_c(e_i)}=c(\lambda)\,\frac{N_c(e_j)}{N_c(e_i)}.\]
+As $\lambda$ varies, $s$ runs through the coset $S=N_c(e_j)N_c(e_i)^{-1}\Gamma$. If $e_i$ and $e_j$ have the same type, then $c(q(e_j))\,c(q(e_i))^{-1}=g^2$ for some $g\in\Gamma$, so $N_c(e_j)/N_c(e_i)=g$ and $1\in S$. If $\Gamma$ is dense, so is $S$, and $s$ can be taken arbitrarily close to $1$. In both cases $h_j=h_i$. If $\Gamma=\{\gamma^k\}$ and the types differ, then $c(q(e_j))\,c(q(e_i))^{-1}=\gamma^{2k+1}$ for some $k\in\mathbb{Z}$, so $S=\{\gamma^{m+1/2}:m\in\mathbb{Z}\}$, which contains $\gamma^{1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:types}]
+Part (a) is Lemma~\ref{lem:formgauge}(a). Fix an orthogonal basis $e_1,\dots,e_n$, with $h_i$ as in Lemma~\ref{lem:basis}. Let $v=\sum_ie_i\lambda_i\ne0$, and let $I$ be the set of indices $i$ with $\lambda_i\ne0$. As $N(e_i\lambda_i)=h_iN_c(e_i\lambda_i)$, Lemma~\ref{lem:basis}(a) gives
+\[N(v)=\max_{i\in I}h_i\,N_c(e_i\lambda_i).\tag{$*$}\]
+By Lemma~\ref{lem:formgauge}(b), $N_c(v)=\max_{i\in I}N_c(e_i\lambda_i)$, and each $j\in I$ at which this maximum is attained has the type of $v$; by Lemma~\ref{lem:basis}(b) all these $j$ have the same $h_j$. Every type of a nonzero vector of $V$ is thus the type of some $e_i$.
+
+(b) By Lemma~\ref{lem:basis}(b) all $h_i$ are equal, to $a$ say, and ($*$) gives $N(v)=a\,N_c(v)$.
+
+(c) By Lemma~\ref{lem:basis}(b), $h_i$ takes one value at the even $e_i$ and one at the odd $e_i$. If both kinds occur, call these values $a$ and $at$; by Lemma~\ref{lem:basis}(c), $\gamma^{-1/2}\le t\le\gamma^{1/2}$. If only one kind occurs, then all nonzero vectors of $V$ are of that kind, and we let $a$ be the common value and $t=1$. Let $j\in I$ attain the maximum of $N_c(e_i\lambda_i)$. A term of ($*$) with $e_i$ of the type of $v$ is at most $h_jN_c(v)$, with equality at $i=j$. For $i\in I$ with $e_i$ of the other type, $N_c(e_i\lambda_i)<N_c(v)$, and the quotient of their squares lies in $\Gamma\setminus\Gamma^2=\{\gamma^{2k+1}\}$; so $N_c(e_i\lambda_i)/N_c(v)\le\gamma^{-1/2}$, while $h_i/h_j\le\gamma^{1/2}$, and the term is again at most $h_jN_c(v)$. Hence $N(v)=h_jN_c(v)$, which is $a\,N_c(v)$ if $v$ is even and $a\,t\,N_c(v)$ if $v$ is odd.
+
+For the converse, let $\gamma^{-1/2}\le t\le\gamma^{1/2}$. As $v$ and $v\lambda$ have the same type, $N_{c,t}$ satisfies (N1) and (N3) because $N_c$ does. Let $u\perp w$ be nonzero, with $N_c(w)\le N_c(u)$. By Lemma~\ref{lem:formgauge}(b), $N_c(u+w)=N_c(u)$ and $u+w$ has the type of $u$, so $N_{c,t}(u+w)=N_{c,t}(u)$, and it remains to show $N_{c,t}(w)\le N_{c,t}(u)$. If $u$ and $w$ have the same type, this follows from $N_c(w)\le N_c(u)$. Otherwise $N_c(w)/N_c(u)\le\gamma^{-1/2}$, as above, and the factors $1$ and $t$ differ by at most $\gamma^{1/2}$.
+
+(d) By Theorem~\ref{thm:max}(b), $\Pi_{N_{c,t}}=\Pi_{N_{c,t'}}$ only if $N_{c,t'}/N_{c,t}$ is constant on $V\setminus\{0\}$. It is $1$ at even vectors and $t'/t$ at odd ones. The remaining claim is (b), and (c) with $t=1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:Qtypes}]
+By Proposition~\ref{prop:Qmax}(i) and~(iii), a gauge on $V$ with nontrivial scale has scale $|\cdot|_\ell^\sigma$ for an odd prime $\ell$ and some $\sigma>0$, and by Proposition~\ref{prop:Qmax}(ii) the form then has no nonzero zero in $\Q_\ell^n$. Let $e_1,\dots,e_n$ be an orthogonal basis. After multiplying each $e_i$ by a power of $\ell$, $q(e_i)=\ell^{k_i}u_i$ with $k_i\in\{0,1\}$ and $u_i$ a rational number whose numerator and denominator are prime to $\ell$. Suppose $k_i=k_j=k_m=k$ for three distinct indices. The congruence $u_i\alpha^2+u_j\beta^2\equiv-u_m\pmod\ell$ has a solution, because the residues of $u_i\alpha^2$ and of $-u_m-u_j\beta^2$ form two sets of $\frac{\ell+1}2$ elements; in it $\alpha$ or $\beta$ is prime to $\ell$, since $u_m$ is, and Hensel's lemma lifts it to $\alpha,\beta\in\Q_\ell$ with $u_i\alpha^2+u_j\beta^2+u_m=0$, as in Example~\ref{ex:rational}. Then $e_i\alpha+e_j\beta+e_m$ is a nonzero zero of the form in $\Q_\ell^n$. So no three of the $k_i$ are equal.
+
+(i) For $n\ge5$ three of the $k_i$ are equal. So every gauge on $V$ has trivial scale, and by Theorem~\ref{thm:max}(b) and~(d) every transition possibility is the support.
+
+(ii) For $n\ge3$ both values of $k_i$ occur. With $c=|\cdot|_\ell^\sigma$ we have $\Gamma=\{\gamma^k:k\in\mathbb{Z}\}$ with $\gamma=\ell^\sigma$, a vector $v$ is even exactly when $\nu(v)$ is even, and $N_c=|q|_\ell^{\sigma/2}$, which is a gauge by Proposition~\ref{prop:Qmax}(iv). Proposition~\ref{prop:types}(c) gives the claim, with $N_t=N_{c,t}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nonarch}]
+Let $N$ be a weight of $p'$, and let $u\perp w$ be nonzero. By Theorem~\ref{thm:weights}(c), applied to $(u,w)$ and to $(w,u)$, $c(q(u+w))\ge\max\bigl(c(q(u)),c(q(w))\bigr)$, and since $q(u+w)=q(u)+q(w)$ and $c$ is non-archimedean, equality holds. Say $c(q(u))\ge c(q(w))$. Then $c\bigl(q(u+w)^{-1}q(u)\bigr)=1$, and Theorem~\ref{thm:weights}(c) gives $N(u+w)\le N(u)\le N(u+w)$ and $N(w)\le N(u+w)$. So $N(u+w)=\max\bigl(N(u),N(w)\bigr)$, which is (N2). With (N1) and (N3), $N$ is a gauge, and $p'=\Pi_N$ is a transition possibility by Theorem~\ref{thm:max}(a). If $c$ is trivial, it is non-archimedean, and Theorem~\ref{thm:max}(d) gives the support.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:symmetry}]
+(a) By Proposition~\ref{prop:types}(a), $N_c$ is a gauge with scale $c$. As $N$ and $N_c$ have the same scale, $N(v\lambda)/N_c(v\lambda)=N(v)/N_c(v)$ for $\lambda\ne0$, so $g$ is well defined. The projection of $v$ on $y$ is $v_y=w\mu$, where $\mu=q(w)^{-1}\ip wv$. Hence $N(v_y)=N(w)\,c(\ip wv)/c(q(w))$, and
+\[\Pi_N(x,y)=\frac{N(v_y)}{N(v)}=\frac{g(y)\,N_c(w)\,c(\ip wv)}{g(x)\,N_c(v)\,c(q(w))}=\frac{g(y)}{g(x)}\cdot\frac{c(\ip wv)}{\bigl(c(q(v))\,c(q(w))\bigr)^{1/2}}.\]
+For $N=N_c$ we have $g=1$, and this is the formula for $\Pi_{N_c}$. It is symmetric, since $\ip vw=\ip wv^*$ and $c(\lambda^*)=c(\lambda)$ (Theorem~\ref{thm:max}(c)).
+
+(b) The identity $\Pi_N(x,y)\,g(x)^2=\Pi_N(y,x)\,g(y)^2$ is (a) for $(x,y)$ and for $(y,x)$. Along a cycle the factors $g(x_i)/g(x_{i-1})$ multiply to $1$, and the factors $\Pi_{N_c}(x_{i-1},x_i)$ are the same in both directions.
+
+(c) If $N=aN_c$, then $g=a$, and (a) gives $\Pi_N=\Pi_{N_c}$. Otherwise, by Proposition~\ref{prop:types}(b) and (d), the value group is discrete and both types occur, and by Proposition~\ref{prop:types}(c), $N=aN_{c,t}$ with $t\ne1$; so $g(x)=a\,t^{\varepsilon(x)}$, and (a) gives the two identities. Lines of different types that are not orthogonal exist. Let $u$ be even and $w$ odd. If $\ip uw\ne0$, then $\lin u$ and $\lin w$ are such lines. If $u\perp w$, then $c(q(u))\ne c(q(w))$, since one of them lies in $\Gamma^2$ and the other does not, and $c(q(u+w))=\max\bigl(c(q(u)),c(q(w))\bigr)$, since $N_c$ is a gauge; so $u+w$ has the type of whichever of $u$ and $w$ has the larger value, and it is orthogonal to neither, as $\ip u{u+w}=q(u)$ and $\ip w{u+w}=q(w)$. For lines $x$ and $y$ of different types that are not orthogonal, $t^{2(\varepsilon(y)-\varepsilon(x))}=t^{\pm2}\ne1$, so $\Pi_N(x,y)\ne\Pi_N(y,x)$.
+\end{proof}
+
+\section{Proofs for Section~\ref{sec:postulate}}\label{sec:postproofs}
+
+In this appendix we are in the setting of Section~\ref{sec:postulate}: Axioms~2, 4 and~7 of \cite{CL}, with (S1) read as there, $L$ an atomistic orthomodular lattice, and (H). The set $E$ is compact in the weak$^*$ topology \cite[\S2.3.2]{CL}. So is a face of $E$ cut out by conditions $h(\alpha)=0$ and $h(\alpha)=1$ at given states; if it is not empty, it has extreme points by the Krein--Milman theorem, and they are extreme points of $E$.
+
+\begin{lemma}[additivity]\label{lem:Padd}
+For orthogonal $a,b\in L$, the effect $a\vee b$ equals $a+b$.
+\end{lemma}
+
+\begin{proof}
+Let $c=a\vee b$. If $c=e$, then $b=a^\perp$ by orthomodularity, and $a+b=e$. Otherwise $c^\perp\ne0$, and $(c^\perp)^1\ne\emptyset$ as $L$ is atomistic. As $a\le e-b$, the effect $d=e-a-b$ lies in $E$ by Axiom~4. It vanishes on $a^1\cup b^1$, and it equals $1$ on $(c^\perp)^1$, where $a$ and $b$, being below $c$, vanish. So $d$ lies in the face
+\[Q=\{h\in E:\ h=0\text{ on }a^1\cup b^1,\ h=1\text{ on }(c^\perp)^1\}.\]
+Let $h^*$ be an extreme point of $Q$. It is an extreme point of $E$ and equals $1$ on $(c^\perp)^1\ne\emptyset$, so $h^*\in L$. For every atom $y\le a$ we have $\alpha_y\in a^1$, so $(e-h^*)(\alpha_y)=1$ and $y\le h^{*\perp}$ by strong ordering; as $L$ is atomistic, $a\le h^{*\perp}$, likewise $b\le h^{*\perp}$, and so $c\le h^{*\perp}$, that is, $h^*\le c^\perp$. Strong ordering applied to $(c^\perp)^1\subseteq h^{*1}$ gives $c^\perp\le h^*$. So $h^*=c^\perp$ is the only extreme point of $Q$, $Q=\{c^\perp\}$, $d=e-c$, and $c=a+b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:postulate}(a)--(c)]
+(a) By Lemma~\ref{lem:Padd}, every state takes the value $\alpha(a)+\alpha(b)$ at $a\vee b$ for orthogonal $a,b\in L$. If $p(x,a)=1$, then $x^1\subseteq a^1$ and $x\le a$ by strong ordering; conversely, $x\le a$ gives $p(x,a)\ge p(x,x)=1$. And $p(x,a)=0$ means $p(x,a^\perp)=1$.
+
+(b) By (P1), $\Phi(a)\alpha_x=\lambda\alpha_y$ for a pure state $\alpha_y$, with $\lambda=e(\Phi(a)\alpha_x)=p(x,a)$; so $\Phi(a)\alpha_x=0$ for $x\le a^\perp$. Let $x\not\le a^\perp$. Condition (F2) gives $a(\alpha_y)=1$, so $y\le a$, and (I1), with the filter $\Phi(y)$ of the support of $\alpha_y$, gives $p(x,a)=p(x,y)$. By orthomodularity $a=y\vee(a\wedge y^\perp)$, and (a) gives $p(x,a\wedge y^\perp)=0$. So $x\le(a\wedge y^\perp)^\perp=a^\perp\vee y$, hence $x\vee a^\perp\le y\vee a^\perp$ and $x_a\le(y\vee a^\perp)\wedge a=y$. Finally $x_a\ne0$, since otherwise orthomodularity gives $x\vee a^\perp=a^\perp$. So $x_a=y$, an atom, and $p(x,x_a)=p(x,a)$. For the covering property let $x\not\le a$. By orthomodularity $a\vee x=a\vee x_{a^\perp}$, and $z\mapsto z\wedge a^\perp$ maps the interval $[a,a\vee x]$ onto $[0,x_{a^\perp}]$, with inverse $z\mapsto z\vee a$; so $a\vee x$ covers $a$.
+
+(c) By (b), $b(\Phi(a)\alpha_x)=p(x,a)\,p(x_a,b)$ for $x\not\le a^\perp$, while $b\circ\Phi(a)$ and $b$ both vanish at $\alpha_x$ for $x\le a^\perp$. As the pure states span a dense subspace, (T3) for $b\le a$ says that $b\circ\Phi(a)=b$. Since $a^\perp\le b^\perp$ and $x\vee a^\perp=x_a\vee a^\perp$ by orthomodularity, $x\vee b^\perp=x_a\vee b^\perp$; so $(x_a)_b=x_b$, and $x_a\le b^\perp$ exactly when $x\le b^\perp$. If $b\circ\Phi(a)=b$, then $\Phi(b)\Phi(a)\alpha_x=p(x,a)\,p(x_a,b)\,\alpha_{(x_a)_b}=\Phi(b)\alpha_x$ for $x\not\le b^\perp$, and both sides vanish otherwise; so $\Phi(b)\Phi(a)=\Phi(b)$, a filter. Conversely, if $\Phi(b)\Phi(a)$ is a filter, it is $\Phi(c)$ with $c=e\circ\Phi(b)\Phi(a)=b\circ\Phi(a)$, and $c(\alpha_x)=1$ exactly when $p(x,a)=p(x_a,b)=1$, that is, when $x\le b$. By strong ordering $c=b$.
+\end{proof}
+
+For a plane $T$ let $W_T$ be the closed subspace spanned by $S_T$, $C_T$ the cone over $S_T$, $E_T=\{h\in W_T^*:0\le h\le e\text{ on }C_T\}$, $e_T=e|_{W_T}$, and $f_y=y|_{W_T}$ for atoms $y\le T$. For an atom $w\le T$, $w'=T\wedge w^\perp$ is an atom and $T=w\vee w'$, by orthomodularity, since $T$ has height $2$; and $e_T=f_w+f_{w'}$ by Theorem~\ref{thm:postulate}(a).
+
+\begin{lemma}\label{lem:Pface}
+Let $T$ be a plane. The extreme points of $S_T$ are the $\alpha_z$ with $z\le T$; $S_T$ is the closed convex hull of them, and every continuous linear functional on $W_T$ attains its maximum on $S_T$ at one of them. $\Phi(T)$ maps $W$ into $W_T$ and $W^+$ into $C_T$, it is the identity on $W_T$, and $e\circ\Phi(T)=T$.
+\end{lemma}
+
+\begin{proof}
+$S_T$ is a closed face of $S$, weakly compact by (H). Its extreme points are the pure states $\alpha_z$ with $p(z,T)=1$, that is, with $z\le T$. By the Krein--Milman theorem and Mazur's theorem $S_T$ is the norm-closed convex hull of them, and by Bauer's maximum principle a continuous linear functional on $W_T$, which is weakly continuous, attains its maximum on $S_T$ at one of them. By Theorem~\ref{thm:postulate}(b), $\Phi(T)\alpha_x$ is a nonnegative multiple of $\alpha_{x_T}\in S_T$ or $0$, and $\Phi(T)\alpha_z=\alpha_z$ for $z\le T$. The pure states span a dense subspace of $W$, $\Phi(T)$ is positive and so bounded, and $W_T$ and $C_T=W^+\cap W_T$ are closed, the equality holding because $T=e$ on $W_T$. So $\Phi(T)W\subseteq W_T$, $\Phi(T)W^+\subseteq C_T$, and $\Phi(T)$ is the identity on $W_T$. Finally $e\circ\Phi(T)=T$ on pure states by Axiom~7, hence on $W$.
+\end{proof}
+
+\begin{lemma}\label{lem:Plift}
+Let $T$ be a plane. Restriction maps $E$ onto $E_T$, so $E_T$ is weak$^*$ compact. If $h$ is an extreme point of $E_T$ with $h(\alpha_y)=1$ for an atom $y\le T$, then $h=P|_{W_T}$ for some $P\in L$ with $y\le P$.
+\end{lemma}
+
+\begin{proof}
+For $h\in E_T$ the functional $h\circ\Phi(T)$ lies in $E$ by Lemma~\ref{lem:Pface} and Axiom~4, and it restricts to $h$. Let $h$ be extreme. Then $F=\{G\in E:G|_{W_T}=h\}$ is a face of $E$, weak$^*$ closed and not empty. An extreme point $G^*$ of $F$ is an extreme point of $E$ with $G^*(\alpha_y)=1$, so $G^*\in L$, and $y\le G^*$ by Theorem~\ref{thm:postulate}(a).
+\end{proof}
+
+\begin{lemma}\label{lem:Pextreme}
+Let $T$ be a plane. Every extreme point of $E_T$ other than $0$ and $e_T$ is $f_y$ for an atom $y\le T$.
+\end{lemma}
+
+\begin{proof}
+Let $h\ne0,e_T$ be an extreme point of $E_T$, and $M$ its maximum on $S_T$. Then $M>0$, and $M=1$, since otherwise $h=M\,(h/M)+(1-M)\cdot0$ with $h/M\in E_T$. By Lemma~\ref{lem:Pface} the maximum is attained at some $\alpha_y$, and by Lemma~\ref{lem:Plift}, $h=P|_{W_T}$ with $y\le P\in L$. The map $g\mapsto e_T-g$ is an affine bijection of $E_T$ that exchanges $0$ and $e_T$, so $e_T-h$ also equals $1$ at some $\alpha_{y''}$, $y''\le T$. Then $p(y'',P)=0$, so $y''\le P^\perp\le y^\perp$ by Theorem~\ref{thm:postulate}(a), hence $y''\le T\wedge y^\perp=y'$ and $y''=y'$. With $P_0=P\wedge y^\perp$ we have $P=y\vee P_0$ by orthomodularity, $P_0\le y^\perp$, and $P_0\le P\le y'^\perp$, so $P_0\le(y\vee y')^\perp=T^\perp$. For atoms $x\le T$, Theorem~\ref{thm:postulate}(a) gives $p(x,P)=p(x,y)+p(x,P_0)=p(x,y)$. So $h$ and $f_y$ agree at the pure states of $S_T$, whose span is dense in $W_T$, and $h=f_y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:postulate}(d), (e)]
+(d) The elements of $E_T$ that vanish at $\alpha_w$ form a weak$^*$ compact face of $E_T$. By Lemma~\ref{lem:Pextreme} its extreme points lie among $0$ and $f_{w'}$, since $e_T(\alpha_w)=1$ and $f_y(\alpha_w)=p(w,y)=0$ only for $y=w'$; so it is the segment from $0$ to $f_{w'}$. A nonzero functional as in (d), divided by its supremum on $S_T$, lies in this face.
+
+(e) If $c=b^\perp$ is a join of finitely many atoms, then $a=b\vee(a\wedge c)$ with $b\perp a\wedge c$, and $a\wedge c$, which lies below $c$, is a join of finitely many atoms; by (a), (T3) for $b$ follows from (T3) for $a\wedge c$, as $p(x,b)=p(x,a)-p(x,a\wedge c)$ and $p(x_a,b)=1-p(x_a,a\wedge c)$. So let $b$ be a join of finitely many atoms. By the covering property $b$ has finite height, so it is a join of finitely many orthogonal atoms, and both sides of (T3) are additive in $b$ by (a); so let $b=y$ be an atom. For $x\le a$ there is nothing to prove. Otherwise put $u=x_a$ and $w=x_{a^\perp}$, atoms with $p(x,u)=p(x,a)$ and $p(x,w)=p(x,a^\perp)$ by (b). Then $T=u\vee w$ is a plane by the covering property, and $p(x,T)=p(x,a)+p(x,a^\perp)=1$, so $x\le T$. Also $T\wedge w^\perp=u$, and $y\perp w$. By (d), $y|_{W_T}=\lambda f_u$; at $\alpha_u$ this gives $\lambda=p(u,y)$, and at $\alpha_x$ it gives $p(x,y)=p(u,y)\,p(x,u)=p(x,a)\,p(x_a,y)$.
+\end{proof}
+
+The rest of the appendix uses Euclidean Jordan algebras \cite[Chapters~II--IV]{FK}. Let $J$ be one, with Jordan product $a\circ b$, unit $1$, trace $\tr$ and the inner product $\ip ab=\tr(a\circ b)$. For an idempotent $P$ let $U_P=2L_P^2-L_P$, where $L_Pa=P\circ a$; it is positive, self-adjoint and idempotent, $U_P1=P$, and its image is the Peirce space $\{a:P\circ a=a\}$; for a minimal idempotent $c$ this space is $\R c$. The states of $J$ are the elements of trace $1$ of its closed cone of squares; by the spectral theorem they form the convex hull of the minimal idempotents, which are their extreme points, and the extreme points of $\{a:0\le a\le1\}$ are the idempotents. On $J=\Herm_n(K)$, $K\in\{\R,\C,\HH\}$, with $a\circ b=\frac12(ab+ba)$, $\ip ab=\Rea\tr(ab)$ and $U_Pa=PaP$, these are the density matrices and the orthogonal projections.
+
+\begin{lemma}\label{lem:jordan}
+Let $J$ be a Euclidean Jordan algebra, $W=J$ with the cone of squares, $e=\tr$, and $E=\{a:0\le a\le1\}$.
+\begin{itemize}
+\item[(a)] Let $P$ be an idempotent and $x$ a minimal idempotent with $\ip xP\ne0$. Then $U_Px=\ip xP\,c$ for a minimal idempotent $c\le P$, and $\ip xy<\ip xP$ for every other minimal idempotent $y\le P$.
+\item[(b)] The propositions are the idempotents, which form an atomistic orthomodular lattice, ordered by $P\le Q$ when $P\circ Q=P$, with $P^\perp=1-P$; the pure states are the minimal idempotents; and Axioms~2, 4 and~7 hold, with (S1) read as above and $\Phi(P)=U_P$. The maps $U_P$ are all the filters.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The element $z=U_Px$ is positive, and by the fundamental formula $U_z=U_PU_xU_P$, so the image of $U_z$ lies in $U_P(\R x)=\R z$. Write $z=\sum_i\lambda_ic_i$ by the spectral theorem, with orthogonal minimal idempotents $c_i$ and $\lambda_i>0$; then $U_zc_j=\lambda_j^2c_j\in\R z$ for each $j$, so $z=\lambda c$ with $c$ a minimal idempotent. It lies in the Peirce space of $P$, so $c\le P$, and $\lambda=\tr z=\ip x{U_P1}=\ip xP$. For a minimal idempotent $y\le P$, $\ip xy=\ip x{U_Py}=\ip{U_Px}y=\lambda\ip cy$, and $\ip cy<1$ unless $y=c$, as $\ip cc=\ip yy=1$.
+
+(b) The facts recalled above give the assertions on the propositions and the pure states: a nonzero idempotent equals $1$ exactly at the minimal idempotents below it, and an idempotent is the join of these, which gives strong ordering. Axiom~2 holds as $J$ has finite dimension, and Axiom~4 as the cone of squares is self-dual, so that $E$ is the order interval $[0,e]$ of $W^*$ under the identification of $W^*$ with $J$ by $\ip\cdot\cdot$. Each $U_P$ is an operation, since $\tr(U_Pa)=\ip aP\le\tr a$ for $a\ge0$, and it satisfies (P1) by (a), (F1) since $\ip xP=1$ forces $x\le P$ and $U_Px=x$, and (F2) since $U_P^2=U_P$. For a minimal idempotent $y$, $U_ya=\ip ay\,y$, so $U_y$ is the filter of the support of $y$, and (I1) for $U_P$ reads $\ip xP=\ip xc$, which is (a) with $y=c$. (S1), (S2) and $e\circ U_P=\ip\cdot P$ are clear. Conversely, let $\varphi$ be a filter and $a=e\circ\varphi$, and for minimal $x$ with $a(x)\ne0$ write $\varphi(x)=a(x)\,\sigma(x)$ with $\sigma(x)$ minimal. (F2) gives $a(\sigma(x))=1$, and (I1), with the filter $U_{\sigma(x)}$ of the support of $\sigma(x)$, gives $a(x)=\ip x{\sigma(x)}$. By the spectral theorem $a=P+a'$ with $P$ the spectral idempotent of $a$ for the eigenvalue $1$ and $0\le a'\le1-P$, and $a(y)=1$ for a minimal idempotent $y$ exactly when $y\le P$. So $\sigma(x)\le P$, and $\ip xP\le a(x)=\ip x{\sigma(x)}\le\ip xP$. Where $a(x)=0$, also $\ip x{a'}=0$. Hence $\ip x{a'}=0$ for every minimal $x$, so $a'=0$ and $a=P$; and $\sigma(x)=c$ by (a). So $\varphi=U_P$ on the minimal idempotents, both vanishing where $\ip xP=0$, and these span $J$.
+\end{proof}
+
+\begin{lemma}\label{lem:closed}
+Let $W$ have finite dimension and $J$ be a Euclidean Jordan algebra. Let $T$ be a plane and $\iota$ an injective map of the atoms $z\le T$ to minimal idempotents of $J$ with $p(x,z)=\ip{\iota(x)}{\iota(z)}$ for all atoms $x,z\le T$. Then the image $X$ of $\iota$ is closed in the set of minimal idempotents of $J$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi$ be a limit of $\iota(x_i)$, with atoms $x_i\le T$. As $S_T$ is compact, a subsequence of $(\alpha_{x_i})$ converges to some $\beta\in S_T$, and $f_z(\beta)=\lim_i\ip{\iota(x_i)}{\iota(z)}=\ip\xi{\iota(z)}$ for every atom $z\le T$. By Minkowski's and Carathéodory's theorems, $\beta=\sum_k\lambda_k\alpha_{y_k}$ with finitely many atoms $y_k\le T$, $\lambda_k>0$ and $\sum_k\lambda_k=1$. Put $M=\sum_k\lambda_k\iota(y_k)-\xi$. Then $\ip M{\iota(z)}=0$ for every atom $z\le T$, and by continuity $\ip M\zeta=0$ for every $\zeta$ in the closure of $X$, which contains $\xi$ and the $\iota(y_k)$. So $\ip MM=0$, $M=0$, and $\xi=\sum_k\lambda_k\iota(y_k)$. As $\xi$ is an extreme point of the states of $J$, every $\iota(y_k)$ equals $\xi$, and $\xi\in X$.
+\end{proof}
+
+\begin{proposition}\label{prop:standard}
+Let $W$ have finite dimension, and let $\iota$ be an isomorphism of $L$ onto the lattice of idempotents of a Euclidean Jordan algebra $J$, with $\iota(a^\perp)=1-\iota(a)$ and $p(x,P)=\ip{\iota(x)}{\iota(P)}$ for atoms $x$ and $P\in L$. Then $\Theta(\sum_ic_i\alpha_{x_i})=\sum_ic_i\iota(x_i)$ defines a linear isomorphism $\Theta$ of $W$ onto $J$ that maps $S$ onto the states of $J$, under which each $P\in L$ is the effect $\rho\mapsto\ip\rho{\iota(P)}$ and each filter $\Phi(P)$ is $U_{\iota(P)}$.
+\end{proposition}
+
+\begin{proof}
+A nonzero extreme point $G$ of $E$ has maximum $1$ on $S$, as in the proof of Lemma~\ref{lem:Pextreme}, attained at a pure state; so $G\in L$. Every $f\in W^*$ satisfies $-\|f\|e\le f\le\|f\|e$, so $E$ spans $W^*$, and $E$ is the convex hull of its extreme points; so $L$ spans $W^*$, and a vector of $W$ at which every $P\in L$ vanishes is $0$. For finitely many atoms $x_i$ and real $c_i$, $\sum_ic_i\alpha_{x_i}=0$ holds if and only if $\sum_ic_ip(x_i,P)=\ip{\sum_ic_i\iota(x_i)}{\iota(P)}$ vanishes for every $P\in L$, that is, as the idempotents span $J$, if and only if $\sum_ic_i\iota(x_i)=0$. As the pure states span $W$, $\Theta$ is a well-defined injective linear map. Its image contains every minimal idempotent, so it is $J$, and $\Theta(S)$, the convex hull of the minimal idempotents, is the set of states of $J$. By linearity $P(\alpha)=\ip{\Theta(\alpha)}{\iota(P)}$. For an atom $x\not\le P^\perp$, Lemma~\ref{lem:jordan}(a) gives $U_{\iota(P)}\iota(x)=p(x,P)\,c$ with $c$ the only minimal idempotent $y\le\iota(P)$ with $\ip{\iota(x)}y=p(x,P)$; by Theorem~\ref{thm:postulate}(b), $\iota(x_P)$ is such a $y$, so $c=\iota(x_P)$ and $\Theta(\Phi(P)\alpha_x)=p(x,P)\,\iota(x_P)=U_{\iota(P)}\Theta(\alpha_x)$. For $x\le P^\perp$ both sides vanish. As the pure states span $W$, $\Theta\,\Phi(P)\,\Theta^{-1}=U_{\iota(P)}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:finite}]
+By Theorem~\ref{thm:postulate}, $p$ satisfies (T1), (T2) and (T3) on $L(V)$, so it is a transition probability on $V$, and Theorem~\ref{thm:main} and Corollary~\ref{cor:born} apply; we write $\iota\colon V\to K^n$ for the map of Corollary~\ref{cor:born} and $\hat z=\iota(v)K$ for a line $z=\lin v$. Let $T$ be a plane with orthogonal basis $u,w$. The lines $\hat z$, $z\le T$, are the $K$-lines $(\iota(u)+\iota(w)\varphi(t))K$, $t\in D$, and $\iota(w)K$; they are dense among the $K$-lines of the $K$-span of $\iota(T)$, as $\varphi(D)$ is dense in $K$. The orthogonal projections $\rho_{\hat z}$ onto them satisfy $p(x,z)=\ip{\rho_{\hat x}}{\rho_{\hat z}}$ in $\Herm_n(K)$ by Corollary~\ref{cor:born}, and $z\mapsto\rho_{\hat z}$ is injective by (T1); so their set is closed by Lemma~\ref{lem:closed}. Hence every $K$-line of that plane is some $\hat z$. For $k\in K$, an equality $\iota(u)+\iota(w)k=(\iota(u)+\iota(w)\varphi(t))\mu$ forces $\mu=1$ and $k=\varphi(t)$; so $\varphi$ is onto, and $D\cong K$. By Corollary~\ref{cor:born}, $\iota$ is then a bijection that carries $L(V)$ onto $L(K^n)$, the lattice of orthogonal projections of $K^n$, preserving $\perp$, and $p(x,P)=\ip{\rho_{\hat x}}{\hat P}$. Proposition~\ref{prop:standard}, applied to $P\mapsto\hat P$, gives the rest, and the converse is Lemma~\ref{lem:jordan}(b) for $J=\Herm_n(K)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:infinitedim}]
+By Theorem~\ref{thm:postulate}, $p$ satisfies (T1) and (T2) on the lines and the orthoclosed subspaces, and (T3) whenever the smaller subspace is finite-dimensional or the orthogonal complement of a finite-dimensional one. Remark~\ref{rem:infinite} uses (T1)--(T3) only for such subspaces, so $V$ is a real, complex or quaternionic Hilbert space. Let $T$ be a plane. By Lemma~\ref{lem:Pextreme} and the Krein--Milman theorem, $E_T$ is the weak$^*$ closed convex hull of $0$, $e_T$ and the $f_y$. It spans $W_T^*$, since $E$ spans $W^*$ and functionals extend by the Hahn--Banach theorem, and $e_T=f_y+f_{y'}$; so the $f_y$ separate the points of $W_T$. By Corollary~\ref{cor:born}, applied to a $3$-dimensional subspace containing $T$, the functions $y\mapsto p(x,y)$ on the lines of $T$, one for each line $x\le T$, are Born weights: the map of Corollary~\ref{cor:born} takes the lines of $T$ to a dense set of lines of a plane of $K^3$, whose orthogonal projections span the Hermitian $2\times2$ matrices over $K$, so these functions span a space of dimension $3$, $4$ or $6$, as $K$ is $\R$, $\C$ or $\HH$. The map $w\mapsto(f_y(w))_y$ is injective on $W_T$ and takes $\alpha_x$ to the function $y\mapsto p(x,y)$, so it maps the span of the pure states of $S_T$, which is dense in $W_T$, onto that space; hence $W_T$ has that dimension.
+\end{proof}
+
+\begin{proof}[Proof of the claims of Remark~\ref{rem:H}]
+(i) Let $a\in L$, $a\ne0,e$. The effects that equal $1$ on $a^1$ and $0$ on $(a^\perp)^1$ form a weak$^*$ compact face of $E$ that contains $a$. An extreme point $h$ of it is an extreme point of $E$ with $h^1\supseteq a^1\ne\emptyset$, so $h\in L$ and $a\le h$ by strong ordering; likewise $e-h\in L$ and $a^\perp\le e-h$. So $h=a$, and the face is $\{a\}$. For $a=e$ the condition on $a^1$ alone gives $e\le h$ for every extreme point $h$, and $a=0$ follows by passing to $e-h$. If $W=W_0\oplus W_1$ as ordered spaces with all pure states in $W_0$, the effect that is $0$ on $W_0$ and $e$ on $W_1$ vanishes at all pure states, so $W_1=0$.
+
+(ii) Lemma~\ref{lem:Plift} uses (H) only through the density of the span of the pure states. Let $g$ be a continuous linear functional on $W_T$ whose maximum $M$ on $S_T$ is attained at $\alpha_v$ and $\alpha_w$ for atoms $v\ne w$ below $T$, and let $m$ be its infimum on $S_T$. If $m<M$, then $h=(g-me_T)/(M-m)$ lies in $E_T$, differs from $e_T$, and equals $1$ at $\alpha_v$ and $\alpha_w$. The elements of $E_T$ with this property form a weak$^*$ compact face, which then has an extreme point $h'\ne e_T$. By Lemma~\ref{lem:Plift}, $h'=P|_{W_T}$ with $v\le P$, and $p(w,P)=h'(\alpha_w)=1$ gives $w\le P$; so $T\le P$ and $h'=e_T$, a contradiction. So $m=M$. In each of the shapes named, two vertices lie on a proper face exposed by a continuous linear functional.
+
+(iii) Let $h^*\ne0$ be an extreme point of the face of $E_T$ where $h(\alpha_w)=0$. Its supremum $s$ on $S_T$ is $1$, as $h^*=s\,(h^*/s)+(1-s)\cdot0$ within the face. As $h^*$ is extreme in $E_T$, so is $e_T-h^*$, which equals $1$ at $\alpha_w$, and Lemma~\ref{lem:Plift} gives $h^*=R|_{W_T}$ with $R=P^\perp$ for some $P\in L$ with $w\le P$. As $S_T$ is the closed convex hull of its pure states, $\sup_yp(y,R)=1$, so $R\wedge T\ne0$; as $R\le w^\perp$, $R\wedge T=w'$, and $h^*=f_{w'}$ as in the proof of Lemma~\ref{lem:Pextreme}. This gives (d), and (e) and the Hilbert space follow as before. In a Hilbert space, $\|v_R\|$ attains its supremum on the compact unit sphere of $T$, and the value $1$ puts $v$ in $R$.
+\end{proof}
+
+\begin{lemma}\label{lem:renorm}
+On $c_0$, with the dual $\ell^1$, let $\theta(x)=\sum_k4^{-k}x_k^2$. There is an equivalent norm $\eta$ on $c_0$ whose dual norm is $\eta^*(f)=\bigl(\|f\|_1^2+\sum_k4^{-k}f_k^2\bigr)^{1/2}$. The norm $|\!|\!|x|\!|\!|=\bigl(\eta(x)^2+\theta(x)\bigr)^{1/2}$ is equivalent to the supremum norm, smooth and strictly convex, and its unit ball is not weakly compact.
+\end{lemma}
+
+\begin{proof}
+$\eta^*$ is a norm on $\ell^1$ with $\|f\|_1\le\eta^*(f)\le(4/3)^{1/2}\|f\|_1$, as $\sum_k4^{-k}f_k^2\le\|f\|_1^2/3$. Its unit ball $B^*$ is weak$^*$ closed: if a net $(f_i)$ in $B^*$ converges weak$^*$ to $f$, then $\|f\|_1\le\liminf\|f_i\|_1$, and the coordinates converge while $\sum_{k>K}4^{-k}f_{i,k}^2\le4^{-K}$ uniformly, so $\sum_k4^{-k}f_{i,k}^2\to\sum_k4^{-k}f_k^2$ and $\eta^*(f)\le1$. By the bipolar theorem $B^*$ is the polar of the ball of $\eta(x)=\sup_{f\in B^*}f(x)$, an equivalent norm on $c_0$ with dual norm $\eta^*$.
+
+$\eta^*$ is strictly convex: for $\eta^*(f)=\eta^*(g)=1$ and $f\ne g$,
+\[\eta^*\bigl(\tfrac{f+g}2\bigr)^2\le\tfrac12\bigl(\|f\|_1^2+\|g\|_1^2\bigr)+\sum_k4^{-k}\bigl(\tfrac{f_k+g_k}2\bigr)^2,\]
+and this sum of squares is smaller than the average of the corresponding sums for $f$ and $g$ by $\sum_k4^{-k}(\frac{f_k-g_k}2)^2>0$. Hence $\eta$ is smooth: two norm-one functionals $f\ne g$ with $f(x)=g(x)=\eta(x)=1$ would give $\eta^*(\frac{f+g}2)=1$. The same computation with $\theta$ in place of $\sum_k4^{-k}f_k^2$ shows that $|\!|\!|\cdot|\!|\!|$ is strictly convex, and $\eta(x)\le|\!|\!|x|\!|\!|\le(\eta(x)^2+\|x\|_\infty^2/3)^{1/2}$ shows that it is an equivalent norm.
+
+Smoothness. Let $|\!|\!|x|\!|\!|=1$ and let $\Lambda$ be a norm-one functional with $\Lambda(x)=1$. Then $\Lambda(y)\le|\!|\!|y|\!|\!|\le\frac12(|\!|\!|y|\!|\!|^2+1)$, so with $G=\frac12(\eta^2+\theta)$ we have $G(y)\ge G(x)+\Lambda(y-x)$ for all $y$. Let $d$ be the derivative of $\frac12\theta$ at $x$. For $0<t<1$, convexity of $\frac12\eta^2$ gives $t\bigl(\tfrac12\eta(y)^2-\tfrac12\eta(x)^2\bigr)\ge\tfrac12\eta(x+t(y-x))^2-\tfrac12\eta(x)^2\ge t(\Lambda-d)(y-x)-\tfrac{t^2}2\theta(y-x)$; dividing by $t$ and letting $t\to0$ shows that $\Lambda-d$ is a subgradient of $\frac12\eta^2$ at $x$. A subgradient $\chi$ of $\frac12\eta^2$ at $x\ne0$ satisfies $\chi(x)=\eta(x)^2$ (compare $y=sx$ for $s$ near $1$) and $\chi(y)\le\chi(x)$ whenever $\eta(y)=\eta(x)$, so $\chi=\eta(x)\,h$ with $h$ the unique norm-one functional of $\eta$ attaining $\eta(x)$ at $x$. Hence $\Lambda=d+\eta(x)h$ is unique.
+
+The points $s_n=e_1+\dots+e_n$ satisfy $\|s_n\|_\infty=1$, so $s_n/C$ lies in the unit ball of $|\!|\!|\cdot|\!|\!|$ for a constant $C$. A weak cluster point of $(s_n/C)$ would have every coordinate equal to $1/C$, as the coordinate functionals are weakly continuous, and no element of $c_0$ does; so the ball is not weakly compact.
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{ex:ball}]
+We use the definitions of \cite[\S4.1]{CL}: an operation $\varphi$ is pure (P1) if it maps each pure state to a nonnegative multiple of a pure state; (F1) asks that $e(\varphi\alpha)=1$ imply $\varphi\alpha=\alpha$, and (F2) that $e(\varphi^2\alpha)=e(\varphi\alpha)$, for pure $\alpha$; it is ideal (I1) if $e(\varphi\alpha)=e(\varphi_{\alpha'}\alpha)$ whenever $\varphi\alpha\ne0$, where $\alpha'=\varphi\alpha/e(\varphi\alpha)$; (S1) gives, for each pure state $\alpha$, the filter $\varphi_\alpha$ of its support, with $e(\varphi_\alpha\beta)=1$ only for $\beta=\alpha$ among pure states; and (S2) asks for each filter $\varphi$ a filter $\varphi'$ with $e\circ\varphi'=e-e\circ\varphi$.
+
+(a) For $|t|\le1$ and $\|y\|\le1$, $(t,y)=\lambda(1,y)+(1-\lambda)(-1,y)$ with $\lambda=\frac12(1+t)$, and $(-1,y)\in-S$; so the convex hull of $S\cup(-S)$ is $\{(t,y):|t|\le1,\ \|y\|\le1\}$, and the base norm is $\max(|t|,\|y\|)$, which is complete. The cone is closed, and it is generating, since $(t,y)=(r,y)-(r-t,0)$ with $r=|t|+\|y\|$. With $W^*=\R\oplus X^*$ and $(c,\psi)(t,y)=ct+\psi(y)$, the order interval is $E=\{(c,\psi):\|\psi\|\le\min(c,1-c)\}$, and Axiom~4 takes the effects to be all of it. By strict convexity every unit vector is an extreme point of $B_X$, and no other point is; these span $X$, so the pure states span $W$.
+
+(b) The set $E$ is the double cone with apexes $(0,0)$ and $(1,0)$ over $\{\frac12\}\times\frac12B_{X^*}$, so its extreme points are $0$, $e$ and $(\frac12,\frac12\psi)$ with $\psi$ an extreme point of $B_{X^*}$. Such an effect equals $1$ at the pure state $(1,x)$ exactly when $\psi(x)=1$, that is $\psi=f_x$ by smoothness, and then its set $a^1$ is $\{(1,x)\}$ by strict convexity. Conversely each $f_x$ is extreme: if $f_x=\frac12(\psi_1+\psi_2)$ with $\|\psi_i\|\le1$, then $\psi_i(x)=1$ and $\psi_i=f_x$. This gives $L$, and $e-a_x=a_{-x}$ since $f_{-x}=-f_x$. If $a_x\le a_y$, then $f_y-f_x\ge0$ on $B_X$, so $f_x=f_y$ and $x=y$. Hence any two distinct atoms have join $e$ and meet $0$, $L$ is atomistic of height~$2$, and the orthomodular law holds by inspection of the cases $a=0$, $a=b$ and $b=e$ of $a\le b$. For $y\ne\pm x$, $(a_y\wedge a_x)\vee(a_y\wedge a_{-x})=0\ne a_y$, so $a_x$ is not central, and $L$ is irreducible.
+
+(c) Each $\varphi_x$ is linear, maps $W^+$ into $W^+$ because $a_x\ge0$ there, and $e\circ\varphi_x=a_x\le e$. It is pure. If $e(\varphi_x\alpha)=a_x(\alpha)=1$ for a pure $\alpha$, then $\alpha=(1,x)=\varphi_x\alpha$, which is (F1); and $\varphi_x^2=\varphi_x$, since $\varphi_x(1,x)=(1,x)$, which gives (F2). The support of the pure state $(1,x)$ is $a_x$, and $\varphi_{(1,x)}=\varphi_x$ satisfies (S1). For (I1), $\varphi_x\alpha\ne0$ gives $\alpha'=(1,x)$ and $\varphi_{\alpha'}=\varphi_x$. The identity and $0$ are filters as well; for the identity, (I1) reads $1=a_x(1,x)$.
+
+Conversely let $\varphi$ be a filter and $a=e\circ\varphi=(c,\psi)$. For a pure $\alpha$ with $\varphi\alpha\ne0$, (P1) gives $\varphi\alpha=a(\alpha)\,\sigma$ with $\sigma=(1,s)$ pure, and (P1) and (F2) give $a(\sigma)=1$, that is $c+\psi(s)=1$. As $c+\psi(s)\le c+\|\psi\|\le1$, $\psi$ attains its norm $1-c$ at $s$. If $\psi=0$, then $c=1$, every such $\sigma$ satisfies (I1) in the form $1=a_s(\alpha)$, so $\sigma=\alpha$; thus $\varphi$ fixes every pure state and is the identity. If $\psi\ne0$, strict convexity makes $s$ the only point where $\psi$ attains its norm, so $\sigma=(1,s)$ is the same for all such $\alpha$, and (I1) gives $a(\alpha)=a_s(\alpha)$ whenever $a(\alpha)\ne0$. Since $c\ge\|\psi\|$, $a$ vanishes at a pure state $(1,y)$ only if $\psi(y)=-\|\psi\|$, that is only at $y=-s$. So the affine functions $a$ and $a_s$ agree on the unit sphere with one point removed, which spans $X$ affinely, and $a=a_s$. Then $\varphi$ and $\varphi_s$ agree on the pure states, where $a=0$ forces $\varphi\alpha=0$ by (P1), hence on $W$. If $\varphi\alpha=0$ for every pure $\alpha$, $\varphi=0$. So the filters are as stated, $\Phi$ is a bijection with $a(\alpha)=e(\Phi(a)\alpha)$, and (S2) pairs $\varphi_x$ with $\varphi_{-x}$ and the identity with $0$.
+
+The pure states order $L$, because effects are continuous and affine and every point of $B_X$ is a convex combination of two unit vectors. If $a^1\ne\emptyset$ and $a^1\subseteq b^1$, then either $a=e$, so that $b^1$ contains every pure state and $b=e$, or $a=a_x$, so that $(1,x)\in b^1$ and $b\in\{a_x,e\}$; in both cases $a\le b$.
+
+(d) At height~$2$, $b\le a$ with $x\not\le a^\perp$ forces $a=e$, where $x_a=x$, or $a$ an atom and $b\in\{0,a\}$; in each case (T3) holds by (T1), which holds by (b) (Example~\ref{ex:dim2}). Part~(d) of Theorem~\ref{thm:postulate} holds because $X$ is smooth: an affine function $c+\psi$ that is nonnegative on $B_X$ and vanishes at $x$ has $c=\|\psi\|=-\psi(x)$, so $\psi=-c f_x$ and $c+\psi=2c\,a_{-x}$; the other parts are immediate from (b) and (c).
+
+(e) The map $y\mapsto(1,y)$ is an affine homeomorphism of $B_X$ onto $S$ for the weak topologies, as $W^*=\R\oplus X^*$.
+
+With $X=(c_0,|\!|\!|\cdot|\!|\!|)$ of Lemma~\ref{lem:renorm}, (a), (b) and (e) give the claims made after the list.
+\end{proof}
+
+\section{Computer checks}\label{sec:checks}
+
+Eight scripts accompany this paper as ancillary files; all eight run under Python~3, and all but one use exact arithmetic. The script \texttt{chain\_law\_examples.py} checks Examples~\ref{ex:dim2}--\ref{ex:several}, the elimination in the proof of Lemma~\ref{lem:defect}, and the identities of Appendix~\ref{sec:proof} on Born weights over $\Q$, $\Q(i)$, $\Q(\sqrt2)$ and the rational quaternions. It checks the proof only on these examples, in which the values of $q$ are central. The script \texttt{chain\_law\_additions\_check.py} checks, for Example~\ref{ex:average}, the formula $2bb'$ and the values $5/17$, $6/17$, $11/16$ and $155/272$; its other checks concern the companion paper \cite{He}. The results of Section~\ref{sec:postulate} involve no computation, apart from Example~\ref{ex:ball}. For it the script \texttt{ball\_model\_check.py} checks, in floating point, the algebra of parts (a)--(c) for $X=\ell^4_3$: the support functionals, strict convexity, the effects $a_x$ with $a_x^1=\{(1,x)\}$ and $e-a_x=a_{-x}$, the filters $\varphi_x$ with (P1), (F1), (F2) and (I1), and the affine step in the proof that there are no other filters; and the symmetry of $\frac12(1+f_y(x))$ for $\ell^2_3$ and its failure for $\ell^4_3$. It also checks, in exact arithmetic, that the ball of $\ell^1_3$ has a proposition that is certain at three pure states and has no linear filter, and that the ball of $\ell^\infty_3$ is not smooth: a vertex has two supporting propositions. The script \texttt{chain\_law\_examples\_extra.py} checks the transition probability of Example~\ref{ex:dim2} with $p(x,y)=\frac13$ and $p(y,x)=\frac12$, on $\F_3^2$ and on the lines of $\Q^2$ spanned by vectors with small coordinates, and the automorphism of Example~\ref{ex:several} that exchanges the two transition probabilities. The script \texttt{chain\_law\_maximum.py} checks (N2) for the maps $N_t$ of Example~\ref{ex:types}, and (T1$'$), (T2$'$) and (T3) for $\Pi_{N_t}$, on random vectors and subspaces with rational coordinates, for five values of $t$ in $[\frac13,3]$, and finds that (N2) fails for $t=\frac3{10}$ and $t=6$; it also checks the identities and inequalities of Lemmas~\ref{lem:maxpair} and~\ref{lem:maxscale} and Theorem~\ref{thm:max}(c) on samples, and the facts about zeros used in Example~\ref{ex:rational} at the primes up to $19$. The script \texttt{chain\_law\_gauges.py} checks Propositions~\ref{prop:types} and~\ref{prop:Qtypes} on the forms $v_1^2+v_2^2+3v_3^2$ and $v_1^2+v_2^2+3v_3^2+3v_4^2$ at the prime $3$, with the scales $|\cdot|_3^2$ and $|\cdot|_3^4$: (N2) for the maps $N_{c,t}$ on random orthogonal pairs, for values of $t$ inside and outside $[\gamma^{-1/2},\gamma^{1/2}]$, and for maps defined by their values on an orthogonal basis that are not constant on a type; the agreement of $N_{c,t}$ with the map defined by type-constant values on a basis; and the counting step in the proof of Proposition~\ref{prop:Qtypes} for all units modulo the odd primes up to $23$. The script \texttt{chain\_law\_weights.py} checks Example~\ref{ex:law}: $|p(x,P)|_3\le1$, (T1), (T3) and the law of the whole for $p'$ on random samples, the properties of $F$ on random rational numbers, and the values in (iii) and (iv). For the Born weight, for $p'$ and for $\Pi_{N_2}$ of Example~\ref{ex:types}, it checks that the map $N$ that Lemma~\ref{lem:weight} builds from the map alone satisfies $\om(v,z)=N(v)/N(z)$, $p'(\lin v,P)=N(v_P)/N(v)$ and (N3), and for $p'$ it checks the scale $\lambda^2|\lambda|_3^4$ and the inequalities of Theorem~\ref{thm:weights}(c). The script \texttt{chain\_law\_symmetry.py} checks Proposition~\ref{prop:symmetry} on the forms of Examples~\ref{ex:types} and~\ref{ex:rational}(c) and on $v_1^2+v_2^2+3v_3^2+3v_4^2$, at the prime $3$ with the scales $|\cdot|_3^2$ and $|\cdot|_3^4$: the formula for $\Pi_{N_c}$ and its symmetry, the factor $g(y)/g(x)$, the identity $\Pi(x,y)\,g(x)^2=\Pi(y,x)\,g(y)^2$, the products along random cycles of three and of four lines, the reversal by $t\mapsto1/t$, the existence of lines of different types that are not orthogonal, the values $t/3$ and $1/(3t)$, and the symmetry of the Born weight. The scripts \texttt{chain\_law\_examples.py} and \texttt{chain\_law\_additions\_check.py} need the Python library SymPy, and \texttt{ball\_model\_check.py} needs NumPy and SymPy; the other five need only the standard library.
+
+\section*{Acknowledgements}
+I thank Gerd Niestegge for helpful comments.
+
+\begin{thebibliography}{99}
+
+\bibitem[AA]{AA} I.~Amemiya and H.~Araki, \emph{A remark on Piron's paper}, Publ. Res. Inst. Math. Sci. Ser.~A \textbf{2} (1966), 423--427. \href{https://doi.org/10.2977/prims/1195195769}{doi:10.2977/prims/1195195769}.
+
+\bibitem[BvN]{BvN} G.~Birkhoff and J.~von Neumann, \emph{The logic of quantum mechanics}, Ann. of Math. \textbf{37} (1936), 823--843. \href{https://doi.org/10.2307/1968621}{doi:10.2307/1968621}.
+
+\bibitem[Bo]{Bo} H.~F.~Bohnenblust, \emph{An axiomatic characterization of $L_p$-spaces}, Duke Math. J. \textbf{6} (1940), 627--640. \href{https://doi.org/10.1215/s0012-7094-40-00648-2}{doi:10.1215/s0012-7094-40-00648-2}.
+
+\bibitem[Bu]{Bu} K.~Bugajska, \emph{On the representation theorem for quantum logic}, Internat. J. Theoret. Phys. \textbf{9} (1974), 93--99. \href{https://doi.org/10.1007/BF01807691}{doi:10.1007/BF01807691}.
+
+\bibitem[CL]{CL} G.~Cassinelli and P.~Lahti, \emph{An axiomatic basis for quantum mechanics}, Found. Phys. \textbf{46} (2016), 1341--1373. \href{https://doi.org/10.1007/s10701-016-0022-y}{doi:10.1007/s10701-016-0022-y}. (Cited from the arXiv version, arXiv:1508.03709v1.)
+
+\bibitem[CC]{CC} R.~Cirelli and P.~Cotta-Ramusino, \emph{On the isomorphism of a \textquotedblleft quantum logic\textquotedblright\ with the logic of the projections in a Hilbert space}, Internat. J. Theoret. Phys. \textbf{8} (1973), 11--29. \href{https://doi.org/10.1007/BF00671575}{doi:10.1007/BF00671575}.
+
+\bibitem[CCN]{CCN} R.~Cirelli, P.~Cotta-Ramusino and E.~Novati, \emph{On the isomorphism of a quantum logic with the logic of the projections in a Hilbert space.~II}, Internat. J. Theoret. Phys. \textbf{11} (1974), 135--144. \href{https://doi.org/10.1007/BF01811039}{doi:10.1007/BF01811039}.
+
+\bibitem[Cu]{Cu} H.~H.~Cuenya, \emph{A functional equation of Bohnemblust and positive homogeneous functionals}, J. Math. Anal. Appl. \textbf{246} (2000), 164--173. \href{https://doi.org/10.1006/jmaa.2000.6775}{doi:10.1006/jmaa.2000.6775}.
+
+\bibitem[FK]{FK} J.~Faraut and A.~Korányi, \emph{Analysis on Symmetric Cones}, Oxford Mathematical Monographs, Clarendon Press, Oxford, 1994. \href{https://doi.org/10.1093/oso/9780198534778.001.0001}{doi:10.1093/oso/9780198534778.001.0001}.
+
+\bibitem[FW1]{FW1} V.~Fiorentino and S.~Weigert, \emph{Beyond the projection postulate and back: quantum theories with generalized state-update rules}, Phys. Rev. A \textbf{113} (2026), 012204. \href{https://doi.org/10.1103/2zpm-jsh7}{doi:10.1103/2zpm-jsh7}.
+
+\bibitem[Fr]{Fr} G.~Frobenius, \emph{Ueber lineare Substitutionen und bilineare Formen}, J. Reine Angew. Math. \textbf{84} (1878), 1--63. \href{https://doi.org/10.1515/crll.1878.84.1}{doi:10.1515/crll.1878.84.1}.
+
+\bibitem[Gl]{Gl} A.~M.~Gleason, \emph{Measures on the closed subspaces of a Hilbert space}, J. Math. Mech. \textbf{6} (1957), 885--893. \href{https://doi.org/10.1512/iumj.1957.6.56050}{doi:10.1512/iumj.1957.6.56050}.
+
+\bibitem[GKe]{GKe} H.~Gross and H.~A.~Keller, \emph{On the definition of Hilbert space}, Manuscripta Math. \textbf{23} (1977), 67--90. \href{https://doi.org/10.1007/BF01168586}{doi:10.1007/BF01168586}.
+
+\bibitem[GK]{GK} H.~Gross and U.-M.~Künzi, \emph{On a class of orthomodular quadratic spaces}, Enseign. Math. (2) \textbf{31} (1985), 187--212. \href{https://doi.org/10.5169/seals-54565}{doi:10.5169/seals-54565}.
+
+\bibitem[GP]{GP} S.~Gudder and C.~Piron, \emph{Observables and the field in quantum mechanics}, J. Math. Phys. \textbf{12} (1971), 1583--1588. \href{https://doi.org/10.1063/1.1665777}{doi:10.1063/1.1665777}.
+
+\bibitem[Gu]{Gu} W.~Guz, \emph{A non-symmetric transition probability in quantum mechanics}, Rep. Math. Phys. \textbf{17} (1980), 385--400. \href{https://doi.org/10.1016/0034-4877(80)90006-3}{doi:10.1016/0034-4877(80)90006-3}.
+
+\bibitem[GuF]{GuF} W.~Guz, \emph{Filter theory and covering law}, Ann. Inst. H. Poincaré Sect.~A (N.S.) \textbf{29} (1978), 357--378. \url{https://www.numdam.org/item/AIHPA_1978__29_4_357_0}.
+
+\bibitem[GuC]{GuC} W.~Guz, \emph{Conditional probability in quantum axiomatics}, Ann. Inst. H. Poincaré Sect.~A (N.S.) \textbf{33} (1980), 63--119. \url{https://www.numdam.org/item/AIHPA_1980__33_1_63_0}.
+
+\bibitem[GuP]{GuP} W.~Guz, \emph{Projection postulate and superposition principle in non-lattice quantum logics}, Ann. Inst. H. Poincaré Sect.~A (N.S.) \textbf{34} (1981), 373--389. \url{https://www.numdam.org/item/AIHPA_1981__34_4_373_0}.
+
+\bibitem[He]{He} A.~Hewitt, \emph{Transition probabilities on orthocomplemented projective planes}, preprint (2026). \url{https://github.com/ajhewitt/chain-law-planes}.
+
+\bibitem[H80]{H80} S.~S.~Holland, Jr., \emph{$*$-valuations and ordered $*$-fields}, Trans. Amer. Math. Soc. \textbf{262} (1980), 219--243. \href{https://doi.org/10.1090/S0002-9947-1980-0583853-8}{doi:10.1090/S0002-9947-1980-0583853-8}.
+
+\bibitem[H95]{H95} S.~S.~Holland, Jr., \emph{Orthomodularity in infinite dimensions; a theorem of M. Sol\`er}, Bull. Amer. Math. Soc. \textbf{32} (1995), 205--234. \href{https://doi.org/10.1090/S0273-0979-1995-00593-8}{doi:10.1090/S0273-0979-1995-00593-8}. (Cited from the arXiv version, arXiv:math/9504224.)
+
+\bibitem[Ja]{Ja} R.~C.~James, \emph{Weakly compact sets}, Trans. Amer. Math. Soc. \textbf{113} (1964), 129--140. \href{https://doi.org/10.1090/S0002-9947-1964-0165344-2}{doi:10.1090/S0002-9947-1964-0165344-2}.
+
+\bibitem[JvN]{JvN} P.~Jordan and J.~von Neumann, \emph{On inner products in linear, metric spaces}, Ann. of Math. \textbf{36} (1935), 719--723. \href{https://doi.org/10.2307/1968653}{doi:10.2307/1968653}.
+
+\bibitem[Ke]{Ke} H.~A.~Keller, \emph{Ein nicht-klassischer Hilbertscher Raum}, Math. Z. \textbf{172} (1980), 41--49. \href{https://doi.org/10.1007/BF01182777}{doi:10.1007/BF01182777}.
+
+\bibitem[Ke2]{Ke2} H.~A.~Keller, \emph{Measures on orthomodular vector space lattices}, Studia Math. \textbf{88} (1988), 183--195. \href{https://doi.org/10.4064/sm-88-2-183-195}{doi:10.4064/sm-88-2-183-195}.
+
+\bibitem[Kl]{Kl} M.~Kleinmann, \emph{Sequences of projective measurements in generalized probabilistic models}, J. Phys. A \textbf{47} (2014), 455304. \href{https://doi.org/10.1088/1751-8113/47/45/455304}{doi:10.1088/1751-8113/47/45/455304}.
+
+\bibitem[LM]{LM} P.~J.~Lahti and M.~J.~M\k{a}czy\'nski, \emph{Heisenberg inequality and the complex field in quantum mechanics}, J. Math. Phys. \textbf{28} (1987), 1764--1769. \href{https://doi.org/10.1063/1.527822}{doi:10.1063/1.527822}.
+
+\bibitem[Lu]{Lu} G.~Lüders, \emph{Über die Zustandsänderung durch den Meßprozeß}, Ann. Physik \textbf{443} (1950), 322--328. \href{https://doi.org/10.1002/andp.19504430510}{doi:10.1002/andp.19504430510}.
+
+\bibitem[Ma]{Ma} M.~J.~M\k{a}czy\'nski, \emph{The field of real numbers in axiomatic quantum mechanics}, J. Math. Phys. \textbf{14} (1973), 1469--1471. \href{https://doi.org/10.1063/1.1666206}{doi:10.1063/1.1666206}.
+
+\bibitem[Mi]{Mi} B.~Mielnik, \emph{Geometry of quantum states}, Comm. Math. Phys. \textbf{9} (1968), 55--80. \href{https://doi.org/10.1007/BF01654032}{doi:10.1007/BF01654032}.
+
+\bibitem[Mo]{Mo} R.~P.~Morash, \emph{The orthomodular identity and metric completeness of the coordinatizing division ring}, Proc. Amer. Math. Soc. \textbf{27} (1971), 446--448. \href{https://doi.org/10.1090/S0002-9939-1971-0272689-3}{doi:10.1090/S0002-9939-1971-0272689-3}.
+
+\bibitem[vN]{vN} J.~von Neumann, \emph{Continuous geometries with a transition probability}, prepared and edited by I.~Halperin, Mem. Amer. Math. Soc. \textbf{34} (1981), no.~252. \href{https://doi.org/10.1090/memo/0252}{doi:10.1090/memo/0252}.
+
+\bibitem[Ni]{Ni} G.~Niestegge, \emph{A simple and quantum-mechanically motivated characterization of the formally real Jordan algebras}, Proc. R. Soc. A \textbf{476} (2020), 20190604. \href{https://doi.org/10.1098/rspa.2019.0604}{doi:10.1098/rspa.2019.0604}. (Cited from the arXiv version, arXiv:1905.04189v2.)
+
+\bibitem[Ni23]{Ni23} G.~Niestegge, \emph{Non-symmetric transition probability in generalized qubit models}, Found. Phys. \textbf{54} (2024), 9. \href{https://doi.org/10.1007/s10701-023-00744-4}{doi:10.1007/s10701-023-00744-4}. (Cited from the arXiv version, arXiv:2208.07135v1.)
+
+\bibitem[Os]{Os} A.~Ostrowski, \emph{Über einige Lösungen der Funktionalgleichung $\varphi(x)\cdot\varphi(y)=\varphi(xy)$}, Acta Math. \textbf{41} (1916), 271--284. \href{https://doi.org/10.1007/BF02422947}{doi:10.1007/BF02422947}.
+
+\bibitem[Pa]{Pa} R.~S.~Palais, \emph{The classification of real division algebras}, Amer. Math. Monthly \textbf{75} (1968), 366--368. \href{https://doi.org/10.2307/2313414}{doi:10.2307/2313414}.
+
+\bibitem[Pi]{Pi} C.~Piron, \emph{Axiomatique quantique}, Helv. Phys. Acta \textbf{37} (1964), 439--468.
+
+\bibitem[Po]{Po} J.~C.~T.~Pool, \emph{Baer $*$-semigroups and the logic of quantum mechanics}, Comm. Math. Phys. \textbf{9} (1968), 118--141. \href{https://doi.org/10.1007/BF01645838}{doi:10.1007/BF01645838}.
+
+\bibitem[Pu]{Pu} S.~Pulmannová, \emph{Transition probability spaces}, J. Math. Phys. \textbf{27} (1986), 1791--1795. \href{https://doi.org/10.1063/1.527045}{doi:10.1063/1.527045}.
+
+\bibitem[Ro]{Ro} C.~Rovelli, \emph{Relational quantum mechanics}, Int. J. Theor. Phys. \textbf{35} (1996), 1637--1678. \href{https://doi.org/10.1007/BF02302261}{doi:10.1007/BF02302261}.
+
+\bibitem[So]{So} M.~P.~Sol\`er, \emph{Characterization of Hilbert spaces by orthomodular spaces}, Comm. Algebra \textbf{23} (1995), 219--243. \href{https://doi.org/10.1080/00927879508825218}{doi:10.1080/00927879508825218}.
+
+\bibitem[Wi]{Wi} W.~J.~Wilbur, \emph{On characterizing the standard quantum logics}, Trans. Amer. Math. Soc. \textbf{233} (1977), 265--282. \href{https://doi.org/10.1090/S0002-9947-1977-0468710-X}{doi:10.1090/S0002-9947-1977-0468710-X}.
+
+\bibitem[Za]{Za} P.~C.~Zabey, \emph{Reconstruction theorems in quantum mechanics}, Found. Phys. \textbf{5} (1975), 323--342. \href{https://doi.org/10.1007/BF00717447}{doi:10.1007/BF00717447}.
+
+\enlargethispage{6\baselineskip}
+\end{thebibliography}
+
+\end{document}

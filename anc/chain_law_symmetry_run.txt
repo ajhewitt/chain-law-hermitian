@@ -1,0 +1,21 @@
+form diag [1, 1, 3], scale |.|_3^2, t in [1/3, 3]:
+   Part A: Pi_(N_c) = c(<v,w>)/(c(q(v)) c(q(w)))^(1/2), symmetric, and Pi_(N_(c,t)) = Pi_(N_c) g(y)/g(x) on 600 pairs
+   Part B: Pi(x,y) g(x)^2 = Pi(y,x) g(y)^2, and forward = backward products on 400 cycles of 3 and 4 lines
+   Part C: Pi(x,y)/Pi(y,x) = t^(2(e(y)-e(x))); Pi_(N_(c,1/t))(x,y) = Pi_(N_(c,t))(y,x); asymmetric pairs [('1/3', 189), ('1/2', 189), ('1', 0), ('2', 189), ('3', 189)]; lines of different types that are not orthogonal, from 100 pairs (u, w) and 100 orthogonal pairs via u + w; values t/3 and 1/(3t)
+   Part D: the Born weight is symmetric on 600 pairs
+form diag [1, 1, 3], scale |.|_3^4, t in [1/9, 9]:
+   Part A: Pi_(N_c) = c(<v,w>)/(c(q(v)) c(q(w)))^(1/2), symmetric, and Pi_(N_(c,t)) = Pi_(N_c) g(y)/g(x) on 600 pairs
+   Part B: Pi(x,y) g(x)^2 = Pi(y,x) g(y)^2, and forward = backward products on 400 cycles of 3 and 4 lines
+   Part C: Pi(x,y)/Pi(y,x) = t^(2(e(y)-e(x))); Pi_(N_(c,1/t))(x,y) = Pi_(N_(c,t))(y,x); asymmetric pairs [('1/9', 227), ('1/2', 227), ('1', 0), ('2', 227), ('9', 227)]; lines of different types that are not orthogonal, from 100 pairs (u, w) and 100 orthogonal pairs via u + w
+   Part D: the Born weight is symmetric on 600 pairs
+form diag [1, 1, -3], scale |.|_3^2, t in [1/3, 3]:
+   Part A: Pi_(N_c) = c(<v,w>)/(c(q(v)) c(q(w)))^(1/2), symmetric, and Pi_(N_(c,t)) = Pi_(N_c) g(y)/g(x) on 600 pairs
+   Part B: Pi(x,y) g(x)^2 = Pi(y,x) g(y)^2, and forward = backward products on 400 cycles of 3 and 4 lines
+   Part C: Pi(x,y)/Pi(y,x) = t^(2(e(y)-e(x))); Pi_(N_(c,1/t))(x,y) = Pi_(N_(c,t))(y,x); asymmetric pairs [('1/3', 201), ('1/2', 201), ('1', 0), ('2', 201), ('3', 201)]; lines of different types that are not orthogonal, from 100 pairs (u, w) and 100 orthogonal pairs via u + w
+form diag [1, 1, 3, 3], scale |.|_3^2, t in [1/3, 3]:
+   Part A: Pi_(N_c) = c(<v,w>)/(c(q(v)) c(q(w)))^(1/2), symmetric, and Pi_(N_(c,t)) = Pi_(N_c) g(y)/g(x) on 600 pairs
+   Part B: Pi(x,y) g(x)^2 = Pi(y,x) g(y)^2, and forward = backward products on 400 cycles of 3 and 4 lines
+   Part C: Pi(x,y)/Pi(y,x) = t^(2(e(y)-e(x))); Pi_(N_(c,1/t))(x,y) = Pi_(N_(c,t))(y,x); asymmetric pairs [('1/3', 304), ('1/2', 304), ('1', 0), ('2', 304), ('3', 304)]; lines of different types that are not orthogonal, from 100 pairs (u, w) and 100 orthogonal pairs via u + w
+   Part D: the Born weight is symmetric on 600 pairs
+64230 checks, 0 failures
+all checks passed

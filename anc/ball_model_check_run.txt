@@ -1,0 +1,47 @@
+Run: 2026-12-06 17:38 UTC, Python 3.13.18 (sympy 1.14.0, numpy 2.5.3)
+
+$ python3 -I -B ball_model_check.py
+--- A: the l^4 ball in R^3
+PASS A1 f_x has dual norm 1 and f_x(x) = 1 (support functional)
+PASS A2 strictly convex: midpoints of distinct unit vectors have norm < 1
+PASS A3 each a_x is an effect: 0 <= a_x <= e on the states
+PASS A4 a_x equals 1 at the pure state x and below 1 at every other pure state
+PASS A5 e - a_x = a_{-x}
+PASS A6 phi_x is linear, maps the cone into itself and does not increase the intensity
+PASS A7 phi_x satisfies (P1), (F1), (F2) and (I1) on pure states
+PASS A8 an affine function that agrees with a_s on the unit sphere is a_s
+--- B: transition probabilities p(x, y) = a_y(x)
+PASS B1 l^2 (Euclidean ball, a spin factor): p is symmetric
+PASS B2 l^4: p is not symmetric, so the model is not a Jordan algebra (max asymmetry 0.345)
+--- C: the octahedron (l^1 ball) has no filter for a proposition certain at three pure states
+PASS C1 the proposition (e + psi)/2, psi = (1,1,1), is certain at e1, e2, e3 and impossible at -e1, -e2, -e3
+PASS C2 no linear map fixes (1, e_j) and kills (1, -e_j) for j = 1, 2, 3: no filter, so the octahedron is not a model
+--- D: the cube (l^infinity ball): a pure state with two supporting propositions
+PASS D1 two distinct norm-one functionals attain 1 at the vertex (1,1,1): the cube is not smooth
+13 checks, 0 failed
+
+$ python3 -I -B ball_model_check.py --mutate
+--- A: the l^4 ball in R^3
+PASS A1 f_x has dual norm 1 and f_x(x) = 1 (support functional)
+PASS A2 strictly convex: midpoints of distinct unit vectors have norm < 1
+PASS A3 each a_x is an effect: 0 <= a_x <= e on the states
+PASS A4 a_x equals 1 at the pure state x and below 1 at every other pure state
+PASS A5 e - a_x = a_{-x}
+PASS A6 phi_x is linear, maps the cone into itself and does not increase the intensity
+PASS A7 phi_x satisfies (P1), (F1), (F2) and (I1) on pure states
+PASS A8 an affine function that agrees with a_s on the unit sphere is a_s
+--- B: transition probabilities p(x, y) = a_y(x)
+PASS B1 l^2 (Euclidean ball, a spin factor): p is symmetric
+PASS B2 l^4: p is not symmetric, so the model is not a Jordan algebra (max asymmetry 0.345)
+detected B-mut: "p is symmetric for l^4" is false
+--- C: the octahedron (l^1 ball) has no filter for a proposition certain at three pure states
+PASS C1 the proposition (e + psi)/2, psi = (1,1,1), is certain at e1, e2, e3 and impossible at -e1, -e2, -e3
+PASS C2 no linear map fixes (1, e_j) and kills (1, -e_j) for j = 1, 2, 3: no filter, so the octahedron is not a model
+detected C-mut: "the octahedron has such a filter" is false
+--- D: the cube (l^infinity ball): a pure state with two supporting propositions
+PASS D1 two distinct norm-one functionals attain 1 at the vertex (1,1,1): the cube is not smooth
+detected D-mut: "the support functional at a vertex of the cube is unique" is false
+--- A-mut
+detected A-mut: using the support functional of another point breaks (F1) (a(x) < 1)
+13 checks, 0 failed
+4 mutated checks, 0 missed

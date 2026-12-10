@@ -1,0 +1,6 @@
+Part O.1: 12 random configurations in H3(O_Q): points, joins, U_P(x) = tr(P o x) x_P, (T3) and the GPR (7.10) identity hold
+Part O.2: Desargues holds in 0 of 4 octonionic configurations, 3 of 3 quaternionic ones; little Desargues in 3 of 3 octonionic ones
+Part G.1: 5/17 vs 6/17, the 2bb' formula, and 11/16 vs 155/272 confirmed
+Part G.2: the kernel is {(cI,-cI)}; at x = [f1], g+(a) = 5/8 + (-1/4)sqrt2 and g-(a) = 5/8 - (-1/4)sqrt2 differ, so alpha -> alpha(a) is not an extreme effect
+Part H: H3(O over Q(sqrt2), diag(1,sqrt2,1)): 6 configurations; (T3) holds in F; values in [0,1] under sigma+ True; some value outside [0,1] under sigma- True; Born ratio on the frame subplane over F confirmed
+all checks passed

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Transition probabilities with the chain law fix the scalars of a Hermitian space"
+version: "2"
+license: CC-BY-4.0
+repository-code: "https://github.com/ajhewitt/chain-law-hermitian"
+authors:
+  - family-names: Hewitt
+    given-names: Alastair
+    affiliation: "antÉ – Institute for Research in Anticipatory Systems"
+    email: hewitt@ante.institute
+    orcid: "https://orcid.org/0009-0005-0373-993X"
+keywords:
+  - transition probability
+  - chain law
+  - Lüders rule
+  - Born rule
+  - Hermitian space
+  - orthomodular space
+  - Gleason's theorem
+  - Solèr's theorem
+  - non-archimedean absolute value
+  - quantum logic
+preferred-citation:
+  type: article
+  title: "Transition probabilities with the chain law fix the scalars of a Hermitian space"
+  status: preprint
+  year: 2026
+  authors:
+    - family-names: Hewitt
+      given-names: Alastair
+      orcid: "https://orcid.org/0009-0005-0373-993X"

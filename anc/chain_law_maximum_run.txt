@@ -1,0 +1,25 @@
+Part A. Example 4.4: Q^3 with v1^2 + v2^2 + 3 v3^2 and the gauges N_t at the prime 3
+   t = 1/3: 4503 checks, 0 failures; Pi(<(1,0,1)>, <e3>) = 1/9
+   t = 3/5: 4503 checks, 0 failures; Pi(<(1,0,1)>, <e3>) = 1/5
+   t = 1: 4504 checks, 0 failures; Pi(<(1,0,1)>, <e3>) = 1/3
+   t = 3/2: 4504 checks, 0 failures; Pi(<(1,0,1)>, <e3>) = 1/2
+   t = 3: 4503 checks, 0 failures; Pi(<(1,0,1)>, <e3>) = 1
+   t = 3/10, outside [1/3, 3]: (N2) fails at u = [0, 0, 1], w = [3, 0, 0]
+   t = 6, outside [1/3, 3]: (N2) fails at u = [1, 0, 0], w = [0, 0, 1]
+Part B. Lemmas C.4 and C.5 and Theorem 4(c) for gauges at 3 on v1^2 + v2^2 + 3 v3^2
+   |q|_3: 5600 checks, 0 failures
+   N_{1/3}: 5600 checks, 0 failures
+   N_3: 5600 checks, 0 failures
+Part C. Proposition 4.3 and Example 4.5: q = v1^2 + v2^2 + d v3^2
+   d = 3: q(v) = 0 mod 9 only if 3 divides v (729 residues): no nonzero zero over Q_3
+   d = -3: q(v) = 0 mod 9 only if 3 divides v (729 residues): no nonzero zero over Q_3
+   d = 1: the inequality of Theorem 4(c) fails at l = 3: [1, 1, 1]; 5: [0, 2, 1]; 7: [2, 3, 1]; 11: [1, 3, 1]; 13: [0, 5, 1]; 17: [0, 4, 1]; 19: [1, 6, 1]
+          at 2: u = [1, 0, 0], w = [0, 1, 0], |q(u)|_2 = |q(w)|_2 = 1, |q(u) + q(w)|_2 = 1/2
+   d = 3: the inequality of Theorem 4(c) fails at l = 5: [1, 1, 1]; 7: [0, 2, 1]; 11: [2, 2, 1]; 13: [0, 6, 1]; 17: [1, 8, 1]; 19: [0, 4, 1]
+          at 2: u = [1, 0, 0], w = [0, 0, 1], |q(u)|_2 = |q(w)|_2 = 1, |q(u) + q(w)|_2 = 1/4
+   d = -3: the inequality of Theorem 4(c) fails at l = 5: [2, 2, 1]; 7: [1, 3, 1]; 11: [0, 5, 1]; 13: [0, 4, 1]; 17: [1, 6, 1]; 19: [4, 5, 1]
+          at 2: u = [1, 0, 0], w = [0, 0, 1], |q(u)|_2 = |q(w)|_2 = 1, |q(u) + q(w)|_2 = 1/2
+   d = -3: |q|_3 satisfies (N2), and Pi_|q|_3 (T1'), (T2'), (T3): 4699 checks, 0 failures
+   d = 1: the support satisfies (T1'), (T2'), (T3): 3199 checks, 0 failures
+47260 checks, 0 failures
+all checks passed

@@ -1,0 +1,10 @@
+Part A: |p(x, P)|_3 <= 1 on 3000 random pairs
+Part B: values in [0, 1], (T1) and (T3) for p' on 2200 samples
+Part C: the law of the whole on 4000 orthogonal pairs; F homogeneous, symmetric, associative
+Part D: at <(1,1,1)> the values are ['1/5', '1/5', '1/15', '2/5', '4/5']; F(1/5,1/5) = 2/5, F(1/5,1/15) = 4/5
+Part E: the Born weight: the weight of Lemma C.3 reproduces the map on 600 samples
+Part E: p' = h(p): the weight of Lemma C.3 reproduces the map on 600 samples
+Part E: Pi_{N_2}: the weight of Lemma C.3 reproduces the map on 600 samples
+Part F: the scale lam^2 |lam|_3^4 on 300 samples; the inequalities of Theorem 5(c) on 2000 pairs
+28896 checks, 0 failures
+all checks passed
