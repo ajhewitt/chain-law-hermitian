@@ -4,6 +4,8 @@
 
 Every theorem, lemma, proposition, example, remark, appendix and equation that version 2 numbered keeps its number.
 
+- In the paragraph after Proposition 4.10: Proposition 4.10(b) is detailed balance with the weights g², its cycle condition is that of Kolmogorov's criterion for Markov chains, and −ln Π satisfies Joshi's reversibility in order of magnitude; the maximum allows asymmetry between two lines but no direction around a cycle. Bibliography: Joshi (2011), Kelly (1979), Kolmogoroff (1936).
+
 ## Version 2 (December 2026)
 
 Every theorem, lemma, proposition, example, remark, appendix and equation that version 1 numbered keeps its number.
