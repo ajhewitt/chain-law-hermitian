@@ -1,0 +1,59 @@
+seed 20261210, 300 samples per form
+
+check                         count   failed
+q1 T1'                          300        0
+q1 T2'                          300        0
+q1 c0>0                         300        0
+q1 chain                        300        0
+q1 chain ord                    300        0
+q1 cycles                        59        0
+q1 gauge T2'                   1500        0
+q1 gauge chain                  300        0
+q1 limit [0,1]                 1200        0
+q1 limit defined               1200        0
+q1 limit rate                   900        0
+q1 limit sum                   1200        0
+q1 max                          300        0
+q1 max sum                      300        0
+q1 pair asymmetry              1500        0
+q1 pair symmetric part          300        0
+q1 projection                   300        0
+q1 pythagoras                   300        0
+q1 sum                          300        0
+q1 unit                         300        0
+q2 T1'                          300        0
+q2 T2'                          300        0
+q2 c0>0                         300        0
+q2 chain                        300        0
+q2 chain ord                    300        0
+q2 cycles                        59        0
+q2 gauge T2'                   1500        0
+q2 gauge chain                  300        0
+q2 limit [0,1]                 1200        0
+q2 limit defined               1200        0
+q2 limit rate                   900        0
+q2 limit sum                   1200        0
+q2 max                          300        0
+q2 max sum                      300        0
+q2 pair asymmetry              1500        0
+q2 pair symmetric part          300        0
+q2 projection                   300        0
+q2 pythagoras                   300        0
+q2 sum                          300        0
+q2 unit                         300        0
+
+q1: vectors even/odd = 900/0
+q1: asymmetric consecutive pairs by theta: -1:0, -1/2:0, 0:0, 1/2:0, 1:0
+q1: samples violating T2' or values <= 1 at theta = -3/2, 3/2: 0, 0
+q1: max over samples of k*|ln p_s/ln s - ord| at k = 64, 128, 256: 5.644, 5.644, 5.644
+q2: vectors even/odd = 767/133
+q2: asymmetric consecutive pairs by theta: -1:60, -1/2:60, 0:0, 1/2:60, 1:60
+q2: samples violating T2' or values <= 1 at theta = -3/2, 3/2: 33, 138
+q2: max over samples of k*|ln p_s/ln s - ord| at k = 64, 128, 256: 5.644, 5.644, 5.644
+q2 at s = -1/256: 204 of 300 specialized Born expressions lie outside [0,1]
+q2, x = <(1,0,1)>, y = <e3>: (log Pi(x,y), log Pi(y,x)) by theta: {'-1': ('-2', '0'), '0': ('-1', '-1'), '1/2': ('-1/2', '-3/2'), '1': ('0', '-2')}
+q1 at the place t^2+1: 295 of 300 constructed pairs have order < 0 (size > 1); x = <(1,t,0)>, P = <e1>: order -1
+
+negative controls: as expected
+22918 checks, 0 failures
+all checks passed
