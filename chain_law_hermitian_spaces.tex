@@ -33,16 +33,18 @@
 
 \title[Transition probabilities and the scalars]{Transition probabilities with the chain law\\ fix the scalars of a Hermitian space}
 \author{Alastair Hewitt}
-\address{ant\'E -- Institute for Research in Anticipatory Systems}
+\address{ant\'E -- Institute for Research in Anticipatory Systems, Boston, MA, USA}
 \email{hewitt@ante.institute}
 \thanks{ORCID: \href{https://orcid.org/0009-0005-0373-993X}{0009-0005-0373-993X}}
 \date{9 December 2026}
+\subjclass[2020]{Primary 81P10; Secondary 81P16, 46C15, 11E39, 12E15, 12J10, 06C15}
+\keywords{transition probability, chain law, Hermitian form, division ring, quantum logic, Born rule}
 
 \raggedbottom
 \begin{document}
 
 \begin{abstract}
-Let $V$ be an anisotropic Hermitian space of finite dimension $n\ge3$ over a division ring $D$ with involution. Call a map $p$ from lines and subspaces of $V$ to $[0,1]$ a transition probability if $p(x,P)$ is $1$ exactly when $x\le P$ and $0$ exactly when $x\perp P$, if $p(x,P)+p(x,P^\perp)=1$, and if it obeys the chain law $p(x,Q)=p(x,P)\,p(x_P,Q)$ for $Q\le P$ and $x\not\perp P$, where $x_P$ is the orthogonal projection of $x$ on $P$; in a Hilbert space the chain law characterizes the Lüders rule for a pure state. We show that $V$ carries a transition probability if and only if some ring homomorphism $\varphi$ from $D$ to $\R$, $\C$ or $\HH$ sends every quotient $q(w)^{-1}q(v)$ of values of the form to a positive real number, and that every transition probability is then the Born weight of such a $\varphi$. So $D$ embeds densely in $\R$, $\C$ or $\HH$: the chain law selects the classical scalars up to completion, without Gleason's theorem or Sol\`er's. Under the second set of axioms of Cassinelli and Lahti, with propositions $L(V)$ and a state space of finite dimension, the projection postulate implies the chain law, and the model is real, complex or quaternionic quantum mechanics. With the maximum in place of the sum, and the value $1$ no longer reserved for $x\le P$, $p$ is a ratio $N(v_P)/N(v)$ of a norm $N$ that scales by a non-archimedean absolute value on $D$. Unlike a transition probability, such a ratio need not be symmetric in two lines, but its asymmetry is a factor $g(y)/g(x)$ that cancels along every cycle, and the symmetric ratios are the absolute values of the quotients $q(v)^{-1}q(v_P)$. A companion paper treats projective planes.
+Let $V$ be an anisotropic Hermitian space of finite dimension $n\ge3$ over a division ring $D$ with involution. Call a map $p$ from lines and subspaces of $V$ to $[0,1]$ a transition probability if $p(x,P)$ is $1$ exactly when $x\le P$ and $0$ exactly when $x\perp P$, if $p(x,P)+p(x,P^\perp)=1$, and if it obeys the chain law $p(x,Q)=p(x,P)\,p(x_P,Q)$ for $Q\le P$ and $x\not\perp P$, where $x_P$ is the orthogonal projection of $x$ on $P$; in a Hilbert space the chain law characterizes the Lüders rule for a pure state. We show that $V$ carries a transition probability if and only if some ring homomorphism $\varphi$ from $D$ to $\R$, $\C$ or $\HH$ sends every quotient $q(w)^{-1}q(v)$ of values of the form to a positive real number, and that every transition probability is then the Born weight of such a $\varphi$. So $D$ embeds densely in $\R$, $\C$ or $\HH$: the chain law selects the classical scalars up to completion, without Gleason's theorem or Sol\`er's. Under the second set of axioms of Cassinelli and Lahti, in finite dimension, the projection postulate implies the chain law, and the model is real, complex or quaternionic quantum mechanics. With the maximum in place of the sum, and the value $1$ no longer reserved for $x\le P$, $p$ is a ratio $N(v_P)/N(v)$ of a norm that scales by a non-archimedean absolute value; its asymmetry in two lines is a factor $g(y)/g(x)$ that cancels along every cycle. A companion paper treats projective planes.
 \end{abstract}
 
 \maketitle
@@ -170,7 +172,10 @@ Condition (T2) asks that the probabilities of $P$ and of $P^\perp$ add up to $1$
 
 \begin{lemma}[Bohnenblust]\label{lem:bohnenblust}
 Let $F\colon[0,\infty)^2\to[0,\infty)$ satisfy, for all $a,b,c,r\ge0$,
-\[F(ra,rb)=r\,F(a,b),\qquad F(a,b)=F(b,a),\qquad F(0,1)=1,\qquad F\bigl(a,F(b,c)\bigr)=F\bigl(F(a,b),c\bigr),\]
+\begin{gather*}
+F(ra,rb)=r\,F(a,b),\qquad F(a,b)=F(b,a),\\
+F(0,1)=1,\qquad F\bigl(a,F(b,c)\bigr)=F\bigl(F(a,b),c\bigr),
+\end{gather*}
 and let $F(a,b)\le F(a',b')$ whenever $a\le a'$ and $b\le b'$. Then either $F(a,b)=(a^s+b^s)^{1/s}$ for some $0<s<\infty$, or $F(a,b)=\max(a,b)$.
 \end{lemma}
 
@@ -948,6 +953,18 @@ Nine scripts accompany this paper as ancillary files; all nine run under Python~
 
 \section*{Acknowledgements}
 I thank Gerd Niestegge for helpful comments.
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding} The author received no funding for this work.
+
+\paragraph{Competing interests} The author has no relevant financial or non-financial interests to disclose.
+
+\paragraph{Data availability} Data sharing is not applicable to this article, as no datasets were generated or analysed.
+
+\paragraph{Code availability} The scripts of Appendix~\ref{sec:checks} accompany this paper as ancillary files and are in the folder \texttt{anc} of \url{https://github.com/ajhewitt/chain-law-hermitian}; each release of that repository is archived on Zenodo.
+
+\paragraph{Use of AI tools} The author used Claude Opus 5.5 (Anthropic) throughout this work: to explore definitions, to draft and check proofs, to write and run the scripts of Appendix~\ref{sec:checks}, to search the literature, and to edit the text. The author checked the mathematics and takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 
