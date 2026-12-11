@@ -33,7 +33,8 @@ Appendix E of the paper says what each script checks. Each script's docstring gi
                                   fails for the balls of l^1 and l^infinity in R^3.
   *_run.txt                       the recorded output of each script.
 
-All scripts but ball_model_check.py use exact arithmetic. chain_law_examples.py and
+All scripts but ball_model_check.py use exact arithmetic, apart from one check of a rate of
+convergence in chain_law_orders.py, which uses floating point. chain_law_examples.py and
 chain_law_additions_check.py need Python 3 and the library SymPy, ball_model_check.py needs Python 3
 with NumPy and SymPy, and the other six need only Python 3. Run them from this folder:
 
