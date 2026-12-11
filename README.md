@@ -1,6 +1,6 @@
 # Transition probabilities with the chain law fix the scalars of a Hermitian space
 
-Alastair Hewitt (antÉ – Institute for Research in Anticipatory Systems), version 2, December 2026.
+Alastair Hewitt (antÉ – Institute for Research in Anticipatory Systems), version 2.1, December 2026.
 
 This repository holds the paper and the scripts that accompany it:
 
@@ -30,7 +30,7 @@ Each script ends by reporting whether its checks passed, and the `*_run.txt` fil
 
 ## Versions
 
-This branch, `next`, holds the work toward version 2.1. It may change before the release and is not archived; the released version 2 is on `main` and on Zenodo, where [doi:10.5281/zenodo.25033266](https://doi.org/10.5281/zenodo.25033266) refers to all versions. [`CHANGES.md`](CHANGES.md) lists what has changed since version 2, and what changed from version 1 to version 2.
+This is version 2.1. [`CHANGES.md`](CHANGES.md) lists what changed from version 2, and from version 1 to version 2. Each release is archived on Zenodo, where [doi:10.5281/zenodo.25033266](https://doi.org/10.5281/zenodo.25033266) refers to all versions.
 
 ## Licence
 

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Transition probabilities with the chain law fix the scalars of a Hermitian space"
-version: "2"
+version: "2.1"
 license: CC-BY-4.0
 repository-code: "https://github.com/ajhewitt/chain-law-hermitian"
 authors:
