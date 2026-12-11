@@ -11,6 +11,7 @@ Every theorem, lemma, proposition, example, remark, appendix and equation that v
 - Title page: the affiliation gives the city, Boston, MA, USA; the Mathematics Subject Classification (2020) and keywords are added.
 - Abstract: shortened to at most 250 words, for journal submission.
 - A section *Statements and Declarations* before the bibliography: funding, competing interests, data and code availability, and the use of AI tools.
+- Bibliography and *Code availability*: the companion paper and this repository are cited by the DOIs of their Zenodo records for all versions, 10.5281/zenodo.25033319 and 10.5281/zenodo.25033266.
 - Lemma 4.1: its four conditions are displayed on two lines, so that they fit a narrower page.
 - `sn/`: the paper in Springer Nature's journal template, generated from the source by `sn/make_sn.py`, with the class file `sn-jnl.cls` from Springer Nature's template package of December 2024.
 
