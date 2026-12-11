@@ -1,5 +1,11 @@
 # Changes
 
+## Version 2.2 (in preparation)
+
+Every theorem, lemma, proposition, example, remark, appendix and equation that version 2.1 numbered keeps its number.
+
+- `.zenodo.json`: the description gives a link to the PDF, the current abstract and the companion paper's DOI.
+
 ## Version 2.1 (December 2026)
 
 Every theorem, lemma, proposition, example, remark, appendix and equation that version 2 numbered keeps its number.
