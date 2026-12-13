@@ -4,6 +4,8 @@
 
 Every theorem, lemma, proposition, example, remark, appendix and equation that version 2.1 numbered keeps its number.
 
+- Remark 3.6, at its end: without orthomodularity the proof of Theorem 1 still gives φ with (i)–(iii) when p is defined on the lines and on the subspaces P with V = P ⊕ P^⊥; the finite sequences over ℚ with the standard form are an example.
+- Section 6, *Transition probability spaces*, at its end: Zhong's transition probability spaces have the chain law among their axioms and a symmetric transition probability; he obtains an orthomodular space from four mutually orthogonal states and asks how its division ring relates to ℝ and whether the transition probability is the standard one over a complex Hilbert space. His axioms give (T1)–(T3), and Remark 3.6 answers both questions. Bibliography: Zhong (2015).
 - `.zenodo.json`: the description gives a link to the PDF, the current abstract and the companion paper's DOI.
 
 ## Version 2.1 (December 2026)
