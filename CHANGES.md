@@ -1,5 +1,14 @@
 # Changes
 
+## Version 2.2 (December 2026)
+
+Every theorem, lemma, proposition, example, remark, appendix and equation that version 2.1 numbered keeps its number.
+
+- Remark 3.6, at its end: without orthomodularity the proof of Theorem 1 still gives φ with (i)–(iii) when p is defined on the lines and on the subspaces P with V = P ⊕ P^⊥; the finite sequences over ℚ with the standard form are an example.
+- Section 6, *Transition probability spaces*, at its end: Zhong's transition probability spaces have the chain law among their axioms and a symmetric transition probability; he obtains an orthomodular space from four mutually orthogonal states and asks how its division ring relates to ℝ and whether the transition probability is the standard one over a complex Hilbert space. His axioms give (T1)–(T3), and Remark 3.6 answers both questions. Bibliography: Zhong (2015).
+- The companion paper on projective planes is cited with the numbers of its version 2.2, whose DOI the bibliography now gives: Theorem 7 and Corollary 8 (they were Theorem 9 and Corollary 10) and Theorem 9 (it was Theorem 11). Its results on the maximum in place of the sum, which its version 2.2 leaves out, are no longer cited: the sentence on planes that are not Moufang in the introduction and the sentence on triangle buildings in Section 4 are removed, with the clause on the maximum in Section 7; the values t/3 and 1/(3t) in Section 4 rest on Example 4.4 and Appendix E, without the citation.
+- `.zenodo.json`: version 2.2. The description is the current abstract alone; the link to the PDF, the contents of the record and the companion paper's DOI are in the notes, and the companion paper is listed as a cited work.
+
 ## Version 2.1 (December 2026)
 
 Every theorem, lemma, proposition, example, remark, appendix and equation that version 2 numbered keeps its number.
