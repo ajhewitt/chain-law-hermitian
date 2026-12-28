@@ -14,6 +14,7 @@ Section 5 and Appendix D are rewritten, and shorter. The rest is that of version
 - Section 5, after Corollary 8: the topological way to the standard model when the state space has finite dimension (Haapasalo, Lahti and Pellonpää). Section 6: the theorem of Alfsen and Shultz on the state spaces of Jordan algebras, as given by Barnum, Müller and Ududec; one of its conditions follows from the others, and filters for the pure states are enough.
 - Abstract, introduction, Remark 3.6, Example 3.7 and conclusions: adapted to this.
 - Bibliography: Alfsen and Shultz (2003), Barnum, Müller and Ududec (2014), Foulis (2005), Haapasalo, Lahti and Pellonpää (2026), Hewitt (*Filters leave pure states pure*), Jenčová and Pulmannová (2021); James (1964) is no longer cited.
+- Seventeen references that were only named are left out: Bugajska (1974), Caticha (1998), Cirelli and Cotta-Ramusino (1973), Cirelli, Cotta-Ramusino and Novati (1974), Goyal, Knuth and Skilling (2010), Gudder and Piron (1971), Guz (*A non-symmetric transition probability*, 1980), Holland (1980), Joshi (2011), Kelly (1979), Lahti and Mączyński (1987), Litvinov (2007), Mączyński (1973), Morash (1971), Palais (1968), Wilbur (1977) and Zabey (1975). With them go the paragraph on amplitudes in Section 6 and a sentence on Markov chains after Proposition 4.10.
 
 ## Version 2.2 (December 2026)
 
