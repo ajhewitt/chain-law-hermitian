@@ -1,6 +1,6 @@
 # Changes
 
-## Version 2.3 (in preparation)
+## Version 2.3 (December 2026)
 
 Section 5 and Appendix D are rewritten, and shorter. The rest is that of version 2.2, apart from the sentences that speak of Section 5. Every statement that version 2.2 numbered keeps its number, except Lemma D.8, which is gone; Remark 5.1 and Lemmas D.2 to D.4 are new.
 
