@@ -1,5 +1,21 @@
 # Changes
 
+## Version 2.3 (December 2026)
+
+Section 5 and Appendix D are rewritten, and shorter. The rest is that of version 2.2, apart from the sentences that speak of Section 5. Every statement that version 2.2 numbered keeps its number, except Lemma D.8, which is gone; Remark 5.1 and Lemmas D.2 to D.4 are new.
+
+- Theorem 6: the condition (H) on the state space is gone. Under Axioms 2, 4 and 7 of Cassinelli and Lahti the chain law holds for all b ≤ a in an atomistic orthomodular lattice of propositions. The reason: to filter by a and then to test b is certain where b is certain, so it is at least b (Lemma D.1); the same holds for a ∧ b^⊥, and the two together are a. The theorem has three parts instead of five; the part on the faces of the state space is left out.
+- After Theorem 6: the proof uses only the condition (F1) of a filter, and the purity (P1) for the chain law of p; repeatability and ideality follow. In finite dimension the symmetry of the transition probabilities can take the place of the purity (*Filters leave pure states pure*).
+- Corollary 7: the state space is no longer assumed to have finite dimension. This follows.
+- Corollary 8: in infinite dimension the model is the standard one, too, with the density operators as states.
+- Remark 5.1 compares filters with the compressions of Alfsen and Shultz and of Foulis. The remark on (H) that stood there is gone. Its part (ii) lacked a hypothesis, that each face is the closed convex hull of its pure states; nothing else in the paper used it.
+- Remark 5.2: the two conditions that can stand in for Axiom 4 in Theorem 6 are simpler.
+- Example 5.3: parts (d) and (e) and the space on c₀ are left out.
+- Section 5, after Corollary 8: the topological way to the standard model when the state space has finite dimension (Haapasalo, Lahti and Pellonpää). Section 6: the theorem of Alfsen and Shultz on the state spaces of Jordan algebras, as given by Barnum, Müller and Ududec; one of its conditions follows from the others, and filters for the pure states are enough.
+- Abstract, introduction, Remark 3.6, Example 3.7 and conclusions: adapted to this.
+- Bibliography: Alfsen and Shultz (2003), Barnum, Müller and Ududec (2014), Foulis (2005), Haapasalo, Lahti and Pellonpää (2026), Hewitt (*Filters leave pure states pure*), Jenčová and Pulmannová (2021); James (1964) is no longer cited.
+- Seventeen references that were only named are left out: Bugajska (1974), Caticha (1998), Cirelli and Cotta-Ramusino (1973), Cirelli, Cotta-Ramusino and Novati (1974), Goyal, Knuth and Skilling (2010), Gudder and Piron (1971), Guz (*A non-symmetric transition probability*, 1980), Holland (1980), Joshi (2011), Kelly (1979), Lahti and Mączyński (1987), Litvinov (2007), Mączyński (1973), Morash (1971), Palais (1968), Wilbur (1977) and Zabey (1975). With them go the paragraph on amplitudes in Section 6 and a sentence on Markov chains after Proposition 4.10.
+
 ## Version 2.2 (December 2026)
 
 Every theorem, lemma, proposition, example, remark, appendix and equation that version 2.1 numbered keeps its number.
